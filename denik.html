@@ -34,7 +34,6 @@
 <script>
 const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const cisty=s=>String(s).replace(/</g,'&lt;');
-const VZKAZY=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
 const DVOJICE={'☕':'Kafe s tebou chutná nejlíp.','🍰':'Poslední sousto je tvoje.','🍓':'Jsi sladší než jahody.','🍿':'Popcorn už voní!','🌷':'Děkuju za kytku.','🐱':'Mňau, mám tě ráda.','🍪':'Sušenka napůl?','💌':'Mám pro tebe pusu.'};
 const ZAPISY=JSON.parse(localStorage.getItem('zapisy')||'{}');
 const hotove=Math.min(postup(),MISE.length);
@@ -60,8 +59,7 @@ MISE.forEach((m,i)=>{
   STRANY.push([ikona,s]);
 });
 
-const srdicka=nacti('srdicka');
-STRANY.push(['💖',`<h2>💖 Srdíčka</h2><p>Nalezeno ${srdicka.length} z ${VZKAZY.length}</p>`+(srdicka.map(i=>`<p class="listek">${VZKAZY[i]}</p>`).join('')||'<p>Hledej je na mapě.</p>')]);
+STRANY.push(['💌','']);
 
 const el=id=>document.getElementById(id);
 const list=el('list'),zalozky=el('zalozky');
@@ -106,5 +104,6 @@ list.addEventListener('touchend',e=>{
 });
 ukaz();
 </script>
+<script src="psanicka.js"></script>
 </body>
 </html>
