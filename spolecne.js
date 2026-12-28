@@ -7,7 +7,7 @@ function hotovo(cislo){
 // co ho čeká před každou misí (texty si klidně přepiš)
 const MISE={
   'park.html':['🌷','Mise 1: Park','Cestou mi natrhej kytici. Ťukni na 10 kytek.'],
-  'kviz.html':['❓','Mise 2: Kvíz o nás','Ukaž, co o nás víš. Vyber správnou odpověď.'],
+   'kviz.html':['💗','Mise 2: Co cítíš?','Odpověz upřímně, žádná odpověď není špatná.'],
   'kavarna.html':['☕','Mise 3: Kavárna','Zahrajeme si pexeso. Najdi všechny dvojice.'],
   'otazky.html':['💞','Mise 4: Jak mě znáš','Pár otázek o mně. Dobře přemýšlej!'],
   'dest.html':['🌧️','Mise 5: Déšť','Chytej srdíčka a vyhni se kapkám.'],
