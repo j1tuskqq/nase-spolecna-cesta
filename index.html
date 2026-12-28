@@ -4,219 +4,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naše společná cesta ♡</title>
+<title>Naše společná cesta 💜</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:#fff;
+ background:radial-gradient(ellipse at 50% 30%,#49316e,#17152f 65%,#0b1022);
+ overflow-x:hidden;
 }
-
-body {
-  min-height: 100vh;
-  background: radial-gradient(ellipse at center, #382440, #171323 70%);
-  color: #fff5fc;
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
+header{text-align:center;padding:35px 15px 10px}
+h1{font-size:clamp(30px,6vw,55px);margin:0;color:#f6d9ff}
+header p{color:#d9c6ed;letter-spacing:2px}
+.scene{
+ min-height:520px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ padding:20px;
 }
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{
+ position:absolute;width:3px;height:3px;background:white;
+ border-radius:50%;box-shadow:0 0 9px white;
 }
-
-.star {
-  position: absolute;
-  color: #f5c9e5;
-  animation: glow 3s infinite alternate;
+.moon{
+ position:absolute;right:13%;top:35px;width:75px;height:75px;
+ border-radius:50%;background:#fff1d2;
+ box-shadow:0 0 45px #ffe6c1;
 }
-
-@keyframes glow {
-  from { opacity: .2; }
-  to { opacity: 1; }
+.ground{
+ position:absolute;bottom:40px;width:100%;height:100px;
+ background:linear-gradient(transparent,#302747);
 }
-
-.content {
-  padding: 25px;
-  max-width: 750px;
-  animation: appear 1.5s ease;
+.bench{
+ position:absolute;bottom:105px;width:300px;height:18px;
+ background:#9a6b75;border-radius:8px;
+ box-shadow:0 12px 0 #644354;
 }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.bench:before,.bench:after{
+ content:"";position:absolute;top:15px;width:12px;height:65px;
+ background:#72505e;border-radius:5px;
 }
-
-.small {
-  color: #dca9cf;
-  letter-spacing: 5px;
-  font: 11px Arial, sans-serif;
-  text-transform: uppercase;
-  margin-bottom: 30px;
+.bench:before{left:35px}.bench:after{right:35px}
+.couple{
+ display:flex;align-items:flex-end;gap:12px;
+ z-index:2;position:relative;margin-top:20px;
 }
-
-h1 {
-  font-size: clamp(48px, 9vw, 88px);
-  font-weight: normal;
-  line-height: 1.1;
+.person{
+ width:125px;height:260px;position:relative;
+ cursor:pointer;transition:transform .2s;
 }
-
-h1 span {
-  display: block;
-  color: #eab5d3;
-  font-style: italic;
+.person:hover{transform:translateY(-7px)}
+.head{
+ position:absolute;top:8px;left:30px;width:66px;height:70px;
+ border-radius:43% 43% 45% 45%;background:#f4c9a9;
+ border:3px solid #392c47;z-index:3;
 }
-
-.heart {
-  color: #eab5d3;
-  font-size: 30px;
-  margin: 25px;
+.hair{
+ position:absolute;top:0;left:25px;width:76px;height:55px;
+ border-radius:50% 50% 25% 25%;background:#4b2d42;
+ z-index:4;
 }
-
-.description {
-  color: #c9bdcf;
-  font: 14px/2 Arial, sans-serif;
-  max-width: 440px;
-  margin: 0 auto 35px;
+.hair:after{
+ content:"";position:absolute;top:25px;left:-2px;
+ width:18px;height:75px;background:inherit;border-radius:15px;
 }
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
+.eye{
+ position:absolute;top:35px;width:6px;height:8px;
+ border-radius:50%;background:#30243c;z-index:5;
 }
-
-button {
-  padding: 15px 27px;
-  border-radius: 30px;
-  border: 1px solid #eab5d3;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  letter-spacing: 1px;
-  transition: .3s;
+.eye.left{left:47px}.eye.right{left:73px}
+.smile{
+ position:absolute;top:51px;left:57px;width:14px;height:7px;
+ border-bottom:2px solid #a34f62;border-radius:50%;z-index:5;
 }
-
-button:hover {
-  background: #eab5d3;
-  color: #211629;
-  transform: translateY(-3px);
+.bodypart{
+ position:absolute;top:72px;left:19px;width:89px;height:91px;
+ border-radius:25px 25px 12px 12px;
+ background:#bd83c9;border:3px solid #392c47;z-index:2;
 }
-
-.primary {
-  background: #eab5d3;
-  color: #25172b;
+.arm{
+ position:absolute;top:84px;width:22px;height:75px;
+ border-radius:15px;background:#f4c9a9;
+ border:2px solid #392c47;z-index:1;
 }
-
-#story {
-  display: none;
-  margin-top: 35px;
-  color: #eab5d3;
-  font: 15px/2 Arial, sans-serif;
+.arm.left{left:10px;transform:rotate(12deg)}
+.arm.right{right:9px;transform:rotate(-12deg)}
+.legs{
+ position:absolute;top:151px;left:31px;display:flex;gap:10px;
 }
-
-#story h2 {
-  font: 40px Georgia, serif;
-  margin-bottom: 20px;
+.leg{
+ width:31px;height:72px;background:#555071;
+ border:3px solid #392c47;border-radius:8px;
 }
-
-footer {
-  position: fixed;
-  bottom: 25px;
-  color: #9c8ba7;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 2px;
+.shoe{
+ position:absolute;top:213px;width:39px;height:17px;
+ border-radius:12px 15px 8px 8px;background:#f5d5e8;
+ border:3px solid #392c47;
 }
-
-@media(max-width: 500px) {
-  h1 { font-size: 48px; }
-  .small { letter-spacing: 3px; }
+.shoe.left{left:23px}.shoe.right{left:66px}
+.person.second .hair{background:#302a3d}
+.person.second .bodypart{background:#719bb5}
+.person.second .leg{background:#414d70}
+.person.second .head{background:#dcae91}
+.person.second .arm{background:#dcae91}
+.person.second .shoe{background:#d6e0ed}
+.hint{
+ position:absolute;bottom:22px;z-index:4;
+ color:#e7d5f3;text-align:center;font-size:14px;
 }
+button{
+ border:0;border-radius:25px;padding:12px 20px;
+ background:#d6a5e8;color:#281b3d;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(1.12)}
+.modal{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:#090817dd;align-items:center;justify-content:center;
+ padding:15px;
+}
+.modal.open{display:flex}
+.panel{
+ width:min(600px,100%);max-height:90vh;overflow:auto;
+ background:#29213f;border:1px solid #a77cbd;
+ border-radius:22px;padding:22px;
+ box-shadow:0 0 50px #0008;
+}
+.panel h2{text-align:center;color:#f2d5ff}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tabs button{font-size:13px;padding:9px 13px}
+.options{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:20px 0;
+}
+.option{
+ background:#403454;border:1px solid #745b8c;
+ padding:13px 5px;border-radius:12px;text-align:center;
+ cursor:pointer;font-size:14px;
+}
+.option:hover{background:#654b7b}
+.option.selected{outline:2px solid #f3c9ff}
+.close{display:block;margin:15px auto 0}
 </style>
 </head>
 
 <body>
+<header>
+<h1>Naše společná cesta</h1>
+<p>JEDEN PŘÍBĚH · DVA LIDÉ · NEKONEČNO VZPOMÍNEK</p>
+</header>
 
+<div class="scene">
 <div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="ground"></div>
 
-<main class="content" id="home">
-  <div class="small">A little story about us</div>
+<div class="couple">
+<div class="person" onclick="openWardrobe(0)">
+<div class="hair" id="hair0"></div>
+<div class="head"><div class="eye left"></div><div class="eye right"></div><div class="smile"></div></div>
+<div class="arm left"></div><div class="arm right"></div>
+<div class="bodypart" id="top0"></div>
+<div class="legs"><div class="leg" id="pants0"></div><div class="leg" id="pants0b"></div></div>
+<div class="shoe left" id="shoes0"></div><div class="shoe right" id="shoes0b"></div>
+</div>
 
-  <h1>
-    Naše
-    <span>společná cesta</span>
-  </h1>
+<div class="person second" onclick="openWardrobe(1)">
+<div class="hair" id="hair1"></div>
+<div class="head"><div class="eye left"></div><div class="eye right"></div><div class="smile"></div></div>
+<div class="arm left"></div><div class="arm right"></div>
+<div class="bodypart" id="top1"></div>
+<div class="legs"><div class="leg" id="pants1"></div><div class="leg" id="pants1b"></div></div>
+<div class="shoe left" id="shoes1"></div><div class="shoe right" id="shoes1b"></div>
+</div>
+</div>
 
-  <div class="heart">♡</div>
+<div class="bench"></div>
+<div class="hint">Klikni na jednu z postaviček a vyber jí outfit ✨</div>
+</div>
 
-  <p class="description">
-    Dva lidé. Jeden příběh.
-    Nekonečně mnoho vzpomínek.
-    Tohle je náš malý svět, ve kterém
-    společně tvoříme něco jedinečného.
-  </p>
+<div style="text-align:center;padding:10px 20px 45px">
+<button onclick="alert('Další kapitoly společně vytvoříme! 💜')">Začít naši cestu ✨</button>
+</div>
 
-  <div class="buttons">
-    <button class="primary" onclick="start()">ZAČÍT NÁŠ PŘÍBĚH ♡</button>
-    <button onclick="about()">O NAŠÍ HŘE</button>
-  </div>
-
-  <div id="story">
-    <h2>Vítej v našem světě.</h2>
-    <p>
-      Každý příběh má svůj začátek.
-      A právě teď začíná ten náš. ♡
-    </p>
-    <br>
-    <button onclick="back()">ZPĚT</button>
-  </div>
-</main>
-
-<footer>MADE WITH ♡ JUST FOR US</footer>
+<div class="modal" id="wardrobe">
+<div class="panel">
+<h2 id="wardrobeTitle">Šatník</h2>
+<div class="tabs" id="tabs"></div>
+<div class="options" id="options"></div>
+<button class="close" onclick="closeWardrobe()">Uložit outfit a zavřít ✓</button>
+</div>
+</div>
 
 <script>
-const stars = document.getElementById("stars");
+const categories={
+ hair:[
+  {name:"Tmavé vlasy",color:"#4b2d42"},
+  {name:"Hnědé vlasy",color:"#805035"},
+  {name:"Blond vlasy",color:"#e5bd70"},
+  {name:"Černé vlasy",color:"#24212d"},
+  {name:"Růžové vlasy",color:"#d77fae"},
+  {name:"Fialové vlasy",color:"#8961b0"}
+ ],
+ top:[
+  {name:"Fialová mikina",color:"#bd83c9"},
+  {name:"Růžové tričko",color:"#e58db6"},
+  {name:"Bílá mikina",color:"#eee4ed"},
+  {name:"Modrá mikina",color:"#719bb5"},
+  {name:"Černá mikina",color:"#34313f"},
+  {name:"Krémový svetr",color:"#d9c3a1"}
+ ],
+ pants:[
+  {name:"Tmavé džíny",color:"#414d70"},
+  {name:"Černé kalhoty",color:"#282532"},
+  {name:"Světle modré džíny",color:"#7d9bb8"},
+  {name:"Fialové kalhoty",color:"#80618f"},
+  {name:"Růžová sukně",color:"#df94b8"},
+  {name:"Černá sukně",color:"#37303e"}
+ ],
+ shoes:[
+  {name:"Bílé boty",color:"#f5d5e8"},
+  {name:"Černé boty",color:"#292531"},
+  {name:"Růžové boty",color:"#e58db6"},
+  {name:"Fialové boty",color:"#a77cbd"},
+  {name:"Modré boty",color:"#8caecb"}
+ ]
+};
 
-for (let i = 0; i < 65; i++) {
-  const star = document.createElement("span");
-  star.className = "star";
-  star.textContent = "✦";
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.fontSize = (5 + Math.random() * 10) + "px";
-  star.style.animationDelay = Math.random() * 3 + "s";
-  stars.appendChild(star);
+const labels={hair:"Účesy",top:"Vrchní oblečení",pants:"Kalhoty a sukně",shoes:"Boty"};
+let activePerson=0;
+let activeCategory="hair";
+let outfits=[{},{}];
+
+function applyOutfit(person){
+ const outfit=outfits[person];
+ for(const category of Object.keys(categories)){
+  const item=categories[category][outfit[category]||0];
+  if(category==="hair"){
+   document.getElementById("hair"+person).style.background=item.color;
+  }else if(category==="top"){
+   document.getElementById("top"+person).style.background=item.color;
+  }else if(category==="pants"){
+   document.getElementById("pants"+person).style.background=item.color;
+   document.getElementById("pants"+person+"b").style.background=item.color;
+  }else if(category==="shoes"){
+   document.getElementById("shoes"+person).style.background=item.color;
+   document.getElementById("shoes"+person+"b").style.background=item.color;
+  }
+ }
 }
 
-function start() {
-  document.getElementById("story").style.display = "block";
-  document.querySelector(".small").style.display = "none";
-  document.querySelector("h1").style.display = "none";
-  document.querySelector(".heart").style.display = "none";
-  document.querySelector(".description").style.display = "none";
-  document.querySelector(".buttons").style.display = "none";
+function openWardrobe(person){
+ activePerson=person;
+ document.getElementById("wardrobeTitle").textContent=
+ person===0?"Šatník – první postavička":"Šatník – druhá postavička";
+ document.getElementById("wardrobe").classList.add("open");
+ renderTabs();
+ renderOptions();
 }
 
-function about() {
-  alert("Náš společný svět plný vzpomínek, dobrodružství a překvapení. ♡");
+function renderTabs(){
+ const tabs=document.getElementById("tabs");
+ tabs.innerHTML="";
+ Object.keys(categories).forEach(category=>{
+  const button=document.createElement("button");
+  button.textContent=labels[category];
+  button.onclick=()=>{
+   activeCategory=category;
+   renderTabs();
+   renderOptions();
+  };
+  if(category===activeCategory)button.style.background="#f1c7ff";
+  tabs.appendChild(button);
+ });
 }
 
-function back() {
-  document.getElementById("story").style.display = "none";
-  document.querySelector(".small").style.display = "block";
-  document.querySelector("h1").style.display = "block";
-  document.querySelector(".heart").style.display = "block";
-  document.querySelector(".description").style.display = "block";
-  document.querySelector(".buttons").style.display = "flex";
+function renderOptions(){
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ categories[activeCategory].forEach((item,index)=>{
+  const div=document.createElement("div");
+  div.className="option";
+  if((outfits[activePerson][activeCategory]||0)===index)div.classList.add("selected");
+  div.innerHTML="<div style='font-size:25px;margin-bottom:8px'>●</div>"+item.name;
+  div.querySelector("div").style.color=item.color;
+  div.onclick=()=>{
+   outfits[activePerson][activeCategory]=index;
+   applyOutfit(activePerson);
+   renderOptions();
+   localStorage.setItem("naseOutfity",JSON.stringify(outfits));
+  };
+  options.appendChild(div);
+ });
+}
+
+function closeWardrobe(){
+ document.getElementById("wardrobe").classList.remove("open");
+ localStorage.setItem("naseOutfity",JSON.stringify(outfits));
+}
+
+try{
+ const saved=JSON.parse(localStorage.getItem("naseOutfity"));
+ if(saved)outfits=saved;
+}catch(e){}
+
+applyOutfit(0);
+applyOutfit(1);
+
+for(let i=0;i<75;i++){
+ const star=document.createElement("div");
+ star.className="star";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.opacity=.3+Math.random()*.7;
+ document.getElementById("stars").appendChild(star);
 }
 </script>
-
 </body>
 </html>
