@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvíz</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
+<style>
+#moznosti button{display:block;width:100%}
+#moznosti button.dobre{background:#7bd389}
+#moznosti button.spatne{background:#bbb}
+#srdce{font-size:22px;min-height:30px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>❓ Kvíz o nás</h2>
+  <div id="srdce"></div>
+  <h3 id="otazka"></h3>
+  <div id="moznosti"></div>
+</div>
+<script src="spolecne.js"></script>
+<script>
+// otázka, možnosti, číslo správné odpovědi (první je 0)
+const OTAZKY=[
+  ['Kam dneska jdeme?',['Do kina','Do školy','Na poštu'],0],
+  ['Co k filmu nesmí chybět?',['Brokolice','Popcorn','Polévka'],1],
+  ['Kdo má v našem vztahu vždycky pravdu?',['Ty','Nikdo','Já 😇'],2],
+  ['Co mi udělá největší radost?',['Ponožky','Nic','Tvoje objetí'],2],
+  ['Jak moc tě mám ráda?',['Trochu','Nejvíc na světě','Jak kdy'],1]
+];
+let n=0;
+function ukaz(){
+  const [otazka,moznosti,spravne]=OTAZKY[n];
+  document.getElementById('otazka').textContent=otazka;
+  const div=document.getElementById('moznosti');
+  div.innerHTML='';
+  moznosti.forEach((text,i)=>{
+    const b=document.createElement('button');
+    b.textContent=text;
+    b.onclick=()=>{
+      if(i!=spravne){b.className='spatne';return}
+      b.className='dobre';
+      div.querySelectorAll('button').forEach(t=>t.disabled=true);
+      document.getElementById('srdce').textContent+='❤️';
+      setTimeout(()=>{
+        if(++n<OTAZKY.length)ukaz();
+        else hotovo(1);
+      },800);
+    };
+    div.append(b);
+  });
+}
+ukaz();
+</script>
+</body>
+</html>
