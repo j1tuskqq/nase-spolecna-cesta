@@ -109,4 +109,439 @@ button{font-family:inherit;cursor:pointer}
  background:linear-gradient(90deg,#40334f,#65506e,#40334f);
  position:relative;
  box-shadow:0 10px 0 #272238;
+}
 
+.windows{
+ display:flex;
+ justify-content:space-evenly;
+ padding-top:18px;
+}
+
+.window{
+ width:48px;
+ height:55px;
+ background:#ffdfaa;
+ border:5px solid #b68b9f;
+ box-shadow:0 0 20px #ffdca1;
+}
+
+.ground{
+ position:absolute;
+ bottom:0;
+ height:28%;
+ width:100%;
+ background:#292b43;
+ border-top:4px solid #73708b;
+}
+
+.bench{
+ position:absolute;
+ z-index:3;
+ bottom:210px;
+ width:240px;
+ height:14px;
+ background:#a36c5e;
+ border:3px solid #e1a18c;
+ border-radius:3px;
+}
+
+.bench:before,.bench:after{
+ content:"";
+ position:absolute;
+ top:10px;
+ width:9px;
+ height:48px;
+ background:#80564f;
+}
+.bench:before{left:25px}
+.bench:after{right:25px}
+
+.characters{
+ position:absolute;
+ bottom:220px;
+ z-index:5;
+ display:flex;
+ gap:13px;
+ align-items:flex-end;
+}
+
+.character{
+ width:105px;
+ height:140px;
+ border:0;
+ background:transparent;
+ position:relative;
+ transition:.2s;
+}
+
+.character:hover{transform:translateY(-8px)}
+
+.pixel{
+ position:absolute;
+ width:100%;
+ height:100%;
+ image-rendering:pixelated;
+}
+
+.head{
+ position:absolute;
+ top:5px;
+ left:29px;
+ width:47px;
+ height:48px;
+ background:#f0bb98;
+ border:4px solid #523d53;
+}
+
+.hair{
+ position:absolute;
+ top:0;
+ left:23px;
+ width:60px;
+ height:30px;
+ background:#54374c;
+ border:4px solid #392a45;
+}
+
+.hair:after{
+ content:"";
+ position:absolute;
+ top:20px;
+ left:-5px;
+ width:10px;
+ height:35px;
+ background:inherit;
+}
+
+.eye{
+ position:absolute;
+ top:28px;
+ left:40px;
+ width:5px;
+ height:5px;
+ background:#30263e;
+}
+
+.eye.right{left:60px}
+
+.body{
+ position:absolute;
+ top:54px;
+ left:26px;
+ width:55px;
+ height:55px;
+ background:#c77ba8;
+ border:4px solid #513950;
+}
+
+.legs{
+ position:absolute;
+ top:105px;
+ left:30px;
+ width:48px;
+ height:25px;
+ background:#33314c;
+ border:4px solid #29263d;
+}
+
+.guy .hair{background:#332c3d}
+.guy .body{background:#7195a9}
+.girl .hair{background:#70445b}
+
+.name{
+ position:absolute;
+ top:-22px;
+ width:100%;
+ text-align:center;
+ font-weight:900;
+ color:#ffe2f0;
+ text-shadow:1px 2px #30233c;
+ font-size:12px;
+}
+
+.hint{
+ position:absolute;
+ bottom:165px;
+ z-index:6;
+ font-size:13px;
+ color:#f4d7ed;
+ animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-5px)}
+}
+
+.buttons{
+ position:absolute;
+ z-index:8;
+ bottom:55px;
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ justify-content:center;
+ width:100%;
+ padding:0 15px;
+}
+
+.mainbtn,.secondary{
+ border:0;
+ border-radius:14px;
+ padding:16px 27px;
+ font-weight:900;
+ font-size:15px;
+ transition:.2s;
+}
+
+.mainbtn{
+ background:linear-gradient(135deg,#f3a8ca,#ce82b5);
+ color:#492b4d;
+ box-shadow:0 6px 0 #995b91,0 0 25px #e69ac4;
+}
+
+.secondary{
+ background:#55506d;
+ color:white;
+ border:2px solid #a69ab8;
+}
+
+.mainbtn:hover,.secondary:hover{transform:translateY(-4px)}
+
+.footer{
+ position:absolute;
+ bottom:15px;
+ color:#bdb2d1;
+ font-size:11px;
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#100e20dd;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal.show{display:flex}
+
+.panel{
+ background:#302b48;
+ border:3px solid #d59ac0;
+ border-radius:22px;
+ padding:25px;
+ width:min(420px,100%);
+ max-height:90vh;
+ overflow:auto;
+ text-align:center;
+ box-shadow:0 0 40px #d58bb555;
+}
+
+.panel h2{color:#ffd4e9}
+
+.options{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:14px 0;
+}
+
+.options button{
+ border:2px solid #b38da9;
+ border-radius:10px;
+ background:#49405f;
+ color:white;
+ padding:10px;
+}
+
+.options button.active{
+ background:#e3a1c4;
+ color:#39233e;
+}
+
+.close{
+ margin-top:20px;
+ background:#e9a4c6;
+ color:#39243d;
+ border:0;
+ border-radius:10px;
+ padding:12px 25px;
+ font-weight:900;
+}
+
+.preview{
+ font-size:65px;
+ margin:15px;
+}
+
+@media(max-height:700px){
+ .cinema{margin-top:20px}
+ .characters{bottom:190px}
+ .bench{bottom:180px}
+ .hint{bottom:145px}
+ .buttons{bottom:35px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+ <div class="stars"></div>
+ <div class="moon">☾</div>
+
+ <div class="top">
+  <div class="logo">NÁŠ MALÝ SVĚT ♡</div>
+  <div class="subtitle">Náš příběh právě začíná...</div>
+ </div>
+
+ <div class="cinema">
+  <div class="sign">CINEMA ♡</div>
+  <div class="building">
+   <div class="windows">
+    <div class="window"></div>
+    <div class="window"></div>
+    <div class="window"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="ground"></div>
+ <div class="bench"></div>
+
+ <div class="characters">
+  <button class="character girl" onclick="openWardrobe(0)">
+   <div class="name">ONA ♡</div>
+   <div class="pixel">
+    <div class="hair" id="hair0"></div>
+    <div class="head"></div>
+    <div class="eye"></div><div class="eye right"></div>
+    <div class="body" id="body0"></div>
+    <div class="legs"></div>
+   </div>
+  </button>
+
+  <button class="character guy" onclick="openWardrobe(1)">
+   <div class="name">ON ♡</div>
+   <div class="pixel">
+    <div class="hair" id="hair1"></div>
+    <div class="head"></div>
+    <div class="eye"></div><div class="eye right"></div>
+    <div class="body" id="body1"></div>
+    <div class="legs"></div>
+   </div>
+  </button>
+ </div>
+
+ <div class="hint">↑ Klikni na postavičku a uprav její vzhled ↑</div>
+
+ <div class="buttons">
+  <button class="mainbtn" onclick="startGame()">♡ ZAČÍT HRÁT</button>
+  <button class="secondary" onclick="showHelp()">Jak hrát?</button>
+ </div>
+
+ <div class="footer">vyrobeno s láskou ♡</div>
+</div>
+
+<!-- ŠATNÍK -->
+
+<div class="modal" id="wardrobe">
+ <div class="panel">
+  <h2>Tvůj šatník ♡</h2>
+  <div class="preview">🧍</div>
+  <p>Vyber si svůj vlastní styl!</p>
+
+  <p>Vlasy</p>
+  <div class="options">
+   <button onclick="changeHair('#70445b')">Hnědé</button>
+   <button onclick="changeHair('#29253b')">Černé</button>
+   <button onclick="changeHair('#d6a36e')">Blond</button>
+   <button onclick="changeHair('#b76a91')">Růžové</button>
+  </div>
+
+  <p>Oblečení</p>
+  <div class="options">
+   <button onclick="changeBody('#c77ba8')">Růžové</button>
+   <button onclick="changeBody('#7195a9')">Modré</button>
+   <button onclick="changeBody('#8b9b76')">Zelené</button>
+   <button onclick="changeBody('#66516f')">Fialové</button>
+   <button onclick="changeBody('#e0b27e')">Béžové</button>
+  </div>
+
+  <button class="close" onclick="closeWardrobe()">Hotovo ♡</button>
+ </div>
+</div>
+
+<!-- JAK HRÁT -->
+
+<div class="modal" id="help">
+ <div class="panel">
+  <h2>Jak hrát? ♡</h2>
+  <p>Vítej v našem malém světě!</p>
+  <p>♡ Kliknutím na postavičky si upravíš jejich vzhled.</p>
+  <p>♡ Tlačítkem Začít hrát se vydáš na společnou cestu.</p>
+  <p>♡ Čekají tě vzpomínky, dobrodružství, kvízy a překvapení.</p>
+  <p>♡ Prozkoumávej svět vlastním tempem.</p>
+  <button class="close" onclick="closeHelp()">Rozumím ♡</button>
+ </div>
+</div>
+
+<!-- START -->
+
+<div class="modal" id="start">
+ <div class="panel">
+  <h2>Tak jdeme na to! ♡</h2>
+  <p>Každý velký příběh někde začíná...</p>
+  <p>A ten náš začíná právě tady.</p>
+  <p>Společně vytvoříme spoustu krásných vzpomínek.</p>
+  <button class="close" onclick="closeStart()">Pokračovat ♡</button>
+ </div>
+</div>
+
+<script>
+let currentCharacter=0;
+
+function openWardrobe(id){
+ currentCharacter=id;
+ document.getElementById('wardrobe').classList.add('show');
+}
+
+function closeWardrobe(){
+ document.getElementById('wardrobe').classList.remove('show');
+}
+
+function changeHair(color){
+ document.getElementById('hair'+currentCharacter).style.background=color;
+}
+
+function changeBody(color){
+ document.getElementById('body'+currentCharacter).style.background=color;
+}
+
+function showHelp(){
+ document.getElementById('help').classList.add('show');
+}
+
+function closeHelp(){
+ document.getElementById('help').classList.remove('show');
+}
+
+function startGame(){
+ document.getElementById('start').classList.add('show');
+}
+
+function closeStart(){
+ document.getElementById('start').classList.remove('show');
+}
+
+</script>
+
+</body>
+</html>
+```
