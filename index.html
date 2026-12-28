@@ -1,222 +1,222 @@
-```html
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Náš malý svět ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naše společná cesta ♡</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#17172c;color:white;font-family:Nunito,sans-serif}
-button{font:inherit;cursor:pointer}
-.scene{
- min-height:100vh;position:relative;overflow:hidden;
- background:radial-gradient(ellipse at 75% 30%,#795579,transparent 40%),
- linear-gradient(#1b1b38,#49334e 70%,#252238);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{padding:25px 6%;display:flex;justify-content:space-between}
-.logo{color:#ffd2e8;font-weight:900;letter-spacing:3px}
-main{width:min(1150px,92%);margin:auto;min-height:80vh;
- display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:25px}
-h1{font:700 clamp(48px,7vw,85px) 'Playfair Display';line-height:1.05}
-h1 em{color:#ffafd2}
-.intro p{color:#e0d0e5;line-height:1.9;max-width:390px}
-.tag{color:#ffafd2;letter-spacing:4px;font-size:11px;font-weight:900}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.actions button{padding:14px 22px;border-radius:13px;font-weight:900}
-.play{background:linear-gradient(135deg,#ffd0e5,#e68cbb);color:#482942;border:0}
-.help{background:#ffffff12;color:white;border:1px solid #ffffff55}
-button:hover{filter:brightness(1.12)}
-.world{height:530px;position:relative;display:flex;align-items:flex-end;justify-content:center}
-.moon{position:absolute;right:12%;top:10px;width:75px;height:75px;border-radius:50%;background:#ffebcf;box-shadow:0 0 45px #ffe2c9}
-.cinema{position:absolute;top:85px;width:88%;height:280px;background:#30243e;border:4px solid #a87b9d;box-shadow:0 0 35px #e89bc455}
-.roof{height:75px;background:linear-gradient(90deg,#65415e,#a46e8b,#65415e);display:grid;place-items:center;border-bottom:5px solid #f3b4d2}
-.roof b{font:700 32px 'Playfair Display';letter-spacing:8px;color:#ffe1ed;text-shadow:0 0 15px white}
-.lights{text-align:center;background:#d990b4;color:#fff4d8;letter-spacing:10px;padding:5px}
-.facade{height:170px;display:flex;align-items:center;justify-content:space-evenly}
-.window,.door{border:6px solid #a77a96;background:linear-gradient(140deg,#ffe5b8,#bc839d);height:120px;width:25%;box-shadow:0 0 20px #ffd9a555}
-.door{height:145px;width:27%;position:relative}
-.door:after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;background:#fff2bd}
-.ground{position:absolute;bottom:0;width:120%;height:130px;background:linear-gradient(#514257,#282337);border-top:3px solid #9a849c}
-.bench{position:absolute;bottom:105px;width:74%;height:16px;background:#ad7566;border:3px solid #e8ad94;z-index:2}
-.bench:before{content:"";position:absolute;top:-40px;width:100%;height:20px;background:#b67d6d;border:3px solid #e8ad94}
-.bench:after{content:"";position:absolute;top:12px;left:15%;width:8px;height:43px;background:#80564f;box-shadow:260px 0 #80564f}
-.people{position:absolute;z-index:4;bottom:115px;display:flex;gap:8px}
-.person{width:125px;height:145px;border:0;background:none;position:relative;transition:.25s}
-.person:hover{transform:translateY(-7px)}
-.person svg{width:100%;height:100%;overflow:visible}
-.name{position:absolute;top:-22px;width:100%;font-size:11px;font-weight:900;color:#ffdaec;letter-spacing:2px}
-.hint{position:absolute;bottom:25px;color:#f5d4e6;font-size:12px}
-.stars{position:absolute;inset:0;pointer-events:none}
-.star{position:absolute;color:#fff3dc;animation:blink 2s infinite alternate}
-@keyframes blink{to{opacity:.2;transform:scale(.7)}}
-footer{text-align:center;color:#bbaac8;padding:12px;font-size:11px}
-.modal{display:none;position:fixed;inset:0;z-index:10;background:#100d20df;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.panel{width:min(420px,100%);background:linear-gradient(140deg,#49334f,#242039);border:1px solid #f1afd0;border-radius:22px;padding:25px;text-align:center;max-height:90vh;overflow:auto}
-.panel h2{font:700 29px 'Playfair Display';color:#ffd4e8}
-.panel p{color:#e1d3e7;line-height:1.8}
-.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
-.choices button{padding:10px 15px;background:#58435f;color:white;border:1px solid #b68da9;border-radius:10px}
-.color{width:30px;height:30px;padding:0!important;border-radius:50%!important}
-.close{background:#f2afd0;color:#482942;border:0;border-radius:11px;padding:12px 25px;font-weight:900}
-@media(max-width:750px){
- main{grid-template-columns:1fr;padding-top:25px}
- .intro{text-align:center}
- .intro p{margin:auto}
- .actions{justify-content:center}
- .world{height:420px}
- .cinema{top:35px}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #382440, #171323 70%);
+  color: #fff5fc;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #f5c9e5;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+.content {
+  padding: 25px;
+  max-width: 750px;
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+  color: #dca9cf;
+  letter-spacing: 5px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+h1 span {
+  display: block;
+  color: #eab5d3;
+  font-style: italic;
+}
+
+.heart {
+  color: #eab5d3;
+  font-size: 30px;
+  margin: 25px;
+}
+
+.description {
+  color: #c9bdcf;
+  font: 14px/2 Arial, sans-serif;
+  max-width: 440px;
+  margin: 0 auto 35px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+button {
+  padding: 15px 27px;
+  border-radius: 30px;
+  border: 1px solid #eab5d3;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #eab5d3;
+  color: #211629;
+  transform: translateY(-3px);
+}
+
+.primary {
+  background: #eab5d3;
+  color: #25172b;
+}
+
+#story {
+  display: none;
+  margin-top: 35px;
+  color: #eab5d3;
+  font: 15px/2 Arial, sans-serif;
+}
+
+#story h2 {
+  font: 40px Georgia, serif;
+  margin-bottom: 20px;
+}
+
+footer {
+  position: fixed;
+  bottom: 25px;
+  color: #9c8ba7;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 500px) {
+  h1 { font-size: 48px; }
+  .small { letter-spacing: 3px; }
 }
 </style>
 </head>
+
 <body>
-<div class="scene">
- <div class="stars" id="stars"></div>
- <header><div class="logo">♡ NÁŠ MALÝ SVĚT</div></header>
 
- <main>
-  <section class="intro">
-   <div class="tag">OUR LITTLE STORY</div>
-   <h1>Náš malý<br><em>svět ♡</em></h1>
-   <p>Dva lidé. Jeden společný příběh. Spousta vzpomínek, dobrodružství a okamžiků, které patří jen nám.</p>
-   <div class="actions">
-    <button class="play" onclick="modal('start')">♡ Začít hrát</button>
-    <button class="help" onclick="modal('help')">Jak hrát?</button>
-   </div>
-  </section>
+<div class="stars" id="stars"></div>
 
-  <section class="world">
-   <div class="moon"></div>
-   <div class="cinema">
-    <div class="roof"><b>CINEMA</b></div>
-    <div class="lights">✦ ✧ ✦ ✧ ✦ ✧ ✦</div>
-    <div class="facade"><div class="window"></div><div class="door"></div><div class="window"></div></div>
-   </div>
-   <div class="ground"></div>
-   <div class="bench"></div>
+<main class="content" id="home">
+  <div class="small">A little story about us</div>
 
-   <div class="people">
-    <button class="person" onclick="edit(0)">
-     <span class="name">ONA ♡</span>
-     <svg viewBox="0 0 125 145" shape-rendering="crispEdges">
-      <g id="girl">
-       <path fill="#57364f" d="M25 42V16H37V8H85V16H97V42H105V96H92V65H33V96H20V42Z"/>
-       <path fill="#f3c5a8" d="M33 25H92V57H85V69H40V57H33Z"/>
-       <path fill="#57364f" d="M33 29V17H45V23H57V17H75V23H92V35H80V29H45V35H33Z"/>
-       <path fill="#33273d" d="M43 44H55V50H43ZM70 44H82V50H70Z"/>
-       <path fill="#e9b5d1" d="M40 69H85V78H98V108H27V78H40Z"/>
-       <path fill="#f3c5a8" d="M27 79H39V100H27ZM86 79H98V100H86Z"/>
-       <path fill="#8d8bab" d="M32 108H93V123H83V132H66V123H59V132H42V123H32Z"/>
-       <path fill="#fff0e8" d="M42 129H59V138H28V133H42ZM66 129H83V133H98V138H66Z"/>
-      </g>
-     </svg>
-    </button>
-    <button class="person" onclick="edit(1)">
-     <span class="name">ON ♡</span>
-     <svg viewBox="0 0 125 145" shape-rendering="crispEdges">
-      <g id="boy">
-       <path fill="#332d3f" d="M25 42V16H37V8H85V16H97V42H105V96H92V65H33V96H20V42Z"/>
-       <path fill="#e9b99d" d="M33 25H92V57H85V69H40V57H33Z"/>
-       <path fill="#332d3f" d="M33 29V17H45V23H57V17H75V23H92V35H80V29H45V35H33Z"/>
-       <path fill="#33273d" d="M43 44H55V50H43ZM70 44H82V50H70Z"/>
-       <path fill="#7595b4" d="M40 69H85V78H98V108H27V78H40Z"/>
-       <path fill="#e9b99d" d="M27 79H39V100H27ZM86 79H98V100H86Z"/>
-       <path fill="#343347" d="M32 108H93V123H83V132H66V123H59V132H42V123H32Z"/>
-       <path fill="#fff0e8" d="M42 129H59V138H28V133H42ZM66 129H83V133H98V138H66Z"/>
-      </g>
-     </svg>
-    </button>
-   </div>
-   <div class="hint">✦ Klikni na postavičku a uprav její vzhled ✦</div>
-  </section>
- </main>
- <footer>Vytvořeno s láskou ♡</footer>
-</div>
+  <h1>
+    Naše
+    <span>společná cesta</span>
+  </h1>
 
-<div class="modal" id="editor">
- <div class="panel">
-  <h2>Tvůj šatník ♡</h2>
-  <p id="who"></p>
-  <h3>Barva vlasů</h3>
-  <div class="choices">
-   <button class="color" style="background:#57364f" onclick="change('hair','#57364f')"></button>
-   <button class="color" style="background:#332d3f" onclick="change('hair','#332d3f')"></button>
-   <button class="color" style="background:#d6a36e" onclick="change('hair','#d6a36e')"></button>
-   <button class="color" style="background:#c77a92" onclick="change('hair','#c77a92')"></button>
-   <button class="color" style="background:#b9a2c9" onclick="change('hair','#b9a2c9')"></button>
+  <div class="heart">♡</div>
+
+  <p class="description">
+    Dva lidé. Jeden příběh.
+    Nekonečně mnoho vzpomínek.
+    Tohle je náš malý svět, ve kterém
+    společně tvoříme něco jedinečného.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="start()">ZAČÍT NÁŠ PŘÍBĚH ♡</button>
+    <button onclick="about()">O NAŠÍ HŘE</button>
   </div>
-  <h3>Oblečení</h3>
-  <div class="choices">
-   <button onclick="change('clothes','#e9b5d1')">Růžová</button>
-   <button onclick="change('clothes','#7595b4')">Modrá</button>
-   <button onclick="change('clothes','#8b9b76')">Zelená</button>
-   <button onclick="change('clothes','#a18ac5')">Fialová</button>
-   <button onclick="change('clothes','#383448')">Černá</button>
+
+  <div id="story">
+    <h2>Vítej v našem světě.</h2>
+    <p>
+      Každý příběh má svůj začátek.
+      A právě teď začíná ten náš. ♡
+    </p>
+    <br>
+    <button onclick="back()">ZPĚT</button>
   </div>
-  <button class="close" onclick="closeEditor()">Hotovo ♡</button>
- </div>
-</div>
+</main>
 
-<div class="modal" id="start"><div class="panel">
- <h2>Náš příběh začíná ♡</h2>
- <p>Večer před kinem. Dvě postavičky a jedna malá obálka čekající na otevření...</p>
- <button class="close" onclick="modal('start')">Zavřít</button>
-</div></div>
-
-<div class="modal" id="help"><div class="panel">
- <h2>Jak hrát? ♡</h2>
- <p>Uprav si postavičky, začni příběh a objevuj vzpomínky, dobrodružství, kvízy a minihry.</p>
- <button class="close" onclick="modal('help')">Rozumím ♡</button>
-</div></div>
+<footer>MADE WITH ♡ JUST FOR US</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let selected=0;
-function modal(id){$(id).classList.toggle('show')}
-function edit(id){
- selected=id;
- $('who').textContent=id?'Upravuješ jeho postavičku':'Upravuješ její postavičku';
- $('editor').classList.add('show');
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (5 + Math.random() * 10) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
 }
-function change(type,color){
- const group=$(selected?'boy':'girl');
- const selector=type==='hair'?'#57364f, #332d3f':'#e9b5d1, #7595b4';
- group.querySelectorAll('path').forEach(p=>{
-  const current=p.getAttribute('fill');
-  if(type==='hair' && p.dataset.hair==='1' || type==='hair' && selector.includes(current)){
-   p.setAttribute('fill',color);p.dataset.hair='1';
-  }
-  if(type==='clothes' && p.dataset.clothes==='1' || type==='clothes' && selector.includes(current)){
-   p.setAttribute('fill',color);p.dataset.clothes='1';
-  }
- });
- save();
+
+function start() {
+  document.getElementById("story").style.display = "block";
+  document.querySelector(".small").style.display = "none";
+  document.querySelector("h1").style.display = "none";
+  document.querySelector(".heart").style.display = "none";
+  document.querySelector(".description").style.display = "none";
+  document.querySelector(".buttons").style.display = "none";
 }
-function save(){
- localStorage.setItem('looks',JSON.stringify({
-  girl:$('girl').innerHTML,boy:$('boy').innerHTML
- }));
+
+function about() {
+  alert("Náš společný svět plný vzpomínek, dobrodružství a překvapení. ♡");
 }
-function load(){
- try{
-  const data=JSON.parse(localStorage.getItem('looks'));
-  if(data){$('girl').innerHTML=data.girl;$('boy').innerHTML=data.boy}
- }catch(e){}
-}
-function closeEditor(){save();$('editor').classList.remove('show')}
-load();
-for(let i=0;i<65;i++){
- const s=document.createElement('span');
- s.className='star';s.textContent=i%3?'✦':'·';
- s.style.left=Math.random()*100+'%';
- s.style.top=Math.random()*100+'%';
- s.style.animationDelay=Math.random()*3+'s';
- $('stars').appendChild(s);
+
+function back() {
+  document.getElementById("story").style.display = "none";
+  document.querySelector(".small").style.display = "block";
+  document.querySelector("h1").style.display = "block";
+  document.querySelector(".heart").style.display = "block";
+  document.querySelector(".description").style.display = "block";
+  document.querySelector(".buttons").style.display = "flex";
 }
 </script>
+
 </body>
 </html>
-```
