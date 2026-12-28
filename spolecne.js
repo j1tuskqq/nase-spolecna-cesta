@@ -26,10 +26,26 @@ function ohnostroj(x,y,pocet){
 }
 addEventListener('pointerdown',e=>ohnostroj(e.clientX,e.clientY,5));
 
+// co se zapíše do deníku po splnění mise
+function zapis(){
+  const texty={
+    'otazky.html':()=>'Správné odpovědi:\n'+Q.map(q=>q[0]+' → '+q[1][q[2]]).join('\n'),
+    'melodie.html':()=>'Zopakoval jsi po mně:\n'+rada.map(i=>znaky[i]).join(' '),
+    'dest.html':()=>`V dešti jsi chytil:\n💖 srdíčka: ${chyceno['💖']}\n💛 zlatá srdíčka: ${chyceno['💛']}\n💧 kapky: ${chyceno['💧']}`,
+    'darek.html':()=>'Našel jsi dárek 🎁\nPočet pokusů: '+[...document.querySelectorAll('#g button')].filter(b=>b.textContent!='🌿').length+'\nUvnitř byla pusa 💋',
+    'kino.html':()=>'Dorazil jsi na naše rande do kina 🎬🍿'
+  };
+  if(!texty[stranka])return;
+  const vse=JSON.parse(localStorage.getItem('zapisy')||'{}');
+  vse[stranka]=texty[stranka]()+'\n📅 '+new Date().toLocaleDateString('cs-CZ');
+  localStorage.setItem('zapisy',JSON.stringify(vse));
+}
+
 let uzHotovo=false;
 function hotovo(){
   if(uzHotovo)return;
   uzHotovo=true;
+  zapis();
   const i=MISE.findIndex(m=>m[0]==stranka);
   const kytice=document.getElementById('kytice');
   if(kytice)localStorage.setItem('kytky',kytice.textContent);
