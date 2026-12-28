@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"></div>
+<script src="spolecne.js"></script>
+<script>
+document.getElementById('b').innerHTML='<h2>🌧️ Chyť 10 srdíček</h2><p id="s">0</p><div id="p" style="position:relative;height:400px;overflow:hidden;background:#41518a;border-radius:14px"></div>';
+let body=0;
+const casovac=setInterval(()=>{
+  if(document.getElementById('uvodmise'))return;
+  const spatne=Math.random()<.35,e=document.createElement('span');
+  e.textContent=spatne?'💧':'❤️';
+  e.style.cssText=`position:absolute;font-size:36px;cursor:pointer;left:${Math.random()*85}%`;
+  document.getElementById('p').append(e);
+  e.animate([{top:'-12%'},{top:'105%'}],3000).onfinish=()=>e.remove();
+  e.onpointerdown=()=>{
+    e.remove();
+    body=Math.max(0,body+(spatne?-1:1));
+    document.getElementById('s').textContent=body;
+    if(body==10){clearInterval(casovac);hotovo(4)}
+  };
+},600);
+</script>
