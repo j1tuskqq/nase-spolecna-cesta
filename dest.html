@@ -34,11 +34,11 @@ function smycka(){
   if(!ceka&&!konec&&t%32==0)veci.push({x:30+Math.random()*(W-60),y:-20,z:Math.random()<.3?'💧':Math.random()<.1?'💛':'💖'});
   veci=veci.filter(o=>{
     o.y+=3;znak(o.z,o.x,o.y,34);
-    if(Math.abs(o.x-hrac)<45&&o.y>H-140&&o.y<H-60){
+    if(body<15&&Math.abs(o.x-hrac)<45&&o.y>H-140&&o.y<H-60){
       chyceno[o.z]++;
       body=Math.max(0,body+(o.z=='💧'?-1:o.z=='💛'?3:1));
       document.getElementById('s').textContent=Math.min(body,15);
-      if(body>=15){veci=[];hotovo()}
+      if(body>=15){hotovo();return false}
       return false;
     }
     return o.y<H;
