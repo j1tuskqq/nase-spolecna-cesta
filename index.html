@@ -3,234 +3,69 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Naše společná cesta 💜</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:white;font-family:Georgia,serif;
- background:radial-gradient(ellipse at 50% 35%,#55416e,#24213d 55%,#111426);
- min-height:100vh;overflow-x:hidden
+ margin:0;background:#19182e;color:white;
+ font-family:Georgia,serif;
 }
-header{text-align:center;padding:35px 15px 5px}
-h1{font-size:clamp(34px,6vw,57px);color:#f5d9ff;margin:0;text-shadow:0 0 25px #d6a5ff}
-header p{letter-spacing:3px;color:#d9c6e8;font-size:12px}
-.scene{
- height:540px;position:relative;display:flex;
- align-items:flex-end;justify-content:center;overflow:hidden
+header{text-align:center;padding:35px 12px 12px}
+h1{font-size:clamp(32px,6vw,55px);color:#f3d4ff;margin:0;text-shadow:0 0 20px #c38bdf}
+header p{font-size:11px;letter-spacing:3px;color:#d4c2e6}
+.scene{max-width:1000px;margin:auto}
+canvas{width:100%;height:auto;display:block;cursor:pointer}
+.hint{text-align:center;color:#ddcce9;font-size:14px;padding:0 10px}
+.actions{text-align:center;padding:15px 15px 45px}
+button{
+ border:0;border-radius:22px;padding:12px 21px;
+ background:#d9afea;color:#30203c;font-weight:bold;
+ cursor:pointer;font-size:14px
 }
-.stars{position:absolute;inset:0}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 9px white}
-.moon{
- position:absolute;right:13%;top:45px;width:75px;height:75px;
- border-radius:50%;background:#fff0d4;box-shadow:0 0 45px #ffe4bb
-}
-.ground{
- position:absolute;bottom:0;width:100%;height:130px;
- background:linear-gradient(transparent,#302b46 35%,#25223a)
-}
-.bench{
- position:absolute;bottom:95px;width:340px;height:19px;
- border-radius:8px;background:linear-gradient(#c18b91,#795568);
- box-shadow:0 10px 0 #594052,0 16px 25px #080817
-}
-.bench:before,.bench:after{
- content:"";position:absolute;top:15px;width:13px;height:78px;
- background:linear-gradient(90deg,#65475c,#a27580);
- border-radius:5px
-}
-.bench:before{left:35px}.bench:after{right:35px}
-.couple{
- display:flex;gap:4px;position:relative;z-index:2;
- margin-bottom:85px;align-items:flex-end
-}
-.person{
- width:145px;height:270px;position:relative;
- cursor:pointer;transition:transform .25s;
- filter:drop-shadow(0 8px 8px #1115)
-}
-.person:hover{transform:translateY(-7px)}
-.head{
- position:absolute;top:13px;left:40px;width:68px;height:75px;
- border-radius:46% 46% 48% 48%;
- background:linear-gradient(110deg,#ffdfc4,#d99e85);
- box-shadow:inset -7px -3px 8px #9c625044;
- z-index:4
-}
-.hair{
- position:absolute;top:5px;left:35px;width:78px;height:55px;
- border-radius:50% 50% 35% 25%;
- background:#493047;z-index:5
-}
-.hair:before{
- content:"";position:absolute;top:22px;left:-4px;
- width:20px;height:93px;background:inherit;border-radius:15px
-}
-.hair:after{
- content:"";position:absolute;top:20px;right:-5px;
- width:19px;height:88px;background:inherit;border-radius:15px
-}
-.eye{
- position:absolute;top:43px;width:6px;height:8px;
- border-radius:50%;background:#352638;z-index:6
-}
-.eye.left{left:59px}.eye.right{left:85px}
-.smile{
- position:absolute;top:58px;left:69px;width:15px;height:8px;
- border-bottom:2px solid #a34f62;border-radius:50%;z-index:6
-}
-.neck{
- position:absolute;top:78px;left:65px;width:19px;height:22px;
- background:#e9b69e;z-index:2
-}
-.bodypart{
- position:absolute;top:91px;left:25px;width:100px;height:103px;
- border-radius:29px 29px 17px 17px;
- background:linear-gradient(120deg,#d9a1dc,#9668a9);
- border:2px solid #59415f;z-index:3
-}
-.arm{
- position:absolute;top:106px;width:24px;height:83px;
- border-radius:20px;background:#edc0a7;z-index:2;
- border:1px solid #b98578
-}
-.arm.left{left:15px;transform:rotate(12deg)}
-.arm.right{right:10px;transform:rotate(-12deg)}
-.legs{position:absolute;top:177px;left:34px;z-index:3}
-.thigh{
- position:absolute;width:65px;height:29px;
- border-radius:15px;background:#4b5275;
- border:2px solid #34354f
-}
-.thigh.one{left:0;transform:rotate(7deg)}
-.thigh.two{left:49px;transform:rotate(-7deg)}
-.calf{
- position:absolute;top:19px;width:26px;height:44px;
- background:#4b5275;border-radius:8px;
- border:2px solid #34354f
-}
-.calf.one{left:13px}.calf.two{left:77px}
-.shoe{
- position:absolute;top:53px;width:42px;height:19px;
- border-radius:15px 15px 8px 8px;
- background:#f3d9e7;border:2px solid #a58a9f
-}
-.shoe.one{left:0}.shoe.two{left:66px}
-.second .hair{background:#292735}
-.second .head{background:linear-gradient(110deg,#f0c5a5,#c78f78)}
-.second .bodypart{background:linear-gradient(120deg,#91bad0,#557c9c)}
-.second .thigh,.second .calf{background:#414d70}
-.second .shoe{background:#d7e1ed}
-.hint{
- position:absolute;bottom:23px;z-index:4;
- color:#e7d5f3;text-align:center;font-size:14px
-}
-.main-button{
- border:1px solid #e8c5f5;padding:14px 28px;
- border-radius:30px;background:linear-gradient(120deg,#d9a7e7,#b48bd0);
- color:#30203d;font-weight:bold;font-size:15px;
- cursor:pointer;box-shadow:0 5px 25px #bd8bd555;
- transition:.2s
-}
-.main-button:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.actions{text-align:center;padding:12px 15px 45px}
+button:hover{filter:brightness(1.12)}
 .modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#090817dd;align-items:center;justify-content:center;padding:15px
+ display:none;position:fixed;inset:0;z-index:5;
+ background:#090817df;align-items:center;
+ justify-content:center;padding:15px
 }
 .modal.open{display:flex}
 .panel{
- width:min(540px,100%);max-height:88vh;overflow:auto;
- background:linear-gradient(145deg,#39304e,#211e35);
- border:1px solid #a77cbd;border-radius:23px;
- padding:25px;box-shadow:0 0 55px #0009
+ width:min(520px,100%);max-height:88vh;overflow:auto;
+ padding:23px;background:#29243e;
+ border:1px solid #9876b2;border-radius:20px;
+ box-shadow:0 0 40px #0008
 }
-.panel h2{text-align:center;color:#f3d5ff}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-.tabs button,.close{
- border:0;border-radius:20px;padding:10px 14px;
- background:#59466e;color:white;cursor:pointer
-}
-.tabs button.active{background:#e2b9f1;color:#30203d}
-.options{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin:20px 0
-}
+.panel h2{text-align:center;color:#f0d4ff}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.tabs button{padding:9px 13px;background:#504362;color:white}
+.tabs button.active{background:#e2b9f1;color:#30203c}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
 .option{
- background:#403653;border:1px solid #765e8d;
- border-radius:14px;padding:13px;text-align:center;
- cursor:pointer;font-size:14px;transition:.2s
+ padding:13px 8px;border-radius:12px;background:#403653;
+ border:1px solid #685579;text-align:center;cursor:pointer
 }
-.option:hover{background:#5b4774}
 .option.selected{outline:2px solid #edc8ff}
-.color-dot{font-size:27px;margin-bottom:5px}
-.close{display:block;margin:15px auto 0;background:#d6a5e8;color:#281b3d;font-weight:bold}
-.intro{text-align:center;color:#e5d6ef;line-height:1.8}
-@media(max-width:450px){
- .person{transform:scale(.88);transform-origin:bottom center;width:125px}
- .person:hover{transform:scale(.88) translateY(-7px)}
- .couple{gap:0}
- .moon{right:8%;width:55px;height:55px}
-}
+.swatch{width:27px;height:27px;border-radius:7px;margin:0 auto 8px;border:2px solid #ffffff55}
+.close{display:block;margin:10px auto 0}
+.story-text{text-align:center;line-height:1.9;color:#e5d7ed}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Naše společná cesta</h1>
-<p>JEDEN PŘÍBĚH · DVA LIDÉ · NEKONEČNO VZPOMÍNEK</p>
+ <h1>Naše společná cesta</h1>
+ <p>JEDEN PŘÍBĚH · DVA LIDÉ · NEKONEČNO VZPOMÍNEK</p>
 </header>
 
 <div class="scene">
- <div class="stars" id="stars"></div>
- <div class="moon"></div>
- <div class="ground"></div>
- <div class="couple">
-
-  <div class="person" onclick="openWardrobe(0)">
-   <div class="hair" id="hair0"></div>
-   <div class="head">
-    <div class="eye left"></div><div class="eye right"></div>
-    <div class="smile"></div>
-   </div>
-   <div class="neck"></div>
-   <div class="arm left"></div><div class="arm right"></div>
-   <div class="bodypart" id="top0"></div>
-   <div class="legs">
-    <div class="thigh one" id="pants0"></div>
-    <div class="thigh two" id="pants0b"></div>
-    <div class="calf one" id="calf0"></div>
-    <div class="calf two" id="calf0b"></div>
-    <div class="shoe one" id="shoes0"></div>
-    <div class="shoe two" id="shoes0b"></div>
-   </div>
-  </div>
-
-  <div class="person second" onclick="openWardrobe(1)">
-   <div class="hair" id="hair1"></div>
-   <div class="head">
-    <div class="eye left"></div><div class="eye right"></div>
-    <div class="smile"></div>
-   </div>
-   <div class="neck"></div>
-   <div class="arm left"></div><div class="arm right"></div>
-   <div class="bodypart" id="top1"></div>
-   <div class="legs">
-    <div class="thigh one" id="pants1"></div>
-    <div class="thigh two" id="pants1b"></div>
-    <div class="calf one" id="calf1"></div>
-    <div class="calf two" id="calf1b"></div>
-    <div class="shoe one" id="shoes1"></div>
-    <div class="shoe two" id="shoes1b"></div>
-   </div>
-  </div>
- </div>
- <div class="bench"></div>
- <div class="hint">Klikni na postavičku a uprav jí vzhled ✨</div>
+ <canvas id="world" width="900" height="500"></canvas>
 </div>
 
+<p class="hint">✦ Klikni na holku nebo kluka a uprav jim vzhled ✦</p>
+
 <div class="actions">
- <button class="main-button" onclick="startStory()">Začít naši cestu ✨</button>
+ <button onclick="openStory()">Začít naši cestu ✨</button>
 </div>
 
 <div class="modal" id="wardrobe">
@@ -238,16 +73,16 @@ header p{letter-spacing:3px;color:#d9c6e8;font-size:12px}
   <h2 id="wardrobeTitle">Šatník</h2>
   <div class="tabs" id="tabs"></div>
   <div class="options" id="options"></div>
-  <button class="close" onclick="closeWardrobe()">Uložit outfit a zavřít ✓</button>
+  <button class="close" onclick="closeWardrobe()">Uložit outfit ✓</button>
  </div>
 </div>
 
 <div class="modal" id="story">
  <div class="panel">
   <h2>Vítej v našem příběhu 💜</h2>
-  <p class="intro">
+  <p class="story-text">
    Každý příběh má svůj začátek.<br>
-   Ten náš začíná právě tady.<br><br>
+   A ten náš začíná právě tady.<br><br>
    Čekají nás vzpomínky, dobrodružství,
    společné hry a spousta rozhodnutí.
   </p>
@@ -256,59 +91,367 @@ header p{letter-spacing:3px;color:#d9c6e8;font-size:12px}
 </div>
 
 <script>
-const categories={
- hair:[
-  ["Tmavé vlasy","#493047"],["Hnědé vlasy","#805035"],
-  ["Blond vlasy","#e5bd70"],["Černé vlasy","#24212d"],
-  ["Růžové vlasy","#d77fae"],["Fialové vlasy","#8961b0"],
-  ["Světle hnědé vlasy","#b17b56"]
+const canvas=document.getElementById("world");
+const ctx=canvas.getContext("2d");
+const S=6;
+
+const hairStyles=[
+ [
+  ["Dlouhé hnědé vlasy","#493047"],
+  ["Blond dlouhé vlasy","#e5bd70"],
+  ["Černé dlouhé vlasy","#24212d"],
+  ["Růžové vlasy","#d77fae"],
+  ["Fialové vlasy","#8961b0"],
+  ["Hnědý culík","#805035"],
+  ["Dva culíky","#805035"],
+  ["Krátké mikádo","#805035"]
  ],
+ [
+  ["Tmavé krátké vlasy","#302735"],
+  ["Hnědé vlasy","#805035"],
+  ["Blond vlasy","#e5bd70"],
+  ["Černé vlasy","#24212d"],
+  ["Kudrnaté vlasy","#805035"],
+  ["Rozcuchané vlasy","#493047"],
+  ["Fialové vlasy","#8961b0"]
+ ]
+];
+
+const common={
  top:[
-  ["Fialová mikina","#bd83c9"],["Růžové tričko","#e58db6"],
-  ["Bílá mikina","#eee4ed"],["Modrá mikina","#719bb5"],
-  ["Černá mikina","#34313f"],["Krémový svetr","#d9c3a1"],
+  ["Fialová mikina","#bd83c9"],
+  ["Růžové tričko","#e58db6"],
+  ["Bílá mikina","#eee4ed"],
+  ["Modrá mikina","#719bb5"],
+  ["Černá mikina","#34313f"],
+  ["Krémový svetr","#d9c3a1"],
   ["Červená mikina","#bd596a"]
  ],
- pants:[
-  ["Tmavé džíny","#414d70"],["Černé kalhoty","#282532"],
-  ["Světle modré džíny","#7d9bb8"],["Fialové kalhoty","#80618f"],
-  ["Růžové kalhoty","#df94b8"],["Šedé kalhoty","#777784"]
- ],
  shoes:[
-  ["Bílé boty","#f5d5e8"],["Černé boty","#292531"],
-  ["Růžové boty","#e58db6"],["Fialové boty","#a77cbd"],
+  ["Bílé boty","#f5d5e8"],
+  ["Černé boty","#292531"],
+  ["Růžové boty","#e58db6"],
+  ["Fialové boty","#a77cbd"],
   ["Modré boty","#8caecb"]
+ ],
+ accessory:[
+  ["Bez doplňku","none"],
+  ["Růžová mašle","#e58db6"],
+  ["Fialová mašle","#a77cbd"],
+  ["Zlatá korunka","#f4d17c"],
+  ["Modrá čepice","#719bb5"]
  ]
 };
 
-const labels={
- hair:"Účesy",top:"Oblečení",pants:"Kalhoty",shoes:"Boty"
-};
+const girlBottom=[
+ ["Fialová sukně","#8961a5","skirt"],
+ ["Růžová sukně","#df94b8","skirt"],
+ ["Černá sukně","#37303e","skirt"],
+ ["Modré džíny","#7d9bb8","pants"],
+ ["Černé kalhoty","#282532","pants"]
+];
+
+const boyBottom=[
+ ["Modré džíny","#414d70","pants"],
+ ["Černé kalhoty","#282532","pants"],
+ ["Světle modré džíny","#7d9bb8","pants"],
+ ["Fialové kalhoty","#80618f","pants"],
+ ["Šedé kalhoty","#777784","pants"]
+];
+
+const dresses=[
+ ["Bez šatů","none"],
+ ["Levandulové šaty","#bd83c9"],
+ ["Růžové šaty","#e58db6"],
+ ["Bílé šaty","#eee4ed"],
+ ["Modré šaty","#719bb5"]
+];
+
+let outfits=[
+ {hair:0,top:0,bottom:0,shoes:0,accessory:0,dress:0},
+ {hair:0,top:3,bottom:0,shoes:4,accessory:0}
+];
 
 let activePerson=0;
 let activeCategory="hair";
-let outfits=[{},{}];
+let stars=[];
 
-function applyOutfit(person){
- const outfit=outfits[person];
- for(const category in categories){
-  const item=categories[category][outfit[category]??0];
-  const ids={
-   hair:["hair"],top:["top"],
-   pants:["pants","pantsb","calf","calfb"],
-   shoes:["shoes","shoesb"]
-  };
-  ids[category].forEach(part=>{
-   const element=document.getElementById(part+person);
-   if(element)element.style.background=item[1];
-  });
+function loadOutfits(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("naseOutfity"));
+  if(Array.isArray(saved)&&saved.length===2){
+   outfits.forEach((outfit,p)=>{
+    for(const key in outfit){
+     const n=saved[p]?.[key];
+     const max=key==="hair"?hairStyles[p].length:
+      key==="top"?common.top.length:
+      key==="shoes"?common.shoes.length:
+      key==="accessory"?common.accessory.length:
+      key==="bottom"?(p===0?girlBottom:boyBottom).length:
+      dresses.length;
+     if(Number.isInteger(n)&&n>=0&&n<max)outfit[key]=n;
+    }
+   });
+  }
+ }catch(e){}
+}
+
+function save(){
+ try{
+  localStorage.setItem("naseOutfity",JSON.stringify(outfits));
+ }catch(e){}
+}
+
+// Pixelový kreslicí nástroj
+function px(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x*S,y*S,w*S,h*S);
+}
+
+function drawHair(p,hair){
+ const styles=hairStyles[p];
+ const style=outfits[p].hair;
+ const long=p===0;
+ const color=styles[style][1];
+ const outline="#30283e";
+
+ // Vlasy na hlavě
+ px(6,1,12,5,outline);
+ px(7,1,10,4,color);
+ px(5,3,14,2,color);
+
+ if(long){
+  // Dlouhé vlasy po stranách
+  if(style===6){
+   px(3,3,3,9,outline);
+   px(4,4,2,8,color);
+   px(18,3,3,9,outline);
+   px(18,4,2,8,color);
+   px(3,1,3,4,color);
+   px(18,1,3,4,color);
+  }else if(style===5){
+   px(17,2,5,3,outline);
+   px(19,0,3,5,color);
+   px(18,2,3,3,color);
+   px(4,3,3,12,outline);
+   px(5,4,2,10,color);
+  }else if(style===7){
+   px(5,3,3,8,outline);
+   px(6,4,2,7,color);
+   px(17,3,3,8,outline);
+   px(17,4,2,7,color);
+  }else{
+   px(4,3,4,15,outline);
+   px(5,4,3,13,color);
+   px(16,3,4,15,outline);
+   px(16,4,3,13,color);
+  }
+  px(7,4,3,3,color);
+  px(12,4,4,2,color);
+ }else{
+  // Krátké účesy kluka
+  px(6,1,13,5,outline);
+  px(7,1,11,4,color);
+  px(5,3,3,5,color);
+  px(17,3,3,5,color);
+  if(style===4){
+   px(8,0,3,2,color);
+   px(12,0,3,2,color);
+   px(16,0,3,2,color);
+  }
+  if(style===5){
+   px(6,0,4,3,color);
+   px(11,0,3,2,color);
+   px(15,1,4,3,color);
+  }
  }
 }
 
-function openWardrobe(person){
- activePerson=person;
+function drawPerson(x,y,p){
+ const o=outfits[p];
+ const skin=p===0?"#f1c5a5":"#dba98d";
+ const outline="#30283e";
+ const bottom=p===0?girlBottom[o.bottom]:boyBottom[o.bottom];
+ const dress=p===0?dresses[o.dress]:dresses[0];
+ const wearingDress=p===0&&o.dress>0;
+
+ ctx.save();
+ ctx.translate(x*S,y*S);
+
+ // Nohy
+ px(6,21,5,5,outline);
+ px(14,21,5,5,outline);
+ px(7,22,3,4,bottom[1]);
+ px(15,22,3,4,bottom[1]);
+
+ if(p===0&&bottom[2]==="skirt"&&!wearingDress){
+  px(5,18,16,5,outline);
+  px(6,19,14,3,bottom[1]);
+ }else if(wearingDress){
+  px(5,18,16,6,outline);
+  px(6,19,14,4,dress[1]);
+  px(4,21,18,1,dress[1]);
+ }
+
+ // Boty
+ const shoe=common.shoes[o.shoes][1];
+ px(5,26,6,2,outline);
+ px(14,26,6,2,outline);
+ px(6,26,4,1,shoe);
+ px(15,26,4,1,shoe);
+
+ // Tělo
+ px(4,12,16,10,outline);
+ px(5,13,14,8,common.top[o.top][1]);
+
+ if(wearingDress){
+  px(5,16,14,7,outline);
+  px(6,17,12,5,dress[1]);
+  px(4,21,16,2,dress[1]);
+ }
+
+ // Ruce
+ px(2,13,4,8,outline);
+ px(3,14,2,6,skin);
+ px(18,13,4,8,outline);
+ px(19,14,2,6,skin);
+
+ // Krk
+ px(9,10,6,4,outline);
+ px(10,11,4,3,skin);
+
+ // Hlava
+ px(5,2,14,10,outline);
+ px(6,3,12,8,skin);
+
+ // Uši
+ px(4,6,2,3,skin);
+ px(18,6,2,3,skin);
+
+ // Obličej
+ px(8,7,2,2,"#34283a");
+ px(15,7,2,2,"#34283a");
+ px(11,10,3,1,"#a34f62");
+ px(7,9,2,1,"#e99c9e");
+ px(16,9,2,1,"#e99c9e");
+
+ drawHair(p);
+
+ // Doplňky
+ const accessory=common.accessory[o.accessory][1];
+ if(accessory!=="none"){
+  if(p===0&&o.accessory!==4){
+   px(17,0,4,2,outline);
+   px(18,0,2,2,accessory);
+   px(16,2,2,2,accessory);
+   px(20,2,2,2,accessory);
+  }else{
+   px(5,0,14,3,outline);
+   px(6,0,12,2,accessory);
+  }
+ }
+
+ ctx.restore();
+}
+
+function drawScene(){
+ const g=ctx.createLinearGradient(0,0,0,500);
+ g.addColorStop(0,"#25213e");
+ g.addColorStop(.65,"#514469");
+ g.addColorStop(1,"#20243b");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,900,500);
+
+ // Hvězdy
+ stars.forEach(s=>{
+  ctx.globalAlpha=s.a;
+  ctx.fillStyle="#fff";
+  ctx.fillRect(s.x,s.y,s.size,s.size);
+ });
+ ctx.globalAlpha=1;
+
+ // Měsíc
+ ctx.fillStyle="#fff0d3";
+ ctx.beginPath();
+ ctx.arc(735,90,43,0,Math.PI*2);
+ ctx.fill();
+
+ // Kopce
+ ctx.fillStyle="#34334d";
+ ctx.beginPath();
+ ctx.moveTo(0,350);
+ ctx.lineTo(140,260);
+ ctx.lineTo(280,340);
+ ctx.lineTo(440,275);
+ ctx.lineTo(620,345);
+ ctx.lineTo(790,270);
+ ctx.lineTo(900,330);
+ ctx.lineTo(900,500);
+ ctx.lineTo(0,500);
+ ctx.fill();
+
+ ctx.fillStyle="#252d3b";
+ ctx.fillRect(0,390,900,110);
+
+ // Lavička
+ ctx.fillStyle="#67495d";
+ ctx.fillRect(285,367,12,85);
+ ctx.fillRect(603,367,12,85);
+ ctx.fillStyle="#a27683";
+ ctx.fillRect(270,347,360,12);
+ ctx.fillStyle="#49344b";
+ ctx.fillRect(280,300,340,9);
+ ctx.fillRect(280,315,340,9);
+
+ // Holka a kluk
+ drawPerson(55,30,0);
+ drawPerson(80,30,1);
+
+ // Světlušky
+ for(let i=0;i<18;i++){
+  const x=(i*137+35)%900;
+  const y=330+(i*47)%120;
+  ctx.globalAlpha=.4+Math.sin(Date.now()/700+i)*.3;
+  ctx.fillStyle="#ffe6ad";
+  ctx.fillRect(x,y,3,3);
+ }
+ ctx.globalAlpha=1;
+}
+
+for(let i=0;i<85;i++){
+ stars.push({
+  x:Math.random()*900,
+  y:Math.random()*330,
+  size:Math.random()>0.8?3:2,
+  a:.3+Math.random()*.7
+ });
+}
+
+function animate(){
+ drawScene();
+ requestAnimationFrame(animate);
+}
+
+function getCategories(){
+ if(activePerson===0){
+  return {
+   hair:hairStyles[0],top:common.top,
+   bottom:girlBottom,dress:dresses,
+   shoes:common.shoes,accessory:common.accessory
+  };
+ }
+ return {
+  hair:hairStyles[1],top:common.top,
+  bottom:boyBottom,shoes:common.shoes,
+  accessory:common.accessory
+ };
+}
+
+function openWardrobe(p){
+ activePerson=p;
+ activeCategory="hair";
  document.getElementById("wardrobeTitle").textContent=
- person===0?"Šatník – první postavička":"Šatník – druhá postavička";
+ p===0?"Šatník – holka 💗":"Šatník – kluk 💙";
  document.getElementById("wardrobe").classList.add("open");
  renderTabs();
  renderOptions();
@@ -317,94 +460,91 @@ function openWardrobe(person){
 function renderTabs(){
  const tabs=document.getElementById("tabs");
  tabs.innerHTML="";
+ const categories=getCategories();
+
  Object.keys(categories).forEach(category=>{
-  const button=document.createElement("button");
-  button.textContent=labels[category];
-  button.className=activeCategory===category?"active":"";
-  button.onclick=()=>{
+  const b=document.createElement("button");
+  const names={
+   hair:"Účesy",top:"Oblečení",bottom:"Kalhoty a sukně",
+   dress:"Šaty",shoes:"Boty",accessory:"Doplňky"
+  };
+  b.textContent=names[category];
+  b.className=activeCategory===category?"active":"";
+  b.onclick=()=>{
    activeCategory=category;
    renderTabs();
    renderOptions();
   };
-  tabs.appendChild(button);
+  tabs.appendChild(b);
  });
 }
 
 function renderOptions(){
- const options=document.getElementById("options");
- options.innerHTML="";
- categories[activeCategory].forEach((item,index)=>{
+ const container=document.getElementById("options");
+ container.innerHTML="";
+ const items=getCategories()[activeCategory];
+
+ items.forEach((item,index)=>{
   const div=document.createElement("div");
   div.className="option";
-  if((outfits[activePerson][activeCategory]??0)===index)
+  if(outfits[activePerson][activeCategory]===index)
    div.classList.add("selected");
 
-  div.innerHTML="<div class='color-dot'>●</div>"+item[0];
-  div.querySelector(".color-dot").style.color=item[1];
+  const swatch=document.createElement("div");
+  swatch.className="swatch";
+  swatch.style.background=item[1]==="none"?"#665a72":item[1];
 
+  const name=document.createElement("div");
+  name.textContent=item[0];
+
+  div.append(swatch,name);
   div.onclick=()=>{
    outfits[activePerson][activeCategory]=index;
-   applyOutfit(activePerson);
+   save();
    renderOptions();
-   saveOutfits();
   };
-  options.appendChild(div);
+  container.appendChild(div);
  });
-}
-
-function saveOutfits(){
- try{
-  localStorage.setItem("naseOutfity",JSON.stringify(outfits));
- }catch(e){}
 }
 
 function closeWardrobe(){
  document.getElementById("wardrobe").classList.remove("open");
- saveOutfits();
+ save();
 }
 
-function startStory(){
+function openStory(){
  document.getElementById("story").classList.add("open");
 }
-
 function closeStory(){
  document.getElementById("story").classList.remove("open");
 }
 
-try{
- const saved=JSON.parse(localStorage.getItem("naseOutfity"));
- if(Array.isArray(saved)&&saved.length===2){
-  outfits=saved.map(person=>{
-   const result={};
-   for(const category in categories){
-    const value=person?.[category];
-    result[category]=Number.isInteger(value)&&value>=0&&value<categories[category].length?value:0;
-   }
-   return result;
-  });
+// Klikání na postavy
+canvas.addEventListener("click",event=>{
+ const rect=canvas.getBoundingClientRect();
+ const x=(event.clientX-rect.left)*900/rect.width;
+ const y=(event.clientY-rect.top)*500/rect.height;
+
+ if(y>=180&&y<=390){
+  if(x>=350&&x<=485)openWardrobe(0);
+  else if(x>=500&&x<=635)openWardrobe(1);
  }
-}catch(e){
- outfits=[{},{}];
-}
-
-applyOutfit(0);
-applyOutfit(1);
-
-for(let i=0;i<85;i++){
- const star=document.createElement("div");
- star.className="star";
- star.style.left=Math.random()*100+"%";
- star.style.top=Math.random()*100+"%";
- star.style.opacity=.3+Math.random()*.7;
- star.style.transform=`scale(${.5+Math.random()})`;
- document.getElementById("stars").appendChild(star);
-}
+});
 
 document.querySelectorAll(".modal").forEach(modal=>{
- modal.addEventListener("click",event=>{
-  if(event.target===modal)modal.classList.remove("open");
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.classList.remove("open");
  });
 });
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+ }
+});
+
+loadOutfits();
+animate();
 </script>
 </body>
 </html>
