@@ -74,7 +74,6 @@ function svg(p){
  ${p.holka?`<path d="M45 12l-10-6q-2 6 0 12zM45 12l10-6q2 6 0 12z" fill="url(#t)" ${L}/><circle cx="45" cy="12" r="3" fill="#fff" ${L}/>`:''}
  </svg>`;
 }
-
 function nakresli(i){
  const g=document.querySelectorAll('canvas')[i].getContext('2d'),img=new Image();
  img.onload=()=>{g.clearRect(0,0,144,180);g.drawImage(img,0,0)};
@@ -95,3 +94,6 @@ document.getElementById('start').onclick=()=>{
  document.querySelectorAll('canvas').forEach((c,i)=>localStorage.setItem('postava'+i,c.toDataURL()));
  location.href='hra.html';
 };
+</script>
+</body>
+</html>
