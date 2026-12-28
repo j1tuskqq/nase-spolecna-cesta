@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Park</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div class="box">
+  <h2>🌷 Natrhej mi kytku</h2>
+  <p>Posbírej 10 kytek: <b id="pocet">0</b></p>
+  <div id="pole" style="position:relative;height:400px;background:#69b37c;border-radius:16px;margin-top:10px"></div>
+</div>
+<script src="spolecne.js"></script>
+<script>
+let pocet=0;
+function kytka(){
+  const k=document.createElement('button');
+  k.textContent=['🌷','🌹','🌻','🌸'][pocet%4];
+  k.style.cssText=`position:absolute;margin:0;border:0;background:none;font-size:36px;left:${Math.random()*80}%;top:${Math.random()*85}%`;
+  k.onclick=()=>{
+    k.remove();
+    document.getElementById('pocet').textContent=++pocet;
+    pocet<10?kytka():hotovo(0);
+  };
+  document.getElementById('pole').append(k);
+}
+kytka();
+</script>
+</body>
+</html>
