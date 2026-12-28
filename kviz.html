@@ -7,49 +7,60 @@
 <link rel="stylesheet" href="styl.css">
 <style>
 #moznosti button{display:block;width:100%}
-#moznosti button.dobre{background:#7bd389}
-#moznosti button.spatne{background:#bbb}
-#srdce{font-size:22px;min-height:30px;margin:8px 0}
+textarea{width:100%;height:90px;font:inherit;font-size:16px;margin-top:10px;padding:8px;border-radius:12px;border:3px solid #3a2340}
 </style>
 </head>
 <body>
 <div class="box">
-  <h2>❓ Kvíz o nás</h2>
-  <div id="srdce"></div>
-  <h3 id="otazka"></h3>
+  <h2>💗 Co cítíš?</h2>
+  <p>Žádná odpověď není špatná.</p>
+  <h3 id="otazka" style="margin-top:12px"></h3>
   <div id="moznosti"></div>
 </div>
 <script src="spolecne.js"></script>
 <script>
-// otázka, možnosti, číslo správné odpovědi (první je 0)
+// prázdný seznam možností = bude psát vlastními slovy
 const OTAZKY=[
-  ['Kam dneska jdeme?',['Do kina','Do školy','Na poštu'],0],
-  ['Co k filmu nesmí chybět?',['Brokolice','Popcorn','Polévka'],1],
-  ['Kdo má v našem vztahu vždycky pravdu?',['Ty','Nikdo','Já 😇'],2],
-  ['Co mi udělá největší radost?',['Ponožky','Nic','Tvoje objetí'],2],
-  ['Jak moc tě mám ráda?',['Trochu','Nejvíc na světě','Jak kdy'],1]
+  ['Jak se cítíš, když jsme spolu?',['V klidu','Šťastně','Trochu nervózně','Jako doma']],
+  ['Co na nás máš nejradši?',['Jak se smějeme','Naše povídání','Objetí','Že jsme sami sebou']],
+  ['Chybí ti něco mezi námi?',['Víc času spolu','Víc si povídat','Víc zážitků','Nic mi nechybí']],
+  ['Když máš špatný den, co ode mě potřebuješ?',['Obejmout','Vyslechnout','Rozesmát','Chvíli klid']],
+  ['Na co se s námi těšíš?',[]],
+  ['Chceš mi něco říct?',[]]
 ];
 let n=0;
+const odpovedi=[];
+const otazka=document.getElementById('otazka'),div=document.getElementById('moznosti');
+function tlacitko(text,akce){
+  const b=document.createElement('button');
+  b.textContent=text;b.onclick=akce;div.append(b);
+}
+function dal(odpoved){
+  odpovedi.push(OTAZKY[n][0]+'\n→ '+(odpoved||'(přeskočeno)'));
+  ++n<OTAZKY.length?ukaz():konec();
+}
 function ukaz(){
-  const [otazka,moznosti,spravne]=OTAZKY[n];
-  document.getElementById('otazka').textContent=otazka;
-  const div=document.getElementById('moznosti');
+  const [text,moznosti]=OTAZKY[n];
+  otazka.textContent=text;div.innerHTML='';
+  if(moznosti.length){
+    moznosti.forEach(m=>tlacitko(m,()=>dal(m)));
+  }else{
+    const pole=document.createElement('textarea');
+    div.append(pole);
+    tlacitko('Další',()=>dal(pole.value.trim()));
+  }
+}
+function konec(){
+  otazka.textContent='Díky! Pošleš mi svoje odpovědi? 💌';
   div.innerHTML='';
-  moznosti.forEach((text,i)=>{
-    const b=document.createElement('button');
-    b.textContent=text;
-    b.onclick=()=>{
-      if(i!=spravne){b.className='spatne';return}
-      b.className='dobre';
-      div.querySelectorAll('button').forEach(t=>t.disabled=true);
-      document.getElementById('srdce').textContent+='❤️';
-      setTimeout(()=>{
-        if(++n<OTAZKY.length)ukaz();
-        else hotovo(1);
-      },800);
-    };
-    div.append(b);
+  const pole=document.createElement('textarea');
+  pole.value=odpovedi.join('\n\n');pole.style.height='220px';pole.readOnly=true;
+  div.append(pole);
+  tlacitko('Poslat / zkopírovat',()=>{
+    if(navigator.share)navigator.share({text:pole.value}).catch(()=>{});
+    else{pole.select();document.execCommand('copy');alert('Zkopírováno, teď mi to pošli ❤')}
   });
+  tlacitko('Pokračovat na mapu',()=>hotovo(1));
 }
 ukaz();
 </script>
