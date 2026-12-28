@@ -1,24 +1,49 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Déšť</title>
 <link rel="stylesheet" href="styl.css">
-<div class="box" id="b"></div>
+<div class="box">
+  <h2>🌧️ Pod jedním deštníkem</h2>
+  <p>Srdíčka: <b id="s">0</b> / 15</p>
+  <div id="p" style="border:5px solid #3a1f4d;border-radius:22px;overflow:hidden"><canvas id="c" style="display:block;width:100%;height:100%;touch-action:none"></canvas></div>
+</div>
 <script src="spolecne.js"></script>
 <script>
-document.getElementById('b').innerHTML='<h2>🌧️ Chyť 10 srdíček</h2><p id="s">0</p><div id="p" style="position:relative;height:400px;overflow:hidden;background:#41518a;border-radius:14px"></div>';
-let body=0;
-const casovac=setInterval(()=>{
-  if(document.getElementById('uvodmise'))return;
-  const spatne=Math.random()<.35,e=document.createElement('span');
-  e.textContent=spatne?'💧':'❤️';
-  e.style.cssText=`position:absolute;font-size:36px;cursor:pointer;left:${Math.random()*85}%`;
-  document.getElementById('p').append(e);
-  e.animate([{top:'-12%'},{top:'105%'}],3000).onfinish=()=>e.remove();
-  e.onpointerdown=()=>{
-    e.remove();
-    body=Math.max(0,body+(spatne?-1:1));
-    document.getElementById('s').textContent=body;
-    if(body==10){clearInterval(casovac);hotovo(4)}
-  };
-},600);
+const c=document.getElementById('c'),x=c.getContext('2d');
+const kluk=new Image();kluk.src=localStorage.getItem('postava1')||'';
+let W,H,hrac=200,body=0,veci=[],t=0;
+c.onpointermove=c.onpointerdown=e=>hrac=e.offsetX;
+const znak=(z,a,b,v)=>{x.font=v+'px serif';x.textAlign='center';x.fillText(z,a,b)};
+function smycka(){
+  if(c.width!=c.clientWidth||c.height!=c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
+  W=c.width;H=c.height;t++;
+  const konec=body>=15;
+  const g=x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,konec?'#7ec8ff':'#10163d');g.addColorStop(1,konec?'#ffd9c2':'#4a3d7a');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(!konec&&t%320<6){x.fillStyle='#ffffff77';x.fillRect(0,0,W,H)}
+  if(konec)['#ff5f6d','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'].forEach((f,i)=>{
+    x.strokeStyle=f;x.lineWidth=12;x.beginPath();x.arc(W/2,H*.8,W*.45-i*12,Math.PI,0);x.stroke()});
+  for(let i=0;i*55<W;i++){const v=80+i*47%110;x.fillStyle='#1c1140';x.fillRect(i*55,H-v,50,v);
+    x.fillStyle='#ffd879';for(let k=0;k<8;k++)if((i+k)%3)x.fillRect(i*55+8+k%2*22,H-v+10+(k>>1)*18,10,9)}
+  if(!konec){x.strokeStyle='#bcd8ff88';x.lineWidth=2;x.beginPath();
+    for(let i=0;i<90;i++){const a=(i*97)%W,b=(i*53+t*11)%H;x.moveTo(a,b);x.lineTo(a-3,b+14)}x.stroke()}
+  const ceka=document.getElementById('uvodmise');
+  if(!ceka&&!konec&&t%32==0)veci.push({x:30+Math.random()*(W-60),y:-20,z:Math.random()<.3?'💧':Math.random()<.1?'💛':'💖'});
+  veci=veci.filter(o=>{
+    o.y+=3;znak(o.z,o.x,o.y,34);
+    if(Math.abs(o.x-hrac)<45&&o.y>H-140&&o.y<H-60){
+      body=Math.max(0,body+(o.z=='💧'?-1:o.z=='💛'?3:1));
+      document.getElementById('s').textContent=Math.min(body,15);
+      if(body>=15){veci=[];hotovo()}
+      return false;
+    }
+    return o.y<H;
+  });
+  if(kluk.width)x.drawImage(kluk,hrac-45,H-110,90,112);else znak('🧍',hrac,H-20,70);
+  znak(konec?'🌂':'☂️',hrac,H-100,80);
+  requestAnimationFrame(smycka);
+}
+smycka();
 </script>
