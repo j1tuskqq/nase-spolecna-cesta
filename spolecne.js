@@ -31,7 +31,7 @@ const mise=MISE.find(m=>m[0]==stranka);
 if(mise){
   const obr=localStorage.getItem('postava0');
   const okno=document.createElement('div');
-  okno.style.cssText='position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:#171340ee';
+   okno.style.cssText='position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:linear-gradient(#171340,#4a2a70 55%,#b85687)';
   okno.innerHTML=`<div class="box"><h2>${mise[1]}</h2>
     <div class="m ja" style="margin:14px auto;font-size:19px">${mise[3]}</div>
     ${obr?`<img src="${obr}" alt="" style="width:150px">`:'<div style="font-size:80px">👧</div>'}
