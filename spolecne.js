@@ -1,26 +1,44 @@
 const postup=()=>Number(localStorage.getItem('postup')||0);
-// soubor, název, úkol, co říká tvoje postavička, číslo zpráv v mobilu
 const MISE=[
   ['park.html','🌷 Park','Natrhat 10 kytek','Neboj, začneme zlehka. Natrháš mi kytičku?',0],
   ['kviz.html','💗 Co cítíš?','Upřímně odpovědět','Nemusíš se ničeho bát. Žádná odpověď není špatná.',1],
   ['kavarna.html','☕ Kavárna','Najít všechny dvojice','Dáme si kafe a pexeso.',2],
   ['puzzle.html','🧩 Skládačka','Složit obrázek','Něco se rozsypalo. Pomůžeš mi to složit?'],
   ['otazky.html','💞 Jak mě znáš','Odpovědět na otázky o mně','I když se spleteš, nebudu se zlobit.',3],
-  ['melodie.html','🎵 Melodie','Zopakovat melodii','Pamatuješ si naši písničku? Zopakuj to po mně.'],
+  ['melodie.html','🎵 Melodie','Zopakovat melodii','Zopakuj to po mně.'],
   ['dest.html','🌧️ Déšť','Pochytat srdíčka','Prší, ale to spolu zvládneme.',4],
   ['darek.html','🎁 Dárek','Najít schovaný dárek','Něco jsem ti schovala. Najdeš to?'],
   ['kino.html','🎬 Kino','Dorazit na naše rande','Věděla jsem, že to dáš.',5]
 ];
 const stranka=location.pathname.split('/').pop();
 
+// výbuch srdíček a hvězdiček
+function ohnostroj(x,y,pocet){
+  for(let i=0;i<pocet;i++){
+    const e=document.createElement('span');
+    e.textContent=['💖','✨','🌸','⭐'][i%4];
+    e.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:60;pointer-events:none;font-size:${12+Math.random()*16}px`;
+    document.body.append(e);
+    const u=Math.random()*6.28,d=40+Math.random()*(pocet>10?260:50);
+    e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(u)*d}px,${Math.sin(u)*d}px) rotate(180deg)`,opacity:0}],
+      {duration:900,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove();
+  }
+}
+addEventListener('pointerdown',e=>ohnostroj(e.clientX,e.clientY,5));
+
+let uzHotovo=false;
 function hotovo(){
+  if(uzHotovo)return;
+  uzHotovo=true;
   const i=MISE.findIndex(m=>m[0]==stranka);
   const kytice=document.getElementById('kytice');
   if(kytice)localStorage.setItem('kytky',kytice.textContent);
   if(typeof odpovedi!='undefined'&&stranka=='kviz.html')localStorage.setItem('pocity',JSON.stringify(odpovedi));
   localStorage.setItem('postup',Math.max(postup(),i+1));
+  document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:#170f3acc"><div class="box"><div style="font-size:80px">🏆</div><h2>Mise splněna!</h2></div></div>');
+  [0,500,1000].forEach(t=>setTimeout(()=>ohnostroj(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4),30),t));
   const zpravy=MISE[i][4];
-  setTimeout(()=>location.href=zpravy===undefined?'mapa.html':'hra.html?po='+zpravy,800);
+  setTimeout(()=>location.href=zpravy===undefined?'mapa.html':'hra.html?po='+zpravy,2200);
 }
 
 document.body.insertAdjacentHTML('beforeend','<div class="lista"><a href="index.html">🏠 Menu</a><a href="denik.html">📔 Deník</a></div>');
@@ -30,14 +48,15 @@ if(stranka!='mapa.html'){
     if(e.key.toLowerCase()=='m'&&!/TEXTAREA|INPUT/.test(e.target.tagName))location.href='mapa.html';
   });
 }
+// ukazatel postupu
+document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;top:12px;right:10px;z-index:50;color:#fff;font-size:13px">${'💖'.repeat(Math.min(postup(),9))}${'🤍'.repeat(Math.max(9-postup(),0))}</div>`);
 
 const mise=MISE.find(m=>m[0]==stranka);
 if(mise){
-  // mise přes celou obrazovku
   document.head.insertAdjacentHTML('beforeend',`<style>
-  .box{width:96vw;max-width:900px;min-height:82vh;display:flex;flex-direction:column;justify-content:center;font-size:20px}
-  #pole,#p{height:62vh!important}
-  .k{height:17vh;font-size:44px}
+  .box{width:96vw;max-width:900px;min-height:78vh;display:flex;flex-direction:column;justify-content:center;font-size:20px}
+  #pole,#p{height:58vh!important}
+  .k{height:15vh;font-size:44px}
   #uvodmise .box{max-width:440px;min-height:0}</style>`);
   const obr=localStorage.getItem('postava0');
   const okno=document.createElement('div');
