@@ -7,78 +7,90 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;font-family:'Pixelify Sans',monospace;color:#fff4e6;text-align:center;
- background:linear-gradient(#241b4d,#763b7c 50%,#ee8a7a 75%,#3f7d58 75%,#2c5c43);
+body{min-height:100vh;overflow-x:hidden;font-family:'Pixelify Sans',monospace;color:#fff4e6;text-align:center;
+ background:linear-gradient(#171340,#45286b 30%,#a84d80 55%,#ffac85 72%,#4c9463 72%,#245040);
  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:16px}
-h1{font-size:clamp(30px,9vw,52px);text-shadow:4px 4px 0 #c2416b}
-.scene{position:relative;display:flex;justify-content:center;width:min(100%,440px)}
-.bench{position:absolute;left:2%;right:2%;bottom:52px;height:34%;border:4px solid #3a2340;border-radius:8px;
- background:repeating-linear-gradient(#d99a62 0 18px,#3a2340 18px 24px)}
-.who{position:relative;width:48%}
-canvas{width:100%;image-rendering:pixelated;cursor:pointer;display:block;animation:dych 2.4s steps(2) infinite}
-.who+.who canvas{animation-delay:1.2s}
-@keyframes dych{50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){canvas{animation:none}}
-button{font:inherit;font-size:17px;background:#ff7aa2;color:#2a1230;border:3px solid #2a1230;
- box-shadow:0 4px 0 #2a1230;border-radius:8px;padding:8px 16px;cursor:pointer;margin-top:8px}
+h1{font-size:clamp(30px,9vw,54px);text-shadow:0 4px 0 #c2416b,0 0 24px #ff8fb3}
+.moon{position:fixed;top:14%;right:10%;width:54px;height:54px;border-radius:50%;background:#fff0bd;box-shadow:0 0 40px #ffe59a}
+.fx{position:fixed;pointer-events:none;animation:blik 3s infinite}
+@keyframes blik{50%{opacity:.15}}
+.up{animation:up 7s linear infinite;color:#ff7aa2}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-70vh);opacity:0}}
+.scene{position:relative;display:flex;justify-content:center;width:min(100%,460px)}
+.bench,.seat{position:absolute;left:1%;right:1%;border:4px solid #3a2340;border-radius:10px}
+.bench{bottom:36%;height:27%;background:repeating-linear-gradient(#e6a96c 0 4px,#c4824f 4px 18px,#3a2340 18px 24px)}
+.seat{bottom:58px;height:22px;background:linear-gradient(#f0b77a 30%,#a96a40 30%)}
+.who{position:relative;width:49%}
+canvas{width:100%;cursor:pointer;display:block;image-rendering:pixelated;animation:dych 2.6s ease-in-out infinite}
+.who+.who canvas{animation-delay:1.3s}
+@keyframes dych{50%{transform:translateY(-4px)}}
+button{position:relative;font:inherit;font-size:17px;background:#ff7aa2;color:#2a1230;border:3px solid #2a1230;
+ box-shadow:0 4px 0 #2a1230;border-radius:20px;padding:8px 18px;cursor:pointer;margin-top:8px}
+@media (prefers-reduced-motion:reduce){canvas,.fx{animation:none}}
 </style>
 </head>
 <body>
+<div class="moon"></div>
 <h1>Naše společná cesta</h1>
 <p>Klikni na postavičku a převlékni ji</p>
 <div class="scene">
- <div class="bench"></div>
- <div class="who"><canvas width="96" height="120" aria-label="Já"></canvas><button>Vlasy</button></div>
- <div class="who"><canvas width="96" height="120" aria-label="On"></canvas><button>Vlasy</button></div>
+ <div class="bench"></div><div class="seat"></div>
+ <div class="who"><canvas width="144" height="180"></canvas><button>Vlasy</button></div>
+ <div class="who"><canvas width="144" height="180"></canvas><button>Vlasy</button></div>
 </div>
 <button id="start">Začít hru ❤</button>
 
 <script>
-const OBLECENI=[['#ff7aa2','#ffd1dd'],['#5aa9e6','#cfe8ff'],['#7bd389','#e3ffd9'],['#ffd166','#fff3c4'],['#9d7be0','#e8dcff'],['#3a3150','#ff7aa2']];
-const VLASY=[['#7a452c','#b06a45'],['#2e2438','#5a4a70'],['#e8ad4a','#ffd98a'],['#b8432f','#e87a55']];
+const OBLECENI=[['#ff6f9c','#c94575'],['#5aa9e6','#3473b5'],['#6fce93','#3f9466'],['#ffcb57','#d18f2c'],['#a583e8','#7154b5'],['#4a4068','#2b2444']];
+const VLASY=[['#a5603c','#5e2f22'],['#4a3a5c','#1f1730'],['#f6c766','#c07c30'],['#d4573a','#842b28']];
 const lide=[{holka:true,o:0,v:0},{holka:false,o:1,v:1}];
-const L='stroke="#3a2340" stroke-width="1.6" stroke-linejoin="round"';
+const L='stroke="#3a2340" stroke-width="1.2" stroke-linejoin="round"';
 
 function svg(p){
  const [a,b]=OBLECENI[p.o],[h,s]=VLASY[p.v];
- const oko=x=>`<ellipse cx="${x}" cy="33" rx="4.6" ry="6" fill="#2a1230"/>
-  <ellipse cx="${x}" cy="35.5" rx="3.2" ry="2.6" fill="#8a5aa8"/>
-  <circle cx="${x-1.5}" cy="30.5" r="2" fill="#fff"/><circle cx="${x+1.8}" cy="36" r="1" fill="#fff"/>`;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="120" viewBox="0 0 64 80">
- ${p.holka?`<path d="M10 30Q10 4 32 4T54 30Q54 50 60 58Q48 64 42 54H22Q16 64 4 58Q10 50 10 30Z" fill="${h}" ${L}/>`:''}
- <path d="M23 64h8v11h-9zM33 64h8l1 11h-9z" fill="${p.holka?'#ffd9c2':'#43518a'}" ${L}/>
- <ellipse cx="25" cy="76" rx="6" ry="3.2" fill="#fff" ${L}/><ellipse cx="39" cy="76" rx="6" ry="3.2" fill="#fff" ${L}/>
- <path d="M22 49Q14 53 14 62Q18 66 21 62L25 55M42 49Q50 53 50 62Q46 66 43 62L39 55" fill="#ffd9c2" ${L}/>
- <path d="${p.holka?'M24 48H40L47 68Q32 73 17 68Z':'M22 48H42L44 66Q32 69 20 66Z'}" fill="${a}" ${L}/>
- ${p.holka?`<path d="M32 60q-7-4-4-7q3-2 4 1q1-3 4-1q3 3-4 7" fill="${b}"/>`
-  :`<path d="M25 48q7 9 14 0M25 59h14l2 6H23z" fill="none" stroke="${b}" stroke-width="2"/>`}
- <ellipse cx="32" cy="29" rx="20" ry="19" fill="#ffd9c2" ${L}/>
+ const grad=(id,c1,c2)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+ const oko=x=>`<ellipse cx="${x}" cy="33" rx="4.8" ry="6.2" fill="#2a1230"/>
+  <ellipse cx="${x}" cy="35.4" rx="3.5" ry="3" fill="#a3622f"/><circle cx="${x}" cy="34" r="2" fill="#2a1230"/>
+  <circle cx="${x-1.7}" cy="30.4" r="2" fill="#fff"/><circle cx="${x+1.9}" cy="36.4" r="1" fill="#fff"/>
+  <path d="M${x-5.5} 29q5.500-6 11 0" fill="none" stroke="#2a1230" stroke-width="1.5" stroke-linecap="round"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="180" viewBox="0 0 64 80">
+ <defs>${grad('h',h,s)}${grad('t',a,b)}${grad('k','#ffe3d0','#ffc4a8')}</defs>
+ ${p.holka?`<path d="M10 30Q10 3 32 3T54 30Q53 48 61 59Q52 66 43 56H21Q12 66 3 59Q11 48 10 30Z" fill="url(#h)" ${L}/>`:''}
+ <path d="M23 63h8v12h-8zM33 63h8v12h-8z" fill="${p.holka?'url(#k)':'#46558f'}" ${L}/>
+ <path d="M19 78q0-6 7-5q6 0 5 5zM33 78q-1-5 5-5q7-1 7 5z" fill="#fff" ${L}/>
+ <path d="M19 78h12M33 78h12" stroke="${a}" stroke-width="1.5"/>
+ <path d="M23 49Q14 53 14 62Q17 66 21 62L25 55M41 49Q50 53 50 62Q47 66 43 62L39 55" fill="url(#t)" ${L}/>
+ <circle cx="17.5" cy="63" r="3" fill="url(#k)" ${L}/><circle cx="46.500" cy="63" r="3" fill="url(#k)" ${L}/>
+ <path d="${p.holka?'M24 47H40L47 68Q32 73 17 68Z':'M22 47H42L44 66Q32 69 20 66Z'}" fill="url(#t)" ${L}/>
+ ${p.holka?`<path d="M32 60q-7-4-4-7q3-2 4 1q1-3 4-1q3 3-4 7" fill="#fff"/><path d="M26 47q3 5 6 1q3 4 6-1" fill="#fff" ${L}/><path d="M19 66q13 4 26 0" fill="none" stroke="#fff" stroke-dasharray="1 3"/>`
+  :`<path d="M25 47q7 9 14 0M29 51v7M35 51v7M25 59h14l2 6H23z" fill="none" stroke="#fff" stroke-width="1.2"/>`}
+ <ellipse cx="32" cy="29" rx="20" ry="19" fill="url(#k)" ${L}/>
  ${oko(23.5)}${oko(40.5)}
- <ellipse cx="17" cy="40" rx="3.5" ry="2" fill="#ff9aa8"/><ellipse cx="47" cy="40" rx="3.5" ry="2" fill="#ff9aa8"/>
- <path d="M28.5 41q3.5 4 7 0" fill="none" stroke="#a63a5c" stroke-width="1.6" stroke-linecap="round"/>
- <path d="${p.holka?'M11 34Q8 7 32 7T53 34Q47 30 45 21Q36 27 24 23Q19 27 17 24Q16 31 11 34Z'
-  :'M12 29Q7 10 24 8Q29 1 37 6Q48 4 50 13Q57 18 52 29L47 20L43 25L38 18L30 24L27 19L18 26L17 21Z'}" fill="${h}" ${L}/>
- <path d="M20 14q7-5 17-4" fill="none" stroke="${s}" stroke-width="2.5" stroke-linecap="round"/>
- ${p.holka?`<path d="M45 12l-9-5v10zM45 12l9-5v10z" fill="${a}" ${L}/><circle cx="45" cy="12" r="3" fill="${b}" ${L}/>`:''}
+ <ellipse cx="17" cy="40" rx="4" ry="2.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="47" cy="40" rx="4" ry="2.2" fill="#ff8fa3" opacity=".75"/>
+ <path d="M28 41q4 6 8 0z" fill="#b63f63" ${L}/>
+ <path d="${p.holka?'M11 36Q7 6 32 6T53 36Q47 30 45 20Q36 28 24 23Q19 28 17 24Q16 32 11 36Z'
+  :'M12 30Q6 10 23 8Q28 0 37 6Q49 3 50 13Q58 18 52 30L47 20L43 25L38 18L29 25L27 19L18 27L17 21Z'}" fill="url(#h)" ${L}/>
+ <path d="M18 16q8-8 22-5M22 19q5-4 10-4" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+ ${p.holka?`<path d="M45 12l-10-6q-2 6 0 12zM45 12l10-6q2 6 0 12z" fill="url(#t)" ${L}/><circle cx="45" cy="12" r="3" fill="#fff" ${L}/>`:''}
  </svg>`;
 }
 
 function nakresli(i){
  const g=document.querySelectorAll('canvas')[i].getContext('2d'),img=new Image();
- img.onload=()=>{
-  g.clearRect(0,0,96,120);g.drawImage(img,0,0);
-  const d=g.getImageData(0,0,96,120);
-  for(let k=3;k<d.data.length;k+=4)d.data[k]=d.data[k]>110?255:0;
-  g.putImageData(d,0,0);
- };
+ img.onload=()=>{g.clearRect(0,0,144,180);g.drawImage(img,0,0)};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(lide[i]));
 }
-
 document.querySelectorAll('.who').forEach((el,i)=>{
  el.querySelector('canvas').onclick=()=>{lide[i].o=(lide[i].o+1)%OBLECENI.length;nakresli(i)};
  el.querySelector('button').onclick=()=>{lide[i].v=(lide[i].v+1)%VLASY.length;nakresli(i)};
  nakresli(i);
 });
+for(let i=0;i<45;i++){
+ const e=document.createElement('span'),srdce=i<8;
+ e.className=srdce?'fx up':'fx';e.textContent=srdce?'❤':'✦';
+ e.style.cssText=`left:${Math.random()*96}%;top:${srdce?75+Math.random()*20:Math.random()*45}%;font-size:${srdce?14:7}px;animation-delay:-${Math.random()*7}s`;
+ document.body.append(e);
+}
 document.getElementById('start').onclick=()=>alert('Brzy tu bude chat a cesta do kina ❤');
 </script>
 </body>
