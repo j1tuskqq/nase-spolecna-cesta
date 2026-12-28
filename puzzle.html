@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"><h2>🧩 Ťukni na dva dílky a prohoď je</h2><div id="g" style="display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,60vh);margin:12px auto;gap:3px"></div></div>
+<script src="spolecne.js"></script>
+<script>
+// foto.jpg = vaše společná fotka (nejlépe čtvercová)
+const poradi=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);
+const g=document.getElementById('g');
+let prvni=null;
+function ukaz(){
+  g.innerHTML='';
+  poradi.forEach((d,i)=>{
+    const t=document.createElement('button');
+    t.style.cssText=`aspect-ratio:1;margin:0;border-radius:6px;font-size:28px;color:#fff;text-shadow:0 0 4px #000;background:url(foto.jpg) ${d%3*50}% ${Math.floor(d/3)*50}%/300%,hsl(${d*30} 70% 60%);border-width:${prvni===i?6:2}px`;
+    t.textContent=d+1;
+    t.onclick=()=>{
+      if(prvni===null){prvni=i;ukaz();return}
+      [poradi[prvni],poradi[i]]=[poradi[i],poradi[prvni]];prvni=null;ukaz();
+      if(poradi.every((x,j)=>x==j))hotovo();
+    };
+    g.append(t);
+  });
+}
+ukaz();
+</script>
