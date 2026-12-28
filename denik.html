@@ -36,6 +36,7 @@ const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const cisty=s=>String(s).replace(/</g,'&lt;');
 const VZKAZY=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
 const DVOJICE={'☕':'Kafe s tebou chutná nejlíp.','🍰':'Poslední sousto je tvoje.','🍓':'Jsi sladší než jahody.','🍿':'Popcorn už voní!','🌷':'Děkuju za kytku.','🐱':'Mňau, mám tě ráda.','🍪':'Sušenka napůl?','💌':'Mám pro tebe pusu.'};
+const ZAPISY=JSON.parse(localStorage.getItem('zapisy')||'{}');
 const hotove=Math.min(postup(),MISE.length);
 
 const STRANY=[['💞',`<div class="velke">💞</div><h2>Naše společná cesta</h2><p>Splněno ${hotove} z ${MISE.length} misí</p><p>${'❤️'.repeat(hotove)}${'🤍'.repeat(MISE.length-hotove)}</p><p>Listuj šipkami nebo prstem.</p>`]];
@@ -54,6 +55,7 @@ MISE.forEach((m,i)=>{
     if(i==1)s+=nacti('pocity').map(o=>`<p class="listek">${cisty(o)}</p>`).join('');
     if(i==2)s+='<p>Našel jsi tyhle dvojice:</p>'+Object.entries(DVOJICE).map(([z,t])=>`<p class="listek">${z}${z} ${t}</p>`).join('');
     if(i==3)s+='<img class="fotka" src="foto.jpg" alt="Naše fotka">';
+    if(ZAPISY[m[0]])s+=`<p class="listek">${cisty(ZAPISY[m[0]])}</p>`;
   }
   STRANY.push([ikona,s]);
 });
