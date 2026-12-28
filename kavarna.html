@@ -1,21 +1,45 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kavárna</title>
 <link rel="stylesheet" href="styl.css">
-<div class="box" id="b"></div>
+<style>
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:900px;margin-top:12px}
+#g button{position:relative;height:12vh;margin:0;padding:0;border:0;background:none;box-shadow:none;transform-style:preserve-3d;transition:transform .5s}
+#g button.o{transform:rotateY(180deg)}
+#g i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:40px;border:4px solid #3a1f4d;border-radius:16px;backface-visibility:hidden}
+#g i:first-child{background:repeating-linear-gradient(45deg,#b58a6a 0 10px,#a0745a 10px 20px)}
+#g i:last-child{background:#fff6e8;transform:rotateY(180deg)}
+#g button.par i:last-child{background:#c9ffd6;box-shadow:0 0 20px #7bd389}
+</style>
+<div class="box">
+  <h2>☕ Naše kavárna</h2>
+  <p id="vzkaz">Najdi 8 dvojic</p>
+  <p>Tahy: <b id="tahy">0</b></p>
+  <div id="g"></div>
+</div>
 <script src="spolecne.js"></script>
 <script>
-const b=document.getElementById('b');
-const karty=['🍰','☕','🍓','🍿','🌷','🐱'].flatMap(z=>[z,z]).sort(()=>Math.random()-.5);
-b.innerHTML='<h2>☕ Pexeso</h2><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+karty.map(()=>'<button class="k">❔</button>').join('')+'</div>';
-const k=[...b.querySelectorAll('.k')];
-let otocene=[],pary=0;
-k.forEach((t,i)=>t.onclick=()=>{
-  if(otocene.length>1||t.textContent!='❔')return;
-  t.textContent=karty[i];otocene.push(i);
-  if(otocene.length<2)return;
-  const [p,q]=otocene;
-  if(karty[p]==karty[q]){otocene=[];if(++pary==6)hotovo(2)}
-  else setTimeout(()=>{k[p].textContent=k[q].textContent='❔';otocene=[]},800);
+const VZKAZY={'☕':'Kafe s tebou chutná nejlíp.','🍰':'Poslední sousto je tvoje.','🍓':'Jsi sladší než jahody.','🍿':'Popcorn už voní!','🌷':'Děkuju za kytku.','🐱':'Mňau, mám tě ráda.','🍪':'Sušenka napůl?','💌':'Mám pro tebe pusu.'};
+const karty=Object.keys(VZKAZY).flatMap(z=>[z,z]).sort(()=>Math.random()-.5);
+const g=document.getElementById('g');
+let otocene=[],pary=0,tahy=0;
+karty.forEach(znak=>{
+  const t=document.createElement('button');
+  t.innerHTML=`<i>💕</i><i>${znak}</i>`;
+  t.onclick=()=>{
+    if(otocene.length>1||t.classList.contains('o'))return;
+    t.classList.add('o');otocene.push([t,znak]);
+    if(otocene.length<2)return;
+    document.getElementById('tahy').textContent=++tahy;
+    const [[a,x],[b,y]]=otocene;
+    if(x==y){
+      a.classList.add('par');b.classList.add('par');otocene=[];
+      document.getElementById('vzkaz').textContent=VZKAZY[x];
+      const r=b.getBoundingClientRect();ohnostroj(r.x+r.width/2,r.y+r.height/2,14);
+      if(++pary==8)setTimeout(hotovo,900);
+    }else setTimeout(()=>{a.classList.remove('o');b.classList.remove('o');otocene=[]},900);
+  };
+  g.append(t);
 });
 </script>
