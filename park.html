@@ -5,26 +5,60 @@
 <title>Park</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styl.css">
+<style>
+#pole{position:relative;height:440px;overflow:hidden;border-radius:18px;border:4px solid #3a2340;margin-top:10px;
+ background:linear-gradient(#8fd3ff,#ffe3ec 38%,#8fd36f 38%,#3f9a5c)}
+.deko{position:absolute;pointer-events:none}
+.kopec{width:70%;height:110px;border-radius:50% 50% 0 0;background:#a6dd7d;top:22%}
+#pole button{position:absolute;margin:0;padding:6px;border:0;background:none;font-size:38px;z-index:3;
+ filter:drop-shadow(0 4px 2px #0005);animation:houp 1.8s ease-in-out infinite;transform-origin:bottom}
+@keyframes houp{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.motyl{font-size:24px;animation:let 9s ease-in-out infinite;z-index:4}
+@keyframes let{0%,100%{transform:translate(0,0)}33%{transform:translate(90px,50px)}66%{transform:translate(-40px,100px)}}
+#kluk{width:96px;left:38%;top:55%;z-index:2;transition:left .5s,top .5s}
+#kytice{font-size:24px;min-height:34px;margin-top:8px}
+</style>
 </head>
 <body>
 <div class="box">
   <h2>🌷 Natrhej mi kytku</h2>
-  <p>Posbírej 10 kytek: <b id="pocet">0</b></p>
-  <div id="pole" style="position:relative;height:400px;background:#69b37c;border-radius:16px;margin-top:10px"></div>
+  <p id="text">Posbírej 10 kytek do kytice</p>
+  <div id="pole">
+    <span class="deko" style="right:8%;top:4%;font-size:52px">🌞</span>
+    <span class="deko" style="left:8%;top:8%;font-size:40px">☁️</span>
+    <div class="deko kopec" style="left:-12%"></div>
+    <div class="deko kopec" style="right:-15%;top:27%;background:#95d374"></div>
+    <span class="deko" style="left:3%;top:23%;font-size:60px">🌳</span>
+    <span class="deko" style="right:4%;top:27%;font-size:52px">🌳</span>
+    <span class="deko motyl" style="left:25%;top:25%">🦋</span>
+    <span class="deko motyl" style="left:65%;top:45%;animation-delay:-4s">🦋</span>
+    <img id="kluk" class="deko" alt="">
+  </div>
+  <div id="kytice"></div>
 </div>
 <script src="spolecne.js"></script>
 <script>
+const pole=document.getElementById('pole'),kluk=document.getElementById('kluk');
+const obrazek=localStorage.getItem('postava1');
+if(obrazek)kluk.src=obrazek;
 let pocet=0;
 function kytka(){
   const k=document.createElement('button');
-  k.textContent=['🌷','🌹','🌻','🌸'][pocet%4];
-  k.style.cssText=`position:absolute;margin:0;border:0;background:none;font-size:36px;left:${Math.random()*80}%;top:${Math.random()*85}%`;
+  const druh=['🌷','🌹','🌻','🌸','🌼'][pocet%5];
+  const x=5+Math.random()*75,y=45+Math.random()*40;
+  k.textContent=druh;
+  k.style.left=x+'%';k.style.top=y+'%';
   k.onclick=()=>{
-    k.remove();
-    document.getElementById('pocet').textContent=++pocet;
-    pocet<10?kytka():hotovo(0);
+    k.onclick=null;
+    kluk.style.left=(x-8)+'%';kluk.style.top=(y-18)+'%';
+    setTimeout(()=>{
+      k.remove();
+      document.getElementById('kytice').textContent+=druh;
+      if(++pocet<10)kytka();
+      else{document.getElementById('text').textContent='Krásná kytice! 💐';hotovo(0)}
+    },500);
   };
-  document.getElementById('pole').append(k);
+  pole.append(k);
 }
 kytka();
 </script>
