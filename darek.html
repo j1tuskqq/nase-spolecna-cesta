@@ -1,18 +1,39 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dárek</title>
 <link rel="stylesheet" href="styl.css">
+<style>
+#pusa{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:#170f3aee;color:#fff;font-size:24px}
+#pusa div{font-size:140px;animation:pusa 1.4s ease-in-out infinite}
+@keyframes pusa{0%{transform:scale(.3) rotate(-25deg)}50%{transform:scale(1.25) rotate(8deg)}70%{transform:scale(1)}100%{transform:scale(.3) rotate(-25deg)}}
+</style>
 <div class="box" id="b"><h2>🎁 Kde je dárek?</h2><p id="s">Ťukej. Čím tepleji, tím blíž.</p><div id="g" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div></div>
 <script src="spolecne.js"></script>
 <script>
 const cil=Math.floor(Math.random()*25);
+let nasel=false;
+function posliPusu(){
+  document.body.insertAdjacentHTML('beforeend','<div id="pusa"><div>💋</div><p>Pusa jen pro tebe, Josífku 💕</p><button>Chytil jsem ji ❤</button></div>');
+  const srdicka=setInterval(()=>ohnostroj(Math.random()*innerWidth,Math.random()*innerHeight,12),500);
+  document.querySelector('#pusa button').onclick=()=>{
+    clearInterval(srdicka);
+    document.getElementById('pusa').remove();
+    hotovo();
+  };
+}
 for(let i=0;i<25;i++){
   const t=document.createElement('button');
   t.className='k';t.style.height='11vh';t.textContent='🌿';
   t.onclick=()=>{
+    if(nasel)return;
     const d=Math.abs(i%5-cil%5)+Math.abs(Math.floor(i/5)-Math.floor(cil/5));
     t.textContent=d==0?'🎁':d<=1?'🔥':d<=3?'☀️':'❄️';
-    if(d==0){document.getElementById('s').textContent='Našel jsi ho! Uvnitř je pusa 💋';hotovo()}
+    if(d==0){
+      nasel=true;
+      document.getElementById('s').textContent='Našel jsi ho! 🎁';
+      setTimeout(posliPusu,700);
+    }
   };
   document.getElementById('g').append(t);
 }
