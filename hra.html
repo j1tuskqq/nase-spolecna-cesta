@@ -23,30 +23,40 @@
 // SEM napiš vaše jména
 const JA='Já', ON='Můj kluk';
 
-const UVOD=['Ahoj! Půjdeme dneska do kina? 🎬','>Jasně! V kolik?','V sedm. Ale mám pro tebe překvapení…','>Jaké??','Posílám ti mapu. Cestou musíš splnit úkoly 💕'];
-// po každé misi: co píšeš ty
+// zpravy = co píšeš ty
+// volby = [co může odepsat on, co mu na to odepíšeš ty]
+const UVOD={
+  zpravy:['Ahoj! Půjdeme dneska do kina? 🎬','Mám pro tebe překvapení. Cestou musíš splnit pár úkolů 💕'],
+  volby:[['Jasně, už běžím! 🏃','Neutíkej, ať nezakopneš 😄'],['Jaké překvapení? 👀','To ti neprozradím. Uvidíš v kině 🤫']]
+};
 const PO=[
-  ['Kytka je krásná, děkuju! 🌷','Já jsem si mezitím vybrala, co si vezmu na sebe.'],
-  ['Díky, že jsi byl upřímný 💗','Já už vyrážím z domu.'],
-  ['U pexesa ti to šlo!','Já mezitím koupila lístky 🎟️'],
-  ['Znáš mě líp, než jsem čekala 🥰','Jdu pro popcorn.'],
-  ['Jsi celý mokrý? 😄','Stojím před kinem a čekám na tebe.'],
-  ['Byl to nejhezčí večer ❤️']
+  {zpravy:['Kytka je krásná, děkuju! 🌷','Já si mezitím vybrala, co si vezmu na sebe.'],
+   volby:[['Ty jsi nejhezčí kytka','Ty lichotníku 🥰'],['A co sis vzala? 👗','Nech se překvapit!']]},
+  {zpravy:['Díky, že jsi byl upřímný 💗','Já už vyrážím z domu.'],
+   volby:[['S tebou můžu o všem','To mě moc těší. Já s tebou taky 💗'],['Bylo to těžší, než hry 😅','Zvládl jsi to skvěle.']]},
+  {zpravy:['U pexesa ti to šlo!','Já mezitím koupila lístky 🎟️'],
+   volby:[['Sedíme vedle sebe?','Jasně, a budu tě držet za ruku.'],['Já platím popcorn!','Beru! Ten největší 🍿']]},
+  {zpravy:['Znáš mě líp, než jsem čekala 🥰','Jdu pro popcorn.'],
+   volby:[['Znám tě nejlíp','No dobře, dneska ti to uznám 😄'],['Slaný, nebo sladký?','Přece ten, co máš rád ty.']]},
+  {zpravy:['Jsi celý mokrý? 😄','Stojím před kinem a čekám na tebe.'],
+   volby:[['Za chvíli jsem u tebe','Už tě vyhlížím 👀'],['Zahřeješ mě?','Mám pro tebe to největší objetí 🤗']]},
+  {zpravy:['Byl to nejhezčí večer ❤️'],
+   volby:[['Miluju tě ❤️','Já tebe taky. Moc.'],['Zopakujeme to?','Klidně každý týden 💕']]}
 ];
+
 const po=new URLSearchParams(location.search).get('po');
-const zpravy=po===null?UVOD:PO[po];
-const odpovedi=po==5?['Miluju tě ❤️','Zopakujeme to?']:po===null?['Už běžím! 🏃','Těším se na tebe 💕']:['Už jdu! 🏃','Chybíš mi 💕'];
+const rozhovor=po===null?UVOD:PO[po];
+const chat=document.getElementById('chat'),volby=document.getElementById('volby');
 
 document.getElementById('jmeno').textContent=JA;
 const foto=localStorage.getItem('postava0');
 if(foto)document.getElementById('foto').src=foto;
-const chat=document.getElementById('chat'),volby=document.getElementById('volby');
 
-function bublina(text,moje){
+function bublina(text,jeho){
   const d=document.createElement('div');
-  d.className='m'+(moje?' ja':'');
+  d.className='m'+(jeho?' ja':'');
   const kdo=document.createElement('small');
-  kdo.textContent=moje?ON:JA;
+  kdo.textContent=jeho?ON:JA;
   d.append(kdo,text);
   chat.append(d);
   chat.scrollTop=chat.scrollHeight;
@@ -55,19 +65,22 @@ function tlacitko(text,akce){
   const b=document.createElement('button');
   b.textContent=text;b.onclick=akce;volby.append(b,' ');
 }
+function vyber(){
+  rozhovor.volby.forEach(([jeho,moje])=>tlacitko(jeho,()=>{
+    volby.innerHTML='';
+    bublina(jeho,true);
+    setTimeout(()=>{
+      bublina(moje,false);
+      tlacitko('🗺️ Na mapu',()=>location.href='mapa.html');
+    },1300);
+  }));
+}
 let n=0;
 function dalsi(){
-  volby.innerHTML='';
-  if(n<zpravy.length){
-    const z=zpravy[n++],moje=z[0]=='>';
-    bublina(moje?z.slice(1):z,moje);
+  if(n<rozhovor.zpravy.length){
+    bublina(rozhovor.zpravy[n++],false);
     setTimeout(dalsi,1300);
-  }else{
-    odpovedi.forEach(o=>tlacitko(o,()=>{
-      bublina(o,true);volby.innerHTML='';
-      tlacitko('🗺️ Na mapu',()=>location.href='mapa.html');
-    }));
-  }
+  }else vyber();
 }
 dalsi();
 </script>
