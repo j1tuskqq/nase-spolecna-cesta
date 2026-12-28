@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"></div>
+<script src="spolecne.js"></script>
+<script>
+const b=document.getElementById('b');
+const karty=['🍰','☕','🍓','🍿','🌷','🐱'].flatMap(z=>[z,z]).sort(()=>Math.random()-.5);
+b.innerHTML='<h2>☕ Pexeso</h2><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+karty.map(()=>'<button class="k">❔</button>').join('')+'</div>';
+const k=[...b.querySelectorAll('.k')];
+let otocene=[],pary=0;
+k.forEach((t,i)=>t.onclick=()=>{
+  if(otocene.length>1||t.textContent!='❔')return;
+  t.textContent=karty[i];otocene.push(i);
+  if(otocene.length<2)return;
+  const [p,q]=otocene;
+  if(karty[p]==karty[q]){otocene=[];if(++pary==6)hotovo(2)}
+  else setTimeout(()=>{k[p].textContent=k[q].textContent='❔';otocene=[]},800);
+});
+</script>
