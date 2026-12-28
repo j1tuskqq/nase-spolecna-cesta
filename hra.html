@@ -5,35 +5,71 @@
 <title>Zprávy</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styl.css">
+<style>
+.hlava{display:flex;align-items:center;gap:10px;border-bottom:3px solid #3a2340;padding-bottom:8px}
+.hlava img{width:52px;height:52px;object-fit:cover;object-position:top;border-radius:50%;background:#ffc2d4}
+#chat{flex:1;max-height:430px;overflow:auto}
+.m small{display:block;font-size:12px;opacity:.6}
+</style>
 </head>
 <body>
 <div class="box mobil">
-  <h2>💬 Zprávy</h2>
-  <div id="chat" style="flex:1"></div>
-  <button id="dal">Další</button>
+  <div class="hlava"><img id="foto" alt=""><h2 id="jmeno"></h2></div>
+  <div id="chat"></div>
+  <div id="volby"></div>
 </div>
+<script src="spolecne.js"></script>
 <script>
-localStorage.setItem('postup',0);
-const ZPRAVY=[
-  ['ja','Ahoj! Půjdeme dneska do kina? 🎬'],
-  ['on','Jasně! V kolik?'],
-  ['ja','V sedm. Ale mám pro tebe překvapení…'],
-  ['on','Jaké??'],
-  ['ja','Posílám ti mapu. Cestou musíš splnit úkoly 💕'],
-  ['on','Dobře, už běžím!']
+// SEM napiš vaše jména
+const JA='Já', ON='Můj kluk';
+
+const UVOD=['Ahoj! Půjdeme dneska do kina? 🎬','>Jasně! V kolik?','V sedm. Ale mám pro tebe překvapení…','>Jaké??','Posílám ti mapu. Cestou musíš splnit úkoly 💕'];
+// po každé misi: co píšeš ty
+const PO=[
+  ['Kytka je krásná, děkuju! 🌷','Já jsem si mezitím vybrala, co si vezmu na sebe.'],
+  ['Díky, že jsi byl upřímný 💗','Já už vyrážím z domu.'],
+  ['U pexesa ti to šlo!','Já mezitím koupila lístky 🎟️'],
+  ['Znáš mě líp, než jsem čekala 🥰','Jdu pro popcorn.'],
+  ['Jsi celý mokrý? 😄','Stojím před kinem a čekám na tebe.'],
+  ['Byl to nejhezčí večer ❤️']
 ];
-let n=0;
-const dal=document.getElementById('dal');
-function zprava(){
-  if(n==ZPRAVY.length){location.href='mapa.html';return}
+const po=new URLSearchParams(location.search).get('po');
+const zpravy=po===null?UVOD:PO[po];
+const odpovedi=po==5?['Miluju tě ❤️','Zopakujeme to?']:po===null?['Už běžím! 🏃','Těším se na tebe 💕']:['Už jdu! 🏃','Chybíš mi 💕'];
+
+document.getElementById('jmeno').textContent=JA;
+const foto=localStorage.getItem('postava0');
+if(foto)document.getElementById('foto').src=foto;
+const chat=document.getElementById('chat'),volby=document.getElementById('volby');
+
+function bublina(text,moje){
   const d=document.createElement('div');
-  d.className='m '+ZPRAVY[n][0];
-  d.textContent=ZPRAVY[n][1];
-  document.getElementById('chat').append(d);
-  if(++n==ZPRAVY.length)dal.textContent='🗺️ Otevřít mapu';
+  d.className='m'+(moje?' ja':'');
+  const kdo=document.createElement('small');
+  kdo.textContent=moje?ON:JA;
+  d.append(kdo,text);
+  chat.append(d);
+  chat.scrollTop=chat.scrollHeight;
 }
-dal.onclick=zprava;
-zprava();
+function tlacitko(text,akce){
+  const b=document.createElement('button');
+  b.textContent=text;b.onclick=akce;volby.append(b,' ');
+}
+let n=0;
+function dalsi(){
+  volby.innerHTML='';
+  if(n<zpravy.length){
+    const z=zpravy[n++],moje=z[0]=='>';
+    bublina(moje?z.slice(1):z,moje);
+    setTimeout(dalsi,1300);
+  }else{
+    odpovedi.forEach(o=>tlacitko(o,()=>{
+      bublina(o,true);volby.innerHTML='';
+      tlacitko('🗺️ Na mapu',()=>location.href='mapa.html');
+    }));
+  }
+}
+dalsi();
 </script>
 </body>
 </html>
