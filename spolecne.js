@@ -4,25 +4,39 @@ function hotovo(cislo){
   setTimeout(()=>location.href='mapa.html',800);
 }
 
-// co mu říká tvoje postavička před misí
-const MISE={
-  'park.html':['Mise 1: Park','Neboj, začneme zlehka. Natrháš mi kytičku? Ťukni na 10 kytek.'],
-  'kviz.html':['Mise 2: Co cítíš?','Nemusíš se ničeho bát. Žádná odpověď není špatná, jen buď upřímný.'],
-  'kavarna.html':['Mise 3: Kavárna','Dáme si kafe a pexeso. Máš času, kolik chceš.'],
-  'otazky.html':['Mise 4: Jak mě znáš','I když se spleteš, nebudu se zlobit. Zkus to!'],
-  'dest.html':['Mise 5: Déšť','Prší, ale to spolu zvládneme. Chytej srdíčka.'],
-  'kino.html':['Kino','Dorazil jsi! Věděla jsem, že to dáš.']
-};
+// soubor, název, úkol do deníku, co říká tvoje postavička
+const MISE=[
+  ['park.html','🌷 Park','Natrhat 10 kytek','Neboj, začneme zlehka. Natrháš mi kytičku?'],
+  ['kviz.html','💗 Co cítíš?','Upřímně odpovědět','Nemusíš se ničeho bát. Žádná odpověď není špatná.'],
+  ['kavarna.html','☕ Kavárna','Najít všechny dvojice','Dáme si kafe a pexeso. Máš času, kolik chceš.'],
+  ['otazky.html','💞 Jak mě znáš','Odpovědět na otázky o mně','I když se spleteš, nebudu se zlobit.'],
+  ['dest.html','🌧️ Déšť','Pochytat srdíčka','Prší, ale to spolu zvládneme.'],
+  ['kino.html','🎬 Kino','Dorazit na naše rande','Věděla jsem, že to dáš.']
+];
+const stranka=location.pathname.split('/').pop();
 
-const mise=MISE[location.pathname.split('/').pop()];
+// tlačítka nahoře
+document.body.insertAdjacentHTML('beforeend',`<div class="lista">
+  <a href="index.html">🏠 Menu</a>${stranka=='mapa.html'?'':'<a href="mapa.html">🗺️ Mapa</a>'}</div>`);
+
+// deník vedle mapy (na mobilu pod ní)
+if(stranka=='mapa.html'){
+  document.body.insertAdjacentHTML('beforeend',`<div class="box" style="width:min(100%,320px)">
+    <h2>📔 Deník</h2><p>Splněno ${Math.min(postup(),MISE.length)} z ${MISE.length}</p>
+    ${MISE.map((m,i)=>`<div class="ukol"><span><b>${m[1]}</b><br>${i>postup()?'???':m[2]}</span><span>${i<postup()?'✅':i==postup()?'📍':'🔒'}</span></div>`).join('')}
+  </div>`);
+}
+
+// okno před misí
+const mise=MISE.find(m=>m[0]==stranka);
 if(mise){
   const obr=localStorage.getItem('postava0');
   const okno=document.createElement('div');
   okno.style.cssText='position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:#171340ee';
-  okno.innerHTML=`<div class="box"><h2>${mise[0]}</h2>
-    <div class="m ja" style="margin:14px auto;font-size:19px">${mise[1]}</div>
-    ${obr?`<img src="${obr}" alt="" style="width:150px">`:'<div style="font-size:80px">👧</div>'}<br>
-    <button>Jdu na to!</button></div>`;
+  okno.innerHTML=`<div class="box"><h2>${mise[1]}</h2>
+    <div class="m ja" style="margin:14px auto;font-size:19px">${mise[3]}</div>
+    ${obr?`<img src="${obr}" alt="" style="width:150px">`:'<div style="font-size:80px">👧</div>'}
+    <p>Úkol: ${mise[2]}</p><button>Jdu na to!</button></div>`;
   okno.querySelector('button').onclick=()=>okno.remove();
   document.body.append(okno);
 }
