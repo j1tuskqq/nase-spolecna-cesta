@@ -13,6 +13,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d');
 const kluk=new Image();kluk.src=localStorage.getItem('postava1')||'';
 let W,H,hrac=200,body=0,veci=[],t=0;
+const chyceno={'💖':0,'💛':0,'💧':0};
 c.onpointermove=c.onpointerdown=e=>hrac=e.offsetX;
 const znak=(z,a,b,v)=>{x.font=v+'px serif';x.textAlign='center';x.fillText(z,a,b)};
 function smycka(){
@@ -34,6 +35,7 @@ function smycka(){
   veci=veci.filter(o=>{
     o.y+=3;znak(o.z,o.x,o.y,34);
     if(Math.abs(o.x-hrac)<45&&o.y>H-140&&o.y<H-60){
+      chyceno[o.z]++;
       body=Math.max(0,body+(o.z=='💧'?-1:o.z=='💛'?3:1));
       document.getElementById('s').textContent=Math.min(body,15);
       if(body>=15){veci=[];hotovo()}
