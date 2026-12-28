@@ -40,3 +40,14 @@ if(mise){
   okno.querySelector('button').onclick=()=>okno.remove();
   document.body.append(okno);
 }
+
+// padající hvězdy
+setInterval(()=>{
+  if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const h=document.createElement('span');
+  h.textContent=Math.random()<.85?'✦':'💗';
+  h.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;z-index:-1;pointer-events:none;color:#fff3b0;font-size:${8+Math.random()*14}px;text-shadow:0 0 8px #fff3b0`;
+  document.body.append(h);
+  h.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(-80px,110vh) rotate(360deg)'}],
+    {duration:4000+Math.random()*4000}).onfinish=()=>h.remove();
+},250);
