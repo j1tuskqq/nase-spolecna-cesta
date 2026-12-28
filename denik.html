@@ -3,42 +3,101 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deník</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styl.css">
 <style>
-#kniha{width:min(100%,420px);perspective:1200px;background:#7a3f4f;padding:14px 14px 14px 24px;border-radius:8px 24px 24px 8px;box-shadow:0 14px 30px #0008}
-#list{height:470px;overflow:auto;padding:22px;border-radius:4px 14px 14px 4px;transform-origin:left;background:repeating-linear-gradient(#fff6dd 0 27px,#e8d3a8 27px 28px);box-shadow:inset 16px 0 18px -12px #0006}
+#kniha{position:relative;width:min(88vw,420px);margin:50px auto;perspective:1400px;background:#7a3f4f;padding:12px 12px 12px 24px;border-radius:8px 22px 22px 8px;box-shadow:0 14px 30px #0008,inset 8px 0 0 #5c2c3a}
+#list{box-sizing:border-box;height:min(470px,62vh);overflow:auto;padding:18px 22px 28px 26px;border-radius:4px 14px 14px 4px;transform-origin:left;touch-action:pan-y;text-align:center;color:#4a2a3a;font:500 23px/28px Caveat,cursive;background:repeating-linear-gradient(#fff6dd 0 27px,#e8d3a8 27px 28px);background-attachment:local;box-shadow:inset 16px 0 18px -12px #0006}
+#list h2{font:28px/34px 'Pixelify Sans',monospace;color:#8b2f55;margin:6px 0 14px}
+#list p{margin:0 0 14px;color:inherit}
+#list a{color:#8b2f55;font-weight:700}
+.velke{font-size:68px;line-height:1.2;margin:40px 0 10px}
+.razitko{display:inline-block;border:3px double currentColor;border-radius:8px;padding:2px 14px;transform:rotate(-6deg);color:#2e7d4f;font-weight:700}
+.listek{background:#fff;padding:8px 12px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 3px 8px #0003;white-space:pre-line}
+.listek:nth-of-type(even){transform:rotate(1.5deg);background:#ffe3ec}
+#zalozky{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
+#zalozky button{margin:0;padding:2px;width:32px;height:32px;font-size:17px;line-height:1;opacity:.6}
+#zalozky button[aria-current]{opacity:1;transform:translateY(3px);outline:2px solid #ffd76e}
+#ovladani{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#ffe9c9}
+#ovladani button{margin:0}
+#ovladani button:disabled{opacity:.3}
 </style>
 </head>
 <body>
-<div id="kniha"><div id="list"></div><button id="zpet">◀</button> <button id="dalsi">▶</button></div>
+<main id="kniha">
+  <div id="list"></div>
+  <nav id="zalozky" aria-label="Záložky"></nav>
+  <div id="ovladani"><button id="zpet" aria-label="Předchozí strana">◀</button><span id="cislo"></span><button id="dalsi" aria-label="Další strana">▶</button></div>
+</main>
 <script src="spolecne.js"></script>
 <script>
 const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const cisty=s=>String(s).replace(/</g,'&lt;');
 const VZKAZY=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
-const STRANY=['<div style="font-size:70px;margin-top:80px">💞</div><h2>Naše společná cesta</h2>'];
+const hotove=Math.min(postup(),MISE.length);
+
+const STRANY=[['💞',`<div class="velke">💞</div><h2>Naše společná cesta</h2><p>Splněno ${hotove} z ${MISE.length} misí</p><p>${'❤️'.repeat(hotove)}${'🤍'.repeat(MISE.length-hotove)}</p><p>Listuj šipkami nebo prstem.</p>`]];
+
 MISE.forEach((m,i)=>{
-  let s=`<h2>${m[1]}</h2>`;
-  if(i>postup())s+='<p style="font-size:60px;margin-top:40px">🔒</p><p>Zatím tajemství…</p>';
-  else s+=`<p style="margin-top:14px">${m[2]}</p><p>${i<postup()?'✅ Splněno':'📍 Čeká na tebe'}</p>`;
-  if(i==0&&postup()>0)s+=`<p style="font-size:30px;margin-top:20px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
-  if(i==1&&postup()>1)s+=nacti('pocity').map(o=>`<p style="font-size:14px;white-space:pre-line;margin-top:8px">${cisty(o)}</p>`).join('');
-  STRANY.push(s);
+  const ikona=m[1].split(' ')[0];
+  if(i>hotove){
+    STRANY.push(['🔒','<div class="velke">🔒</div><h2>Zatím tajemství…</h2><p>Nejdřív splň předchozí mise.</p>']);
+    return;
+  }
+  let s=`<h2>${m[1]}</h2><p>${m[2]}</p>`;
+  s+=i<hotove?'<p><span class="razitko">Splněno ✓</span></p>':`<p>📍 Čeká na tebe</p><p><a href="${m[0]}">Jít na misi</a></p>`;
+  if(i<hotove){
+    s+=`<p class="listek">${m[3]}</p>`;
+    if(i==0)s+=`<p style="font-size:30px;line-height:40px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
+    if(i==1)s+=nacti('pocity').map(o=>`<p class="listek">${cisty(o)}</p>`).join('');
+  }
+  STRANY.push([ikona,s]);
 });
-STRANY.push('<h2>💖 Srdíčka</h2>'+(nacti('srdicka').map(i=>`<p style="margin-top:12px">${VZKAZY[i]}</p>`).join('')||'<p>Hledej je na mapě.</p>'));
-let n=0;
-const list=document.getElementById('list');
-const ukaz=()=>list.innerHTML=STRANY[n];
-function otoc(smer){
-  if(!STRANY[n+smer])return;
-  list.animate([{transform:'rotateY(0)'},{transform:'rotateY(-90deg)'}],250).onfinish=()=>{
-    n+=smer;ukaz();
-    list.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],250);
+
+const srdicka=nacti('srdicka');
+STRANY.push(['💖',`<h2>💖 Srdíčka</h2><p>Nalezeno ${srdicka.length} z ${VZKAZY.length}</p>`+(srdicka.map(i=>`<p class="listek">${VZKAZY[i]}</p>`).join('')||'<p>Hledej je na mapě.</p>')]);
+
+const el=id=>document.getElementById(id);
+const list=el('list'),zalozky=el('zalozky');
+let n=0,otaci=false;
+
+function ukaz(){
+  list.innerHTML=STRANY[n][1];
+  list.scrollTop=0;
+  el('cislo').textContent=`${n+1} / ${STRANY.length}`;
+  el('zpet').disabled=n==0;
+  el('dalsi').disabled=n==STRANY.length-1;
+  [...zalozky.children].forEach((b,i)=>i==n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+function jdi(cil){
+  if(otaci||cil==n||!STRANY[cil])return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){n=cil;ukaz();return;}
+  otaci=true;
+  list.animate([{transform:'rotateY(0)'},{transform:'rotateY(-90deg)'}],200).onfinish=()=>{
+    n=cil;ukaz();
+    list.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],200).onfinish=()=>otaci=false;
   };
 }
-document.getElementById('zpet').onclick=()=>otoc(-1);
-document.getElementById('dalsi').onclick=()=>otoc(1);
+
+STRANY.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent=s[0];
+  b.setAttribute('aria-label','Strana '+(i+1));
+  b.onclick=()=>jdi(i);
+  zalozky.append(b);
+});
+el('zpet').onclick=()=>jdi(n-1);
+el('dalsi').onclick=()=>jdi(n+1);
+addEventListener('keydown',e=>{
+  if(e.key=='ArrowLeft')jdi(n-1);
+  if(e.key=='ArrowRight')jdi(n+1);
+});
+let x=0,y=0;
+list.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+list.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))jdi(n+(dx<0?1:-1));
+});
 ukaz();
 </script>
 </body>
