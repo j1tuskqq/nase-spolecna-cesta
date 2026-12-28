@@ -3,8 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa</title>
 <link rel="stylesheet" href="styl.css">
-<div id="okno" style="width:100%;max-width:1400px;overflow:auto;border:5px solid #3a2340;border-radius:20px">
-<svg id="mapa" viewBox="0 0 900 600" style="display:block;width:100%;min-width:700px;background:#86c96f">
+<style>body{padding:60px 10px 10px}</style>
+<div id="okno" style="width:min(100%,calc((100dvh - 90px) * 1.5));border:5px solid #3a2340;border-radius:20px;overflow:hidden">
+<svg id="mapa" viewBox="0 0 900 600" style="display:block;width:100%;height:auto;background:#86c96f">
 <path d="M560-20C480 150 640 250 540 380S560 560 520 620" fill="none" stroke="#4aa8e0" stroke-width="50"/></svg></div>
 <script src="spolecne.js"></script>
 <script>
