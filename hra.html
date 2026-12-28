@@ -21,7 +21,7 @@
 <script src="spolecne.js"></script>
 <script>
 // SEM napiš vaše jména
-const JA='Já', ON='Můj kluk';
+const JA='Jituš', ON='Josífek';
 
 // zpravy = co píšeš ty
 // volby = [co může odepsat on, co mu na to odepíšeš ty]
@@ -72,6 +72,7 @@ function vyber(){
     setTimeout(()=>{
       bublina(moje,false);
       tlacitko('🗺️ Na mapu',()=>location.href='mapa.html');
+      if(po==='5')tlacitko('🎟️ Máš tu kupón',kupon);
     },1300);
   }));
 }
@@ -83,6 +84,10 @@ function dalsi(){
   }else vyber();
 }
 dalsi();
+function kupon(){
+  document.body.insertAdjacentHTML('beforeend',`<div id="kupon" style="position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:16px;background:#170f3acc">
+  <div class="box"><div style="font-size:60px">🎟️</div><h2>Kupón na rande</h2><p>Josífku, platí na jedno kino a večeři se mnou.</p><p>Termín vybíráš ty. 💕</p><p>Jituš</p><button onclick="document.getElementById('kupon').remove()">Schovat si ho ❤</button></div></div>`);
+}
 </script>
 </body>
 </html>
