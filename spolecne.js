@@ -45,7 +45,7 @@ let uzHotovo=false;
 function hotovo(){
   if(uzHotovo)return;
   uzHotovo=true;
-  zapis();
+  try{zapis()}catch(e){console.error(e)}
   const i=MISE.findIndex(m=>m[0]==stranka);
   const kytice=document.getElementById('kytice');
   if(kytice)localStorage.setItem('kytky',kytice.textContent);
