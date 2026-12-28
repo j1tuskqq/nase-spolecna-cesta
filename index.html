@@ -3,545 +3,590 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Náš malý svět ♡</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
 <style>
+:root{
+ --pink:#ff9bcf;
+ --pink2:#e878b6;
+ --purple:#29203e;
+ --cream:#fff0e8;
+}
 *{box-sizing:border-box}
-
 body{
  margin:0;
- background:#17172d;
+ background:#171426;
  color:white;
- font-family:'Nunito',sans-serif;
- overflow-x:hidden;
+ font-family:Nunito,sans-serif;
 }
-
-button{font-family:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
 
 .scene{
  min-height:100vh;
  position:relative;
  overflow:hidden;
  background:
- radial-gradient(ellipse at 50% 20%,#55517d 0%,transparent 50%),
- linear-gradient(180deg,#22213d 0%,#393354 55%,#24243b 100%);
- display:flex;
- flex-direction:column;
- align-items:center;
+ radial-gradient(ellipse at 75% 38%,#704a79 0%,transparent 34%),
+ radial-gradient(ellipse at 20% 65%,#543858 0%,transparent 40%),
+ linear-gradient(160deg,#19172e,#30213f 55%,#19172b);
 }
-
-.stars{
- position:absolute;
- inset:0;
+.scene:after{
+ content:"";
+ position:absolute;inset:0;
  pointer-events:none;
- background-image:
- radial-gradient(2px 2px at 10% 20%,white 99%,transparent),
- radial-gradient(2px 2px at 30% 12%,#ffd9ef 99%,transparent),
- radial-gradient(2px 2px at 70% 22%,white 99%,transparent),
- radial-gradient(2px 2px at 85% 13%,#fff0c9 99%,transparent),
- radial-gradient(2px 2px at 52% 32%,white 99%,transparent),
- radial-gradient(2px 2px at 92% 43%,white 99%,transparent);
- background-size:250px 180px;
- animation:twinkle 4s infinite alternate;
+ opacity:.15;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
-
-@keyframes twinkle{
- from{opacity:.35}
- to{opacity:1}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{
+ position:absolute;color:#fff3dc;
+ animation:blink 3s infinite alternate;
+ text-shadow:0 0 12px #fff;
 }
-
-.top{
- z-index:2;
- text-align:center;
- padding:35px 15px 5px;
-}
-
-.logo{
- font-family:'Press Start 2P',monospace;
- color:#ffd7e9;
- font-size:clamp(17px,4vw,32px);
- text-shadow:4px 4px #a65c89;
- line-height:1.8;
-}
-
-.subtitle{
- color:#e4d8f6;
- font-size:15px;
- letter-spacing:2px;
- margin-top:12px;
-}
+@keyframes blink{to{opacity:.25;transform:scale(.7)}}
 
 .moon{
- position:absolute;
- top:100px;
- right:12%;
- font-size:65px;
- filter:drop-shadow(0 0 20px #fff0c5);
+ position:absolute;right:13%;top:65px;
+ width:105px;height:105px;border-radius:50%;
+ background:#ffe5cb;
+ box-shadow:0 0 35px #ffd7c7,0 0 100px #e6a9c5;
+}
+.moon:after{
+ content:"";position:absolute;
+ width:100%;height:100%;border-radius:50%;
+ background:linear-gradient(130deg,#fff3d8,#f0c4c9);
 }
 
-.cinema{
- position:relative;
- z-index:1;
- margin-top:45px;
- width:min(600px,90%);
- text-align:center;
+header{
+ position:relative;z-index:5;
+ padding:30px 6%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+}
+.brand{
+ font-weight:900;letter-spacing:2px;
+ color:#ffd3e9;font-size:15px;
+}
+.top-right{display:flex;gap:12px}
+.iconbtn{
+ border:1px solid #ffffff44;
+ background:#ffffff12;color:white;
+ border-radius:50%;width:43px;height:43px;
+ font-size:19px;
+ backdrop-filter:blur(10px);
+}
+.iconbtn:hover{background:#ff9bcf55}
+
+.content{
+ position:relative;z-index:2;
+ width:min(1250px,94%);
+ margin:auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ min-height:calc(100vh - 100px);
+ padding:25px 0 65px;
+ gap:20px;
 }
 
-.sign{
- display:inline-block;
- padding:17px 30px;
- background:#e9a6c5;
- border:4px solid #ffe4ed;
- box-shadow:0 0 25px #e9a6c5;
- color:#552d51;
- font-family:'Press Start 2P';
- font-size:18px;
- transform:rotate(-2deg);
+.intro{padding:20px 10px}
+.eyebrow{
+ color:#ffb5d8;
+ letter-spacing:4px;
+ font-size:11px;font-weight:900;
+ text-transform:uppercase;
 }
-
-.building{
- height:95px;
- margin-top:8px;
- border:5px solid #79658a;
- background:linear-gradient(90deg,#40334f,#65506e,#40334f);
- position:relative;
- box-shadow:0 10px 0 #272238;
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,7vw,86px);
+ line-height:1.04;
+ margin:18px 0;
+ color:#fff1f7;
+ text-shadow:0 5px 35px #ff8bc866;
 }
-
-.windows{
- display:flex;
- justify-content:space-evenly;
- padding-top:18px;
+h1 span{color:#ffa9d1;font-style:italic}
+.description{
+ color:#d5c6dc;
+ font-size:16px;line-height:1.9;
+ max-width:410px;
 }
-
-.window{
- width:48px;
- height:55px;
- background:#ffdfaa;
- border:5px solid #b68b9f;
- box-shadow:0 0 20px #ffdca1;
-}
-
-.ground{
- position:absolute;
- bottom:0;
- height:28%;
- width:100%;
- background:#292b43;
- border-top:4px solid #73708b;
-}
-
-.bench{
- position:absolute;
- z-index:3;
- bottom:210px;
- width:240px;
- height:14px;
- background:#a36c5e;
- border:3px solid #e1a18c;
- border-radius:3px;
-}
-
-.bench:before,.bench:after{
- content:"";
- position:absolute;
- top:10px;
- width:9px;
- height:48px;
- background:#80564f;
-}
-.bench:before{left:25px}
-.bench:after{right:25px}
-
-.characters{
- position:absolute;
- bottom:220px;
- z-index:5;
- display:flex;
- gap:13px;
- align-items:flex-end;
-}
-
-.character{
- width:105px;
- height:140px;
- border:0;
- background:transparent;
- position:relative;
- transition:.2s;
-}
-
-.character:hover{transform:translateY(-8px)}
-
-.pixel{
- position:absolute;
- width:100%;
- height:100%;
- image-rendering:pixelated;
-}
-
-.head{
- position:absolute;
- top:5px;
- left:29px;
- width:47px;
- height:48px;
- background:#f0bb98;
- border:4px solid #523d53;
-}
-
-.hair{
- position:absolute;
- top:0;
- left:23px;
- width:60px;
- height:30px;
- background:#54374c;
- border:4px solid #392a45;
-}
-
-.hair:after{
- content:"";
- position:absolute;
- top:20px;
- left:-5px;
- width:10px;
- height:35px;
- background:inherit;
-}
-
-.eye{
- position:absolute;
- top:28px;
- left:40px;
- width:5px;
- height:5px;
- background:#30263e;
-}
-
-.eye.right{left:60px}
-
-.body{
- position:absolute;
- top:54px;
- left:26px;
- width:55px;
- height:55px;
- background:#c77ba8;
- border:4px solid #513950;
-}
-
-.legs{
- position:absolute;
- top:105px;
- left:30px;
- width:48px;
- height:25px;
- background:#33314c;
- border:4px solid #29263d;
-}
-
-.guy .hair{background:#332c3d}
-.guy .body{background:#7195a9}
-.girl .hair{background:#70445b}
-
-.name{
- position:absolute;
- top:-22px;
- width:100%;
- text-align:center;
- font-weight:900;
- color:#ffe2f0;
- text-shadow:1px 2px #30233c;
- font-size:12px;
-}
-
-.hint{
- position:absolute;
- bottom:165px;
- z-index:6;
- font-size:13px;
- color:#f4d7ed;
- animation:bounce 1.5s infinite;
-}
-
-@keyframes bounce{
- 50%{transform:translateY(-5px)}
-}
-
 .buttons{
- position:absolute;
- z-index:8;
- bottom:55px;
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- justify-content:center;
- width:100%;
- padding:0 15px;
+ display:flex;gap:13px;
+ flex-wrap:wrap;margin-top:30px;
 }
-
-.mainbtn,.secondary{
- border:0;
- border-radius:14px;
- padding:16px 27px;
- font-weight:900;
- font-size:15px;
- transition:.2s;
+.primary,.secondary{
+ border-radius:15px;padding:15px 23px;
+ font-weight:900;transition:.25s;
 }
-
-.mainbtn{
- background:linear-gradient(135deg,#f3a8ca,#ce82b5);
- color:#492b4d;
- box-shadow:0 6px 0 #995b91,0 0 25px #e69ac4;
+.primary{
+ border:1px solid #ffc5e2;
+ color:#47243f;
+ background:linear-gradient(135deg,#ffc4df,#ec8cbd);
+ box-shadow:0 8px 30px #f28cbd55;
 }
-
 .secondary{
- background:#55506d;
- color:white;
- border:2px solid #a69ab8;
+ border:1px solid #ffffff50;
+ color:white;background:#ffffff10;
+ backdrop-filter:blur(10px);
+}
+.primary:hover,.secondary:hover{transform:translateY(-4px)}
+.small-note{
+ margin-top:23px;color:#b8a8c8;
+ font-size:12px;letter-spacing:1px;
 }
 
-.mainbtn:hover,.secondary:hover{transform:translateY(-4px)}
-
-.footer{
- position:absolute;
- bottom:15px;
- color:#bdb2d1;
- font-size:11px;
+.world{
+ height:540px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+}
+.cinema{
+ position:absolute;top:50px;right:2%;
+ width:88%;height:290px;
+ background:linear-gradient(145deg,#49334f,#291f3b);
+ border:3px solid #a87b9d;
+ border-radius:12px 12px 0 0;
+ box-shadow:0 0 45px #ed9ac655;
+}
+.cinema-top{
+ height:75px;
+ background:linear-gradient(90deg,#603d5c,#98617e,#603d5c);
+ border-bottom:5px solid #f4b4ce;
+ display:flex;align-items:center;justify-content:center;
+}
+.cinema-top h2{
+ font-family:'Playfair Display',serif;
+ color:#ffe0e8;font-size:34px;
+ letter-spacing:6px;
+ text-shadow:0 0 16px #ffc3d5;
+}
+.marquee{
+ display:flex;justify-content:space-around;
+ background:#d98eae;padding:6px;
+ color:#fff4d7;font-size:12px;
+}
+.facade{
+ height:170px;display:flex;
+ align-items:center;justify-content:space-evenly;
+}
+.facade-window{
+ height:125px;width:25%;
+ border:5px solid #b889a4;
+ background:linear-gradient(130deg,#ffddae,#ba8a9d);
+ box-shadow:0 0 30px #ffd5a566;
+ position:relative;
+}
+.facade-window:after{
+ content:"";position:absolute;
+ left:48%;height:100%;border-left:3px solid #ae7a92;
+}
+.door{
+ width:27%;height:145px;
+ border:5px solid #b98ba3;
+ background:linear-gradient(120deg,#fbd3a9,#a86f86);
+ position:relative;
+}
+.door:after{
+ content:"";position:absolute;
+ top:50%;right:12px;width:6px;height:6px;
+ background:#fff3ce;border-radius:50%;
+}
+.ground{
+ position:absolute;bottom:0;left:-10%;
+ width:120%;height:135px;
+ background:linear-gradient(180deg,#40334a,#201d32);
+ border-top:3px solid #8c6c92;
+}
+.ground:before{
+ content:"";position:absolute;top:22px;width:100%;
+ border-top:1px solid #a48aa2;
+}
+.puddle{
+ position:absolute;bottom:25px;
+ width:170px;height:12px;border-radius:50%;
+ background:#e9a6d344;filter:blur(7px);
+}
+.bench{
+ position:absolute;bottom:100px;
+ left:13%;width:72%;height:17px;
+ border-radius:5px;
+ background:linear-gradient(#c98d80,#754d55);
+ border:2px solid #edb4a0;
+ box-shadow:0 8px 15px #110f25;
+}
+.bench:before{
+ content:"";position:absolute;
+ width:100%;height:22px;top:-43px;
+ background:linear-gradient(#c98d80,#754d55);
+ border:2px solid #edb4a0;
+ border-radius:5px;
+}
+.bench:after{
+ content:"";position:absolute;top:10px;left:13%;
+ width:9px;height:48px;background:#825c5c;
+ box-shadow:260px 0 #825c5c;
+}
+.character-area{
+ position:absolute;bottom:110px;
+ display:flex;gap:12px;
+ align-items:flex-end;
+ z-index:4;
+}
+.person{
+ width:140px;height:205px;
+ position:relative;
+ border:0;background:transparent;
+ transition:.3s;
+}
+.person:hover{transform:translateY(-7px)}
+.person svg{width:100%;height:100%;overflow:visible}
+.person-label{
+ position:absolute;top:-28px;left:0;right:0;
+ text-align:center;color:#ffd9eb;
+ font-size:12px;font-weight:900;
+ letter-spacing:2px;
+}
+.edit-hint{
+ position:absolute;bottom:30px;
+ color:#f6cce1;font-size:12px;
+ letter-spacing:1px;
+ z-index:5;
 }
 
-/* MODAL */
+.info{
+ display:flex;gap:10px;flex-wrap:wrap;
+ margin-top:32px;
+}
+.pill{
+ padding:9px 13px;border-radius:30px;
+ background:#ffffff10;
+ border:1px solid #ffffff22;
+ color:#dfd1e6;font-size:11px;
+}
 
 .modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:20;
- background:#100e20dd;
- align-items:center;
- justify-content:center;
- padding:15px;
+ position:fixed;inset:0;z-index:30;
+ display:none;align-items:center;justify-content:center;
+ background:#100d1de8;padding:15px;
+ backdrop-filter:blur(12px);
 }
-
-.modal.show{display:flex}
-
+.modal.open{display:flex}
 .panel{
- background:#302b48;
- border:3px solid #d59ac0;
- border-radius:22px;
- padding:25px;
- width:min(420px,100%);
- max-height:90vh;
- overflow:auto;
+ width:min(470px,100%);
+ max-height:90vh;overflow:auto;
+ background:linear-gradient(145deg,#3b2b4c,#211d35);
+ border:1px solid #e8a4c7;
+ border-radius:24px;padding:27px;
+ box-shadow:0 0 55px #ec91bf44;
  text-align:center;
- box-shadow:0 0 40px #d58bb555;
 }
-
-.panel h2{color:#ffd4e9}
-
-.options{
- display:flex;
- justify-content:center;
- gap:8px;
- flex-wrap:wrap;
- margin:14px 0;
+.panel h2{
+ font-family:'Playfair Display',serif;
+ color:#ffd5e8;font-size:30px;
 }
-
-.options button{
- border:2px solid #b38da9;
- border-radius:10px;
- background:#49405f;
- color:white;
- padding:10px;
-}
-
-.options button.active{
- background:#e3a1c4;
- color:#39233e;
-}
-
+.panel p{color:#ded0e6;line-height:1.8}
 .close{
- margin-top:20px;
- background:#e9a4c6;
- color:#39243d;
- border:0;
- border-radius:10px;
- padding:12px 25px;
+ margin-top:15px;padding:12px 22px;
+ border:0;border-radius:12px;
+ background:#f2a5ca;color:#44243e;
  font-weight:900;
 }
-
-.preview{
- font-size:65px;
- margin:15px;
+.choices{
+ display:flex;gap:8px;flex-wrap:wrap;
+ justify-content:center;margin:10px 0 22px;
+}
+.choices button{
+ background:#51405e;color:white;
+ border:1px solid #a88aab;
+ padding:10px 13px;border-radius:12px;
+}
+.choices button:hover{background:#b56e9c}
+.color{
+ width:30px;height:30px;padding:0!important;
+ border-radius:50%!important;
+}
+.wardrobe-preview{font-size:65px}
+footer{
+ position:absolute;bottom:15px;
+ left:0;right:0;text-align:center;
+ color:#b6a4c0;font-size:11px;
+ z-index:5;
 }
 
-@media(max-height:700px){
- .cinema{margin-top:20px}
- .characters{bottom:190px}
- .bench{bottom:180px}
- .hint{bottom:145px}
- .buttons{bottom:35px}
+@media(max-width:800px){
+ .content{grid-template-columns:1fr;padding-top:10px}
+ .intro{text-align:center}
+ .description{margin:auto}
+ .buttons,.info{justify-content:center}
+ .world{height:470px}
+ .moon{width:70px;height:70px;right:7%;top:100px}
+ h1{font-size:52px}
 }
-
+@media(max-width:420px){
+ .world{height:400px}
+ .person{width:115px;height:175px}
+ .cinema{height:240px;top:45px}
+ .cinema-top h2{font-size:23px}
+ .facade{height:140px}
+ .facade-window{height:100px}
+ .door{height:115px}
+ .bench{bottom:85px}
+ .character-area{bottom:95px}
+ .edit-hint{bottom:15px}
+}
 </style>
 </head>
 
 <body>
-
 <div class="scene">
- <div class="stars"></div>
- <div class="moon">☾</div>
+ <div class="stars" id="stars"></div>
+ <div class="moon"></div>
 
- <div class="top">
-  <div class="logo">NÁŠ MALÝ SVĚT ♡</div>
-  <div class="subtitle">Náš příběh právě začíná...</div>
- </div>
-
- <div class="cinema">
-  <div class="sign">CINEMA ♡</div>
-  <div class="building">
-   <div class="windows">
-    <div class="window"></div>
-    <div class="window"></div>
-    <div class="window"></div>
-   </div>
+ <header>
+  <div class="brand">♡ OUR LITTLE WORLD</div>
+  <div class="top-right">
+   <button class="iconbtn" onclick="toggleMusic()" id="music">♫</button>
+   <button class="iconbtn" onclick="openModal('settings')">⚙</button>
   </div>
- </div>
+ </header>
 
- <div class="ground"></div>
- <div class="bench"></div>
-
- <div class="characters">
-  <button class="character girl" onclick="openWardrobe(0)">
-   <div class="name">ONA ♡</div>
-   <div class="pixel">
-    <div class="hair" id="hair0"></div>
-    <div class="head"></div>
-    <div class="eye"></div><div class="eye right"></div>
-    <div class="body" id="body0"></div>
-    <div class="legs"></div>
+ <main class="content">
+  <section class="intro">
+   <div class="eyebrow">A LITTLE STORY ABOUT US</div>
+   <h1>Náš malý<br><span>svět ♡</span></h1>
+   <p class="description">
+    Dva lidé. Jeden společný příběh.
+    Spousta vzpomínek, malých dobrodružství
+    a okamžiků, které patří jen nám.
+   </p>
+   <div class="buttons">
+    <button class="primary" onclick="openModal('start')">▶ Začít hrát ♡</button>
+    <button class="secondary" onclick="openModal('help')">Jak hrát?</button>
    </div>
-  </button>
-
-  <button class="character guy" onclick="openWardrobe(1)">
-   <div class="name">ON ♡</div>
-   <div class="pixel">
-    <div class="hair" id="hair1"></div>
-    <div class="head"></div>
-    <div class="eye"></div><div class="eye right"></div>
-    <div class="body" id="body1"></div>
-    <div class="legs"></div>
+   <div class="info">
+    <div class="pill">♡ Náš příběh</div>
+    <div class="pill">✦ Společná dobrodružství</div>
+    <div class="pill">☾ Jen my dva</div>
    </div>
-  </button>
- </div>
+   <div class="small-note">MALÝ SVĚT PLNÝ VELKÝCH VZPOMÍNEK</div>
+  </section>
 
- <div class="hint">↑ Klikni na postavičku a uprav její vzhled ↑</div>
+  <section class="world">
+   <div class="cinema">
+    <div class="cinema-top"><h2>CINEMA</h2></div>
+    <div class="marquee">✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦</div>
+    <div class="facade">
+     <div class="facade-window"></div>
+     <div class="door"></div>
+     <div class="facade-window"></div>
+    </div>
+   </div>
 
- <div class="buttons">
-  <button class="mainbtn" onclick="startGame()">♡ ZAČÍT HRÁT</button>
-  <button class="secondary" onclick="showHelp()">Jak hrát?</button>
- </div>
+   <div class="ground"></div>
+   <div class="puddle" style="left:15%"></div>
+   <div class="puddle" style="right:15%"></div>
+   <div class="bench"></div>
 
- <div class="footer">vyrobeno s láskou ♡</div>
+   <div class="character-area">
+    <button class="person" onclick="editCharacter(0)">
+     <div class="person-label">ONA ♡</div>
+     <svg viewBox="0 0 140 205">
+      <g id="girl">
+       <path d="M35 65 Q20 10 70 12 Q120 10 108 70 L111 115 L28 115Z" fill="#57364f"/>
+       <ellipse cx="70" cy="58" rx="33" ry="39" fill="#f3c5a8"/>
+       <path d="M36 58 Q24 5 75 13 Q111 10 106 64 Q92 36 77 35 Q55 34 36 58" fill="#57364f"/>
+       <path d="M39 60 Q30 85 36 108" stroke="#57364f" stroke-width="14" fill="none"/>
+       <path d="M100 58 Q110 84 103 110" stroke="#57364f" stroke-width="13" fill="none"/>
+       <path d="M55 60 q5 7 10 0 M78 60 q5 7 10 0" stroke="#433047" stroke-width="3" fill="none" stroke-linecap="round"/>
+       <path d="M66 76 Q70 81 75 76" stroke="#bb667f" stroke-width="2" fill="none"/>
+       <ellipse cx="50" cy="70" rx="6" ry="3" fill="#ed9eaa"/>
+       <ellipse cx="91" cy="70" rx="6" ry="3" fill="#ed9eaa"/>
+       <path d="M40 104 Q70 92 100 104 L112 163 L27 163Z" fill="#e9b5d1" stroke="#754969" stroke-width="3"/>
+       <path d="M40 155 L65 155 L61 195 L36 195Z" fill="#aaa0c5"/>
+       <path d="M70 155 L97 155 L103 195 L75 195Z" fill="#aaa0c5"/>
+       <path d="M35 194 L63 194 L65 201 L32 201Z M76 194 L105 194 L109 201 L76 201Z" fill="#f4e4eb"/>
+       <path d="M43 105 Q22 110 30 143" stroke="#f3c5a8" stroke-width="12" fill="none" stroke-linecap="round"/>
+       <path d="M98 105 Q119 112 112 140" stroke="#f3c5a8" stroke-width="12" fill="none" stroke-linecap="round"/>
+       <path d="M89 25 L101 12 L108 27 L98 35Z" fill="#ffb5d6"/>
+      </g>
+     </svg>
+    </button>
+
+    <button class="person" onclick="editCharacter(1)">
+     <div class="person-label">ON ♡</div>
+     <svg viewBox="0 0 140 205">
+      <g id="boy">
+       <path d="M35 61 Q20 5 70 12 Q119 7 107 65 L105 115 L34 115Z" fill="#382c43"/>
+       <ellipse cx="70" cy="59" rx="33" ry="39" fill="#edbd9e"/>
+       <path d="M37 53 Q23 10 67 11 Q105 6 107 47 L92 38 L82 26 L70 42 L58 26 L48 43Z" fill="#382c43"/>
+       <path d="M49 61 q6 7 12 0 M78 61 q6 7 12 0" stroke="#382d43" stroke-width="3" fill="none" stroke-linecap="round"/>
+       <path d="M66 77 Q70 80 75 77" stroke="#bb667f" stroke-width="2" fill="none"/>
+       <ellipse cx="49" cy="71" rx="6" ry="3" fill="#eaa4a1"/>
+       <ellipse cx="91" cy="71" rx="6" ry="3" fill="#eaa4a1"/>
+       <path d="M40 105 Q70 95 100 105 L111 163 L28 163Z" fill="#7595b4" stroke="#3b3a5a" stroke-width="3"/>
+       <path d="M40 155 L65 155 L61 195 L36 195Z" fill="#343347"/>
+       <path d="M70 155 L97 155 L103 195 L75 195Z" fill="#343347"/>
+       <path d="M35 194 L63 194 L65 201 L32 201Z M76 194 L105 194 L109 201 L76 201Z" fill="#e7e2eb"/>
+       <path d="M43 105 Q22 110 30 143" stroke="#edbd9e" stroke-width="12" fill="none" stroke-linecap="round"/>
+       <path d="M98 105 Q119 112 112 140" stroke="#edbd9e" stroke-width="12" fill="none" stroke-linecap="round"/>
+       <path d="M64 115 L75 115 L70 128Z" fill="#eac4d6"/>
+      </g>
+     </svg>
+    </button>
+   </div>
+   <div class="edit-hint">✦ Klikni na postavičku a uprav její vzhled ✦</div>
+  </section>
+ </main>
+ <footer>Vytvořeno s láskou ♡</footer>
 </div>
 
-<!-- ŠATNÍK -->
-
+<!-- EDITOR POSTAVIČEK -->
 <div class="modal" id="wardrobe">
  <div class="panel">
-  <h2>Tvůj šatník ♡</h2>
-  <div class="preview">🧍</div>
-  <p>Vyber si svůj vlastní styl!</p>
+  <h2>Tvůj vlastní styl ♡</h2>
+  <div class="wardrobe-preview">🧸</div>
+  <p id="who">Uprav svou postavičku</p>
 
-  <p>Vlasy</p>
-  <div class="options">
-   <button onclick="changeHair('#70445b')">Hnědé</button>
-   <button onclick="changeHair('#29253b')">Černé</button>
-   <button onclick="changeHair('#d6a36e')">Blond</button>
-   <button onclick="changeHair('#b76a91')">Růžové</button>
+  <h3>Barva vlasů</h3>
+  <div class="choices" id="hairChoices">
+   <button class="color" style="background:#382c43" onclick="hair('#382c43')"></button>
+   <button class="color" style="background:#57364f" onclick="hair('#57364f')"></button>
+   <button class="color" style="background:#d6a36e" onclick="hair('#d6a36e')"></button>
+   <button class="color" style="background:#c77a92" onclick="hair('#c77a92')"></button>
+   <button class="color" style="background:#b9a2c9" onclick="hair('#b9a2c9')"></button>
+   <button class="color" style="background:#292c40" onclick="hair('#292c40')"></button>
   </div>
 
-  <p>Oblečení</p>
-  <div class="options">
-   <button onclick="changeBody('#c77ba8')">Růžové</button>
-   <button onclick="changeBody('#7195a9')">Modré</button>
-   <button onclick="changeBody('#8b9b76')">Zelené</button>
-   <button onclick="changeBody('#66516f')">Fialové</button>
-   <button onclick="changeBody('#e0b27e')">Béžové</button>
+  <h3>Oblečení</h3>
+  <div class="choices">
+   <button onclick="clothes('#e9b5d1')">Růžová</button>
+   <button onclick="clothes('#7595b4')">Modrá</button>
+   <button onclick="clothes('#8b9b76')">Zelená</button>
+   <button onclick="clothes('#a18ac5')">Fialová</button>
+   <button onclick="clothes('#e0b98b')">Béžová</button>
+   <button onclick="clothes('#383448')">Černá</button>
   </div>
 
-  <button class="close" onclick="closeWardrobe()">Hotovo ♡</button>
+  <button class="close" onclick="closeModal('wardrobe')">Hotovo ♡</button>
  </div>
 </div>
 
 <!-- JAK HRÁT -->
-
 <div class="modal" id="help">
  <div class="panel">
   <h2>Jak hrát? ♡</h2>
-  <p>Vítej v našem malém světě!</p>
+  <p>Vítej v našem společném světě!</p>
   <p>♡ Kliknutím na postavičky si upravíš jejich vzhled.</p>
-  <p>♡ Tlačítkem Začít hrát se vydáš na společnou cestu.</p>
-  <p>♡ Čekají tě vzpomínky, dobrodružství, kvízy a překvapení.</p>
-  <p>♡ Prozkoumávej svět vlastním tempem.</p>
-  <button class="close" onclick="closeHelp()">Rozumím ♡</button>
+  <p>♡ Pomocí tlačítka Začít hrát začneš příběh.</p>
+  <p>♡ Budeš objevovat vzpomínky, plnit úkoly, hrát minihry a rozhodovat o tom, co se stane.</p>
+  <p>♡ Některá překvapení najdeš jen při prozkoumávání.</p>
+  <button class="close" onclick="closeModal('help')">Rozumím ♡</button>
  </div>
 </div>
 
 <!-- START -->
-
 <div class="modal" id="start">
  <div class="panel">
-  <h2>Tak jdeme na to! ♡</h2>
-  <p>Každý velký příběh někde začíná...</p>
-  <p>A ten náš začíná právě tady.</p>
-  <p>Společně vytvoříme spoustu krásných vzpomínek.</p>
-  <button class="close" onclick="closeStart()">Pokračovat ♡</button>
+  <h2>Náš příběh začíná... ♡</h2>
+  <p>Venku se pomalu stmívá. Před kinem sedí dvě postavičky a čekají, co přinese dnešní večer.</p>
+  <p>Na lavičce leží malá obálka. Je na ní napsáno:</p>
+  <p><i>„Pro nás dva. Otevři, až budeš připravený.“</i></p>
+  <button class="close" onclick="closeModal('start')">Pokračovat ♡</button>
+ </div>
+</div>
+
+<!-- NASTAVENÍ -->
+<div class="modal" id="settings">
+ <div class="panel">
+  <h2>Nastavení ⚙</h2>
+  <p>Hudbu můžeš zapnout nebo vypnout tlačítkem v horní části obrazovky.</p>
+  <p>Vzhled postaviček se ukládá v tomto prohlížeči.</p>
+  <button class="close" onclick="closeModal('settings')">Zavřít</button>
  </div>
 </div>
 
 <script>
-let currentCharacter=0;
-
-function openWardrobe(id){
- currentCharacter=id;
- document.getElementById('wardrobe').classList.add('show');
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.textContent=i%4===0?'✦':'.';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(Math.random()*12+5)+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ stars.appendChild(s);
 }
 
-function closeWardrobe(){
- document.getElementById('wardrobe').classList.remove('show');
-}
+let selected=0;
 
-function changeHair(color){
- document.getElementById('hair'+currentCharacter).style.background=color;
+function openModal(id){
+ document.getElementById(id).classList.add('open');
 }
-
-function changeBody(color){
- document.getElementById('body'+currentCharacter).style.background=color;
+function closeModal(id){
+ document.getElementById(id).classList.remove('open');
 }
-
-function showHelp(){
- document.getElementById('help').classList.add('show');
+function editCharacter(id){
+ selected=id;
+ document.getElementById('who').textContent=
+ id===0?'Upravuješ její postavičku ♡':'Upravuješ jeho postavičku ♡';
+ openModal('wardrobe');
 }
-
-function closeHelp(){
- document.getElementById('help').classList.remove('show');
+function hair(color){
+ const group=document.querySelector(selected===0?'#girl':'#boy');
+ group.querySelectorAll('path').forEach(p=>{
+  const fill=p.getAttribute('fill');
+  if(fill==='#57364f'||fill==='#382c43'||p.dataset.hair==='1'){
+   p.setAttribute('fill',color);
+   p.dataset.hair='1';
+  }
+ });
 }
-
-function startGame(){
- document.getElementById('start').classList.add('show');
+function clothes(color){
+ const group=document.querySelector(selected===0?'#girl':'#boy');
+ const outfit=group.querySelectorAll('path');
+ outfit.forEach(p=>{
+  if(p.getAttribute('fill')==='#e9b5d1'||
+     p.getAttribute('fill')==='#7595b4'||
+     p.dataset.clothes==='1'){
+    p.setAttribute('fill',color);
+    p.dataset.clothes='1';
+  }
+ });
+ saveLooks();
 }
-
-function closeStart(){
- document.getElementById('start').classList.remove('show');
+function saveLooks(){
+ try{
+  localStorage.setItem('ourWorldLooks',JSON.stringify({
+   girl:document.querySelector('#girl').innerHTML,
+   boy:document.querySelector('#boy').innerHTML
+  }));
+ }catch(e){}
 }
+function loadLooks(){
+ try{
+  const data=JSON.parse(localStorage.getItem('ourWorldLooks'));
+  if(data){
+   document.querySelector('#girl').innerHTML=data.girl;
+   document.querySelector('#boy').innerHTML=data.boy;
+  }
+ }catch(e){}
+}
+loadLooks();
 
+let audio=null;
+let audioContext=null;
+function toggleMusic(){
+ if(audioContext){
+  if(audioContext.state==='running') audioContext.suspend();
+  else audioContext.resume();
+ }
+ document.getElementById('music').textContent=
+ audioContext&&audioContext.state==='running'?'♫':'♪';
+}
 </script>
-
 </body>
 </html>
 ```
