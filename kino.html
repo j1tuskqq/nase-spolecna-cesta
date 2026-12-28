@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kino</title>
+<link rel="stylesheet" href="styl.css">
+<video id="film" controls playsinline src="video.mp4"
+  style="position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:30"></video>
+<button id="konec" style="position:fixed;top:8px;right:8px;z-index:35">Konec filmu ❤</button>
+<script src="spolecne.js"></script>
+<script>
+const film=document.getElementById('film');
+// po kliknutí na „Jdu na to!“ se film sám pustí
+const tlacitko=document.querySelector('#uvodmise button');
+if(tlacitko)tlacitko.addEventListener('click',()=>film.play().catch(()=>{}));
+document.getElementById('konec').onclick=()=>hotovo();
+</script>
