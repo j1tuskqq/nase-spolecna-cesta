@@ -1,7 +1,14 @@
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;font-family:'Pixelify Sans',monospace;background:linear-gradient(#171340,#763b7c,#ffac85);text-align:center;color:#2a1230}
-.box{width:min(100%,420px);background:#fff4e6;border:5px solid #3a2340;border-radius:22px;padding:16px}
+body{min-height:100vh;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:center;align-items:center;padding:60px 12px 90px;font-family:'Pixelify Sans',monospace;text-align:center;color:#2a1230;
+ background:radial-gradient(circle at 85% 12%,#fff3c4 0 28px,#fff3c455 30px,transparent 70px),linear-gradient(#171340,#4a2a70 45%,#b85687 75%,#ffb088) fixed}
+body::before{content:"";position:fixed;inset:0 0 40%;z-index:-1;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#fff9 1px,transparent 2px);background-size:97px 83px,61px 71px;background-position:10px 20px,40px 50px;animation:blik 4s ease-in-out infinite}
+body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-60px;height:170px;z-index:-1;background:radial-gradient(ellipse 45% 100% at 20% 100%,#3f8a62 70%,transparent 71%),radial-gradient(ellipse 55% 85% at 75% 100%,#2c6b52 70%,transparent 71%)}
+@keyframes blik{50%{opacity:.3}}
+.box{width:min(100%,420px);background:#fff4e6;border:5px solid #3a2340;border-radius:22px;padding:16px;box-shadow:0 10px 30px #0006}
 .mobil{border-width:12px;border-radius:40px;min-height:600px;display:flex;flex-direction:column}
 .m{width:fit-content;max-width:80%;padding:8px 12px;border-radius:16px;background:#e8dcff;margin:6px 0;text-align:left}
 .ja{background:#ffc2d4;margin-left:auto}
 button{font:inherit;font-size:18px;background:#ff7aa2;color:#2a1230;border:3px solid #2a1230;border-radius:14px;padding:8px 16px;margin-top:10px;cursor:pointer}
+.lista{position:fixed;top:8px;left:8px;z-index:50;display:flex;gap:8px}
+.lista a{background:#fff4e6;color:#2a1230;border:3px solid #2a1230;border-radius:14px;padding:6px 12px;text-decoration:none}
+.ukol{display:flex;justify-content:space-between;gap:8px;text-align:left;padding:10px 0;border-bottom:3px dotted #b98a5a}
