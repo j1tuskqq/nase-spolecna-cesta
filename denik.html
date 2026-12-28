@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deník</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
+<style>
+#kniha{width:min(100%,420px);perspective:1200px;background:#7a3f4f;padding:14px 14px 14px 24px;border-radius:8px 24px 24px 8px;box-shadow:0 14px 30px #0008}
+#list{height:470px;overflow:auto;padding:22px;border-radius:4px 14px 14px 4px;transform-origin:left;background:repeating-linear-gradient(#fff6dd 0 27px,#e8d3a8 27px 28px);box-shadow:inset 16px 0 18px -12px #0006}
+</style>
+</head>
+<body>
+<div id="kniha"><div id="list"></div><button id="zpet">◀</button> <button id="dalsi">▶</button></div>
+<script src="spolecne.js"></script>
+<script>
+const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const cisty=s=>String(s).replace(/</g,'&lt;');
+const VZKAZY=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
+const STRANY=['<div style="font-size:70px;margin-top:80px">💞</div><h2>Naše společná cesta</h2>'];
+MISE.forEach((m,i)=>{
+  let s=`<h2>${m[1]}</h2>`;
+  if(i>postup())s+='<p style="font-size:60px;margin-top:40px">🔒</p><p>Zatím tajemství…</p>';
+  else s+=`<p style="margin-top:14px">${m[2]}</p><p>${i<postup()?'✅ Splněno':'📍 Čeká na tebe'}</p>`;
+  if(i==0&&postup()>0)s+=`<p style="font-size:30px;margin-top:20px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
+  if(i==1&&postup()>1)s+=nacti('pocity').map(o=>`<p style="font-size:14px;white-space:pre-line;margin-top:8px">${cisty(o)}</p>`).join('');
+  STRANY.push(s);
+});
+STRANY.push('<h2>💖 Srdíčka</h2>'+(nacti('srdicka').map(i=>`<p style="margin-top:12px">${VZKAZY[i]}</p>`).join('')||'<p>Hledej je na mapě.</p>'));
+let n=0;
+const list=document.getElementById('list');
+const ukaz=()=>list.innerHTML=STRANY[n];
+function otoc(smer){
+  if(!STRANY[n+smer])return;
+  list.animate([{transform:'rotateY(0)'},{transform:'rotateY(-90deg)'}],250).onfinish=()=>{
+    n+=smer;ukaz();
+    list.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],250);
+  };
+}
+document.getElementById('zpet').onclick=()=>otoc(-1);
+document.getElementById('dalsi').onclick=()=>otoc(1);
+ukaz();
+</script>
+</body>
+</html>
