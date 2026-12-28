@@ -1,6 +1,6 @@
 const postup=()=>Number(localStorage.getItem('postup')||0);
 const MISE=[
-  ['park.html','🌷 Park','Natrhat 10 kytek','Neboj, začneme zlehka. Natrháš mi kytičku?',0],
+  ['park.html','🌷 Park','Natrhat 12 kytek','Neboj, začneme zlehka. Natrháš mi kytičku?',0],
   ['kviz.html','💗 Co cítíš?','Upřímně odpovědět','Nemusíš se ničeho bát. Žádná odpověď není špatná.',1],
   ['kavarna.html','☕ Kavárna','Najít všechny dvojice','Dáme si kafe a pexeso.',2],
   ['puzzle.html','🧩 Skládačka','Složit obrázek','Něco se rozsypalo. Pomůžeš mi to složit?'],
