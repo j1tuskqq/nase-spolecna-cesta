@@ -10,30 +10,59 @@
 <div class="box">
   <h2>🗺️ Cesta do kina</h2>
   <p>Klikni na místo se špendlíkem</p>
-  <svg id="mapa" viewBox="0 0 360 540" width="100%" style="background:#bfe3a0;border-radius:16px;margin-top:8px">
+  <svg id="mapa" viewBox="0 0 360 560" width="100%" style="background:#bfe3a0;border-radius:16px;margin-top:8px">
     <path d="M0 330C90 300 240 380 360 320" fill="none" stroke="#7cc4ee" stroke-width="34"/>
-    <path d="M70 480L270 430L110 350L260 250L90 160L250 70" fill="none" stroke="#a9713f" stroke-width="9" stroke-dasharray="14 9"/>
-    <g font-size="28"><text x="20" y="80">🌳</text><text x="300" y="180">🌲</text><text x="30" y="250">🏡</text><text x="290" y="520">🌳</text><text x="160" y="180">🌸</text></g>
+    <path d="M180 525L70 450L270 410L110 330L260 240L90 160L250 70" fill="none" stroke="#a9713f" stroke-width="9" stroke-dasharray="14 9"/>
+    <g font-size="28"><text x="20" y="80">🌳</text><text x="300" y="170">🌲</text><text x="30" y="250">🌸</text><text x="290" y="520">🌳</text><text x="200" y="545">🏡</text></g>
   </svg>
 </div>
 <script src="spolecne.js"></script>
 <script>
-const MISTA=[
-  ['🌷','Park','park.html',70,480],
-  ['❓','Kvíz','kviz.html',270,430],
-  ['☕','Kavárna','kavarna.html',110,350],
-  ['💞','Jak mě znáš','otazky.html',260,250],
-  ['🌧️','Déšť','dest.html',90,160],
-  ['🎬','Kino','kino.html',250,70]
-];
-document.getElementById('mapa').insertAdjacentHTML('beforeend',MISTA.map(([znak,jmeno,soubor,x,y],i)=>{
-  const odemceno=i<=postup();
-  const obsah=`<circle cx="${x}" cy="${y}" r="30" fill="${odemceno?'#fff4e6':'#999'}" stroke="#3a2340" stroke-width="4"/>
+// první bod je start doma
+const BODY=[[180,525],[70,450],[270,410],[110,330],[260,240],[90,160],[250,70]];
+const MISTA=[['🌷','Park','park.html'],['💗','Pocity','kviz.html'],['☕','Kavárna','kavarna.html'],['💞','Jak mě znáš','otazky.html'],['🌧️','Déšť','dest.html'],['🎬','Kino','kino.html']];
+const mapa=document.getElementById('mapa');
+mapa.insertAdjacentHTML('beforeend',MISTA.map(([znak,jmeno,soubor],i)=>{
+  const [x,y]=BODY[i+1],odemceno=i<=postup();
+  const obsah=`<circle cx="${x}" cy="${y}" r="28" fill="${odemceno?'#fff4e6':'#999'}" stroke="#3a2340" stroke-width="4"/>
     <text x="${x}" y="${y+10}" font-size="28" text-anchor="middle">${i<postup()?'✅':odemceno?znak:'🔒'}</text>
-    <text x="${x}" y="${y+48}" font-size="16" text-anchor="middle">${jmeno}</text>
-    ${i==postup()?`<text x="${x}" y="${y-36}" font-size="28" text-anchor="middle">📍</text>`:''}`;
-  return odemceno?`<a href="${soubor}">${obsah}</a>`:obsah;
+    <text x="${x}" y="${y+46}" font-size="16" text-anchor="middle">${jmeno}</text>
+    ${i==postup()?`<text x="${x+34}" y="${y-18}" font-size="26" text-anchor="middle">📍</text>`:''}`;
+  return odemceno?`<a href="${soubor}" data-i="${i+1}" style="cursor:pointer">${obsah}</a>`:obsah;
 }).join(''));
+
+const obr=localStorage.getItem('postava1');
+mapa.insertAdjacentHTML('beforeend',`<g id="on" style="pointer-events:none">${obr
+  ?`<image href="${obr}" x="-32" y="-72" width="64" height="80"/>`
+  :'<text font-size="44" text-anchor="middle">🚶</text>'}</g>`);
+const on=document.getElementById('on');
+const postav=(x,y)=>on.setAttribute('transform',`translate(${x} ${y})`);
+// po restartu hry začíná zase doma
+let kde=postup()==0?0:Number(localStorage.getItem('kde')||0);
+postav(...BODY[kde]);
+
+let jde=false;
+function krok(cil,dojdi){
+  if(kde==cil){dojdi();return}
+  const [ax,ay]=BODY[kde],dalsi=kde+(cil>kde?1:-1),[bx,by]=BODY[dalsi];
+  const delka=Math.hypot(bx-ax,by-ay)*7,start=performance.now();
+  function snimek(ted){
+    const p=Math.min(1,(ted-start)/delka);
+    postav(ax+(bx-ax)*p,ay+(by-ay)*p-Math.abs(Math.sin(ted/110))*6);
+    if(p<1)requestAnimationFrame(snimek);
+    else{kde=dalsi;krok(cil,dojdi)}
+  }
+  requestAnimationFrame(snimek);
+}
+mapa.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  if(jde)return;
+  jde=true;
+  const cil=Number(a.dataset.i);
+  krok(cil,()=>{localStorage.setItem('kde',cil);location.href=a.getAttribute('href')});
+}));
+// po návratu tlačítkem Zpět jde zase klikat
+addEventListener('pageshow',()=>jde=false);
 </script>
 </body>
 </html>
