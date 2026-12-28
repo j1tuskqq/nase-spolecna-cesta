@@ -5,86 +5,123 @@
 <title>Mapa</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styl.css">
+<style>
+body{padding:60px 10px 10px;flex-wrap:wrap}
+#okno{flex:1 1 560px;max-width:1300px;overflow:auto;border:5px solid #3a2340;border-radius:20px}
+#mapa{display:block;width:100%;min-width:700px}
+#kniha{width:300px;height:440px;perspective:900px;cursor:pointer;user-select:none}
+#list{height:100%;overflow:auto;padding:22px 18px;border:6px solid #7a4a32;border-radius:8px 18px 18px 8px;background:repeating-linear-gradient(#fff6dd 0 27px,#e8d3a8 27px 28px);box-shadow:inset 14px 0 18px -12px #0007,0 10px 30px #0006}
+</style>
 </head>
 <body>
-<div class="box">
-  <h2>🗺️ Cesta do kina</h2>
-  <p>Klikni na místo se špendlíkem</p>
-  <svg id="mapa" viewBox="0 0 360 580" width="100%" style="border-radius:16px;margin-top:8px;border:4px solid #3a2340">
-    <defs><linearGradient id="trava" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3d6f8f"/><stop offset=".5" stop-color="#5fa878"/><stop offset="1" stop-color="#9bd47a"/></linearGradient></defs>
-    <rect width="360" height="580" fill="url(#trava)"/>
-    <path d="M-10 300C80 250 230 370 370 290" fill="none" stroke="#4aa8e0" stroke-width="42"/>
-    <path d="M-10 300C80 250 230 370 370 290" fill="none" stroke="#bfeaff" stroke-width="3" stroke-dasharray="14 30">
-      <animate attributeName="stroke-dashoffset" from="0" to="44" dur="2s" repeatCount="indefinite"/></path>
-  </svg>
-</div>
+<div id="okno"><svg id="mapa" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#86c96f"/>
+  <ellipse cx="180" cy="100" rx="260" ry="130" fill="#79bd68"/><ellipse cx="760" cy="520" rx="240" ry="150" fill="#9bd47a"/>
+  <path d="M560-20C480 150 640 250 540 380S560 560 520 620" fill="none" stroke="#4aa8e0" stroke-width="55"/>
+  <path d="M560-20C480 150 640 250 540 380S560 560 520 620" fill="none" stroke="#cdefff" stroke-width="4" stroke-dasharray="16 34">
+    <animate attributeName="stroke-dashoffset" from="50" to="0" dur="2s" repeatCount="indefinite"/></path>
+  <ellipse cx="300" cy="520" rx="80" ry="40" fill="#4aa8e0" stroke="#e8c58a" stroke-width="7"/>
+</svg></div>
+<div id="kniha"><div id="list"></div></div>
 <script src="spolecne.js"></script>
 <script>
-const BODY=[[180,525],[70,455],[275,405],[105,325],[265,235],[85,160],[255,85]];
-const MISTA=[['🌷','Park','park.html'],['💗','Pocity','kviz.html'],['☕','Kavárna','kavarna.html'],['💞','Jak mě znáš','otazky.html'],['🌧️','Déšť','dest.html'],['🎬','Kino','kino.html']];
+const BODY=[[70,540],[200,420],[110,250],[310,140],[450,320],[660,450],[760,190]];
+const ZNAKY=['🌷','💗','☕','💞','🌧️','🎬'];
 const mapa=document.getElementById('mapa');
-const pridej=html=>mapa.insertAdjacentHTML('beforeend',html);
+const pridej=h=>mapa.insertAdjacentHTML('beforeend',h);
+const text=(x,y,z,v=26,extra='')=>pridej(`<text x="${x}" y="${y}" font-size="${v}" text-anchor="middle" ${extra}>${z}</text>`);
 
-// klikatá cesta po úsecích
-const USEKY=BODY.slice(1).map(([bx,by],i)=>{const [ax,ay]=BODY[i];return `M${ax} ${ay}C${ax} ${ay-60} ${bx} ${by+60} ${bx} ${by}`});
-[['#7a5434',20],['#e8c58a',14],['#fff6dd',2]].forEach(([barva,sirka])=>
-  USEKY.forEach(d=>pridej(`<path d="${d}" fill="none" stroke="${barva}" stroke-width="${sirka}" stroke-linecap="round" ${sirka==2?'stroke-dasharray="6 8"':''}/>`)));
+const USEKY=BODY.slice(1).map(([bx,by],i)=>{const [ax,ay]=BODY[i],s=(ax+bx)/2;return `M${ax} ${ay}C${s} ${ay} ${s} ${by} ${bx} ${by}`});
+[['#7a5434',28,''],['#e8c58a',20,''],['#fff6dd',3,'8 10']].forEach(([f,w,d])=>USEKY.forEach(u=>
+  pridej(`<path d="${u}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`)));
 
-const strom=(x,y)=>pridej(`<rect x="${x-3}" y="${y}" width="6" height="18" fill="#6b4232"/><circle cx="${x}" cy="${y-6}" r="17" fill="#2f7a5c"/><circle cx="${x-6}" cy="${y-11}" r="9" fill="#55a870"/>`);
-const dum=(x,y,strecha)=>pridej(`<rect x="${x}" y="${y}" width="40" height="30" fill="#ffe8c8" stroke="#3a2340" stroke-width="2"/><path d="M${x-5} ${y}L${x+20} ${y-22}L${x+45} ${y}Z" fill="${strecha}" stroke="#3a2340" stroke-width="2"/><rect x="${x+7}" y="${y+8}" width="10" height="10" fill="#ffd24a"/><rect x="${x+25}" y="${y+12}" width="9" height="18" fill="#8a5a3c"/>`);
-const lampa=(x,y)=>pridej(`<circle cx="${x}" cy="${y}" r="14" fill="#ffe08a" opacity=".3"/><rect x="${x-1.5}" y="${y}" width="3" height="28" fill="#2a1230"/><circle cx="${x}" cy="${y}" r="5" fill="#ffe08a"/>`);
-[[25,90],[335,170],[30,220],[320,480],[340,520],[30,540],[180,130],[190,380]].forEach(p=>strom(...p));
-dum(215,515,'#e05a78');dum(20,385,'#5a8fd8');dum(300,345,'#9d7be0');
-[[140,465],[215,290],[170,195]].forEach(p=>lampa(...p));
-// kino
-pridej(`<rect x="200" y="22" width="115" height="70" rx="6" fill="#8c2f5a" stroke="#3a2340" stroke-width="3"/><rect x="215" y="12" width="85" height="24" rx="5" fill="#fff0b8" stroke="#3a2340" stroke-width="3"/><text x="257" y="30" font-size="18" text-anchor="middle">KINO</text>
-<path d="M206 45H310" stroke="#ffd879" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"><animate attributeName="stroke-dashoffset" from="0" to="24" dur="1s" repeatCount="indefinite"/></path>`);
-['🌼','🌷','🌸','🦆','🌼','🌸','🌙'].forEach((z,i)=>{const [x,y]=[[120,550],[330,440],[150,400],[40,292],[320,215],[40,185],[45,45]][i];pridej(`<text x="${x}" y="${y}" font-size="${i==6?34:18}">${z}</text>`)});
+// ozdoby
+[[40,60],[90,110],[150,50],[30,330],[60,400],[230,260],[260,300],[420,80],[470,170],[380,480],[420,540],[620,80],[670,110],[860,330],[830,400],[870,80],[760,560],[850,540]].forEach(([x,y],i)=>text(x,y,i%3?'🌳':'🌲',44));
+[[140,520],[330,230],[240,70],[600,300],[720,380],[400,420],[800,480],[180,330]].forEach(([x,y],i)=>text(x,y,['🌼','🌸','🌷','🍄'][i%4],22));
+text(45,500,'🏡',52);text(380,200,'🏪',48);text(700,320,'🏘️',52);text(640,560,'⛲',44);
+text(290,525,'🦆',26);text(330,540,'🦆',20);
+pridej('<text y="40" font-size="46" opacity=".9">☁️<animate attributeName="x" from="-60" to="920" dur="40s" repeatCount="indefinite"/></text>');
+pridej('<text font-size="24">🦋<animateMotion dur="14s" repeatCount="indefinite" path="M150 380q120-150 250-20t-250 20"/></text>');
+pridej('<rect x="690" y="80" width="150" height="80" rx="8" fill="#8c2f5a" stroke="#3a2340" stroke-width="4"/><rect x="715" y="62" width="100" height="34" rx="6" fill="#fff0b8" stroke="#3a2340" stroke-width="4"/>');
+text(765,87,'KINO',24);
 
-const popis='text-anchor="middle" paint-order="stroke" stroke="#fff4e6" stroke-width="4"';
-MISTA.forEach(([znak,jmeno,soubor],i)=>{
-  const [x,y]=BODY[i+1],odemceno=i<=postup();
-  const obsah=`<circle cx="${x}" cy="${y}" r="26" fill="${odemceno?'#fff4e6':'#a9a3b8'}" stroke="${i==postup()?'#ff4f7b':'#3a2340'}" stroke-width="5">
-    ${i==postup()?'<animate attributeName="r" values="26;30;26" dur="1.2s" repeatCount="indefinite"/>':''}</circle>
-    <text x="${x}" y="${y+9}" font-size="26" text-anchor="middle">${i<postup()?'✅':odemceno?znak:'🔒'}</text>
-    <text x="${x}" y="${y+44}" font-size="15" ${popis}>${jmeno}</text>`;
-  pridej(odemceno?`<a href="${soubor}" data-i="${i+1}" style="cursor:pointer">${obsah}</a>`:obsah);
+const popis='paint-order="stroke" stroke="#fff6dd" stroke-width="5"';
+ZNAKY.forEach((znak,i)=>{
+  const [x,y]=BODY[i+1],jde=i<=postup();
+  pridej(`<g id="m${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="32" fill="${jde?'#fff4e6':'#a9a3b8'}" stroke="${i==postup()?'#ff4f7b':'#3a2340'}" stroke-width="6">${i==postup()?'<animate attributeName="r" values="32;38;32" dur="1.2s" repeatCount="indefinite"/>':''}</circle>
+  <text x="${x}" y="${y+11}" font-size="30" text-anchor="middle">${i<postup()?'✅':jde?znak:'🔒'}</text>
+  <text x="${x}" y="${y+56}" font-size="19" text-anchor="middle" ${popis}>${MISE[i][1].slice(MISE[i][1].indexOf(' ')+1)}</text></g>`);
 });
 
-const obr=localStorage.getItem('postava1');
-pridej(`<g id="on" style="pointer-events:none">${obr
-  ?`<image href="${obr}" x="-30" y="-68" width="60" height="75"/>`
-  :'<text font-size="44" text-anchor="middle">🚶</text>'}</g>`);
-const on=document.getElementById('on');
-const postav=(x,y)=>on.setAttribute('transform',`translate(${x} ${y})`);
-let kde=postup()==0?0:Number(localStorage.getItem('kde')||0);
-postav(...BODY[kde]);
+// schovaná srdíčka se vzkazy (přepiš si je)
+const SRDCE=[[130,170,'Mám ráda tvůj smích.'],[360,360,'S tebou je mi dobře.'],[500,60,'Jsi moje oblíbená osoba.'],[590,520,'Myslím na tebe častěji, než řeknu.'],[870,250,'Ty a já, to je nejlepší tým.']];
+const nalezena=()=>JSON.parse(localStorage.getItem('srdicka')||'[]');
+SRDCE.forEach(([x,y,vzkaz],i)=>{
+  pridej(`<text id="s${i}" x="${x}" y="${y}" font-size="17" text-anchor="middle" style="cursor:pointer">${nalezena().includes(i)?'💖':'🤍'}</text>`);
+  document.getElementById('s'+i).onclick=e=>{
+    const n=nalezena();
+    if(!n.includes(i))localStorage.setItem('srdicka',JSON.stringify([...n,i]));
+    e.target.textContent='💖';alert('💌 '+vzkaz);ukaz();
+  };
+});
 
-let jde=false;
-function krok(cil,dojdi){
-  if(kde==cil){dojdi();return}
+// postavička
+const obr=localStorage.getItem('postava1');
+pridej(`<g id="on" style="pointer-events:none">${obr?`<image href="${obr}" x="-40" y="-90" width="80" height="100"/>`:'<text font-size="56" text-anchor="middle">🚶</text>'}</g>`);
+const postav=(x,y)=>document.getElementById('on').setAttribute('transform',`translate(${x} ${y})`);
+let kde=postup()==0?0:Number(localStorage.getItem('kde')||0),chodi=false;
+postav(...BODY[kde]);
+function krok(cil){
+  if(kde==cil){localStorage.setItem('kde',cil);location.href=MISE[cil-1][0];return}
   const vpred=cil>kde,dalsi=kde+(vpred?1:-1);
-  const cesta=document.createElementNS('http://www.w3.org/2000/svg','path');
-  cesta.setAttribute('d',USEKY[Math.min(kde,dalsi)]);
-  const delka=cesta.getTotalLength(),start=performance.now();
-  function snimek(ted){
-    const p=Math.max(0,Math.min(1,(ted-start)/(delka*7)));
-    const bod=cesta.getPointAtLength((vpred?p:1-p)*delka);
-    postav(bod.x,bod.y-Math.abs(Math.sin(ted/110))*6);
-    if(p<1)requestAnimationFrame(snimek);
-    else{kde=dalsi;krok(cil,dojdi)}
-  }
-  requestAnimationFrame(snimek);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','path');
+  c.setAttribute('d',USEKY[Math.min(kde,dalsi)]);
+  const delka=c.getTotalLength(),start=performance.now();
+  requestAnimationFrame(function snimek(t){
+    const p=Math.max(0,Math.min(1,(t-start)/(delka*5)));
+    const b=c.getPointAtLength((vpred?p:1-p)*delka);
+    postav(b.x,b.y-Math.abs(Math.sin(t/110))*8);
+    if(p<1)requestAnimationFrame(snimek);else{kde=dalsi;krok(cil)}
+  });
 }
-mapa.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();
-  if(jde)return;
-  jde=true;
-  const cil=Number(a.dataset.i);
-  krok(cil,()=>{localStorage.setItem('kde',cil);location.href=a.getAttribute('href')});
-}));
-addEventListener('pageshow',()=>jde=false);
+ZNAKY.forEach((z,i)=>document.getElementById('m'+i).onclick=()=>{
+  if(i<=postup()&&!chodi){chodi=true;krok(i+1)}
+});
+addEventListener('pageshow',()=>chodi=false);
+
+// deník
+const bezpecne=s=>String(s).replace(/</g,'&lt;');
+let strana=0;
+function strany(){
+  const s=[`<h2>📔 Náš deník</h2><p style="margin-top:20px">Klikni vpravo pro další stránku, vlevo pro předchozí.</p><p style="margin-top:20px">Splněno ${Math.min(postup(),6)} z 6</p>`];
+  MISE.forEach((m,i)=>{
+    let obsah=i>postup()?'<p>🔒 Zatím tajemství…</p>':`<p>Úkol: ${m[2]}</p><p style="margin-top:14px">${i<postup()?'✅ Splněno':'📍 Čeká na tebe'}</p>`;
+    if(i==0&&postup()>0)obsah+=`<p style="margin-top:14px">Tvoje kytice:</p><p style="font-size:28px">${bezpecne(localStorage.getItem('kytky')||'💐')}</p>`;
+    if(i==1&&postup()>1)obsah+=JSON.parse(localStorage.getItem('pocity')||'[]').map(o=>`<p style="font-size:14px;white-space:pre-line;margin-top:8px">${bezpecne(o)}</p>`).join('');
+    s.push(`<h3>${m[1]}</h3>${obsah}`);
+  });
+  s.push('<h3>💖 Nalezená srdíčka</h3>'+(nalezena().map(i=>`<p style="margin-top:8px">${SRDCE[i][2]}</p>`).join('')||'<p>Na mapě je jich schovaných 5.</p>'));
+  return s;
+}
+const list=document.getElementById('list');
+function ukaz(){const s=strany();list.innerHTML=s[strana]+`<p style="margin-top:16px;opacity:.6">‹ ${strana+1} / ${s.length} ›</p>`}
+let toci=false;
+function otoc(smer){
+  const nova=strana+smer;
+  if(toci||nova<0||nova>=strany().length)return;
+  toci=true;
+  list.style.transformOrigin=smer>0?'left':'right';
+  list.animate([{transform:'rotateY(0)'},{transform:`rotateY(${-90*smer}deg)`}],250).onfinish=()=>{
+    strana=nova;ukaz();
+    list.animate([{transform:`rotateY(${-60*smer}deg)`},{transform:'rotateY(0)'}],250).onfinish=()=>toci=false;
+  };
+}
+document.getElementById('kniha').onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  otoc(e.clientX>r.left+r.width/2?1:-1);
+};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')otoc(1);if(e.key=='ArrowLeft')otoc(-1)});
+ukaz();
 </script>
 </body>
 </html>
