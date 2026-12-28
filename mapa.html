@@ -92,18 +92,11 @@ MISE.forEach((m,i)=>document.getElementById('m'+i).onclick=()=>{
 });
 addEventListener('pageshow',()=>chodi=false);
 
-// schovaná srdíčka
-const TAJNE=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
+// schovaná psaníčka
 const nalezena=JSON.parse(localStorage.getItem('srdicka')||'[]');
 [[45,270],[300,390],[480,210],[640,320],[860,460]].forEach(([x,y],i)=>{
   if(nalezena.includes(i))return;
-  pridej(`<text id="s${i}" x="${x}" y="${y}" font-size="26" text-anchor="middle" style="cursor:pointer">💗${blik(2,i*.3)}</text>`);
-  const s=document.getElementById('s'+i);
-  s.onclick=()=>{
-    nalezena.push(i);
-    localStorage.setItem('srdicka',JSON.stringify(nalezena));
-    s.remove();
-    alert('💗 '+TAJNE[i]+'\n(nalezeno '+nalezena.length+' z 5)');
-  };
+  pridej(`<text id="s${i}" x="${x}" y="${y}" font-size="36" text-anchor="middle" style="cursor:pointer">💌${blik(2,i*.3)}</text>`);
 });
 </script>
+<script src="psanicka.js"></script>
