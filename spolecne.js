@@ -1,6 +1,5 @@
 const postup=()=>Number(localStorage.getItem('postup')||0);
 function hotovo(cislo){
-  // uloží do deníku kytky a odpovědi
   const kytice=document.getElementById('kytice');
   if(kytice)localStorage.setItem('kytky',kytice.textContent);
   if(typeof odpovedi!='undefined'&&cislo==1)localStorage.setItem('pocity',JSON.stringify(odpovedi));
@@ -17,8 +16,7 @@ const MISE=[
 ];
 const stranka=location.pathname.split('/').pop();
 
-// tlačítko menu a mapa (i klávesa M)
-document.body.insertAdjacentHTML('beforeend','<div class="lista"><a href="index.html">🏠 Menu</a></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="lista"><a href="index.html">🏠 Menu</a><a href="denik.html">📔 Deník</a></div>');
 if(stranka!='mapa.html'){
   document.body.insertAdjacentHTML('beforeend','<div class="lista" style="top:auto;left:auto;right:10px;bottom:10px"><a href="mapa.html">🗺️ Mapa (M)</a></div>');
   addEventListener('keydown',e=>{
@@ -26,12 +24,12 @@ if(stranka!='mapa.html'){
   });
 }
 
-// okno před misí
 const mise=MISE.find(m=>m[0]==stranka);
 if(mise){
   const obr=localStorage.getItem('postava0');
   const okno=document.createElement('div');
-   okno.style.cssText='position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:linear-gradient(#171340,#4a2a70 55%,#b85687)';
+  okno.id='uvodmise';
+  okno.style.cssText='position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:linear-gradient(#171340,#4a2a70 55%,#b85687)';
   okno.innerHTML=`<div class="box"><h2>${mise[1]}</h2>
     <div class="m ja" style="margin:14px auto;font-size:19px">${mise[3]}</div>
     ${obr?`<img src="${obr}" alt="" style="width:150px">`:'<div style="font-size:80px">👧</div>'}
@@ -40,7 +38,6 @@ if(mise){
   document.body.append(okno);
 }
 
-// padající hvězdy
 setInterval(()=>{
   if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const h=document.createElement('span');
