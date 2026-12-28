@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naše cesta</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;font-family:'Pixelify Sans',monospace;background:linear-gradient(#171340,#763b7c,#ffac85);text-align:center}
+.box{width:min(100%,440px);background:#fff4e6;color:#2a1230;border:5px solid #3a2340;border-radius:22px;padding:16px}
+button{font:inherit;font-size:18px;background:#ff7aa2;color:#2a1230;border:3px solid #2a1230;border-radius:14px;padding:8px 16px;margin-top:10px;cursor:pointer}
+.m{width:fit-content;max-width:80%;padding:8px 12px;border-radius:14px;background:#e8dcff;margin:6px 0;text-align:left}
+.ja{background:#ffc2d4;margin-left:auto}
+.stop{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:3px dotted #b98a5a}
+.pole{position:relative;height:380px;overflow:hidden;border-radius:14px;background:#69b37c;margin-top:10px;touch-action:manipulation}
+.pole button{position:absolute;background:none;border:0;font-size:32px;margin:0;padding:4px}
+.pole img{position:absolute;width:80px;left:40%;top:40%;transition:.5s;pointer-events:none}
+.karty{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.karty button{aspect-ratio:1;font-size:30px;padding:0}
+video{width:100%;border-radius:12px;margin-top:10px}
+.par img{width:40%}
+</style>
+</head>
+<body>
+<div class="box" id="b"></div>
+<script>
+const b=document.getElementById('b');
+const ja=localStorage.getItem('postava0')||'', on=localStorage.getItem('postava1')||'';
+const CHAT=[['ja','Ahoj! Půjdeme dneska do kina? 🎬'],['','Jasně! V kolik?'],['ja','V sedm. Ale mám pro tebe překvapení…'],['','Jaké??'],['ja','Cestou musíš splnit pár úkolů. Mrkni do deníku 💕'],['','Dobře, už běžím!']];
+const VZKAZY=['První kytka je vždycky pro tebe.','S tebou mi chutná i obyčejné kafe.','I v dešti jdu nejradši za tebou.'];
+const MISTA=[['🌷 Park',park],['☕ Kavárna',kavarna],['🌧 Déšť',dest],['🎬 Kino',kino]];
+let hotovo=0;
+
+function chat(n){
+ if(n==0)b.innerHTML='<h2>💬 Zprávy</h2><div id="z"></div><button id="d">Další</button>';
+ const [kdo,text]=CHAT[n];
+ document.getElementById('z').insertAdjacentHTML('beforeend',`<div class="m ${kdo}">${text}</div>`);
+ document.getElementById('d').onclick=()=>n+1<CHAT.length?chat(n+1):denik();
+}
+function denik(){
+ b.innerHTML='<h2>📔 Deník a mapa</h2>'+MISTA.map((m,i)=>`<div class="stop"><span>${m[0]}</span><span>${i<hotovo?'✔':i==hotovo?'📍':'🔒'}</span></div>`).join('')
+  +VZKAZY.slice(0,hotovo).map(v=>`<p>💌 ${v}</p>`).join('')+'<button>Vyrazit</button>';
+ b.querySelector('button').onclick=MISTA[hotovo][1];
+}
+function vyhra(){
+ hotovo++;
+ b.innerHTML=`<h2>Splněno! 🎉</h2><p>V deníku přibyl vzkaz.</p><button>Otevřít deník</button>`;
+ b.querySelector('button').onclick=denik;
+}
+function predmet(pole,znak,x,y){
+ const e=document.createElement('button');
+ e.textContent=znak;e.style.left=x+'%';e.style.top=y+'%';
+ pole.append(e);return e;
+}
+function park(){
+ b.innerHTML=`<h2>Natrhej 8 kytek</h2><div class="pole"><img src="${on}" alt=""></div>`;
+ const pole=b.querySelector('.pole'),kluk=pole.querySelector('img');let zbyva=8;
+ for(let i=0;i<8;i++){
+  const x=5+(i%3)*32+Math.random()*10,y=5+Math.floor(i/3)*30+Math.random()*10;
+  const k=predmet(pole,'🌷',x,y);
+  k.onclick=()=>{kluk.style.left=(x-5)+'%';kluk.style.top=(y-10)+'%';k.remove();if(--zbyva==0)setTimeout(vyhra,600)};
+ }
+}
+function kavarna(){
+ const znaky=['🍰','☕','🍓','🍿','🌷','🐱'];
+ const karty=[...znaky,...znaky].sort(()=>Math.random()-.5);
+ b.innerHTML='<h2>Najdi dvojice</h2><div class="karty">'+karty.map(()=>'<button>❔</button>').join('')+'</div>';
+ let otocene=[],nalezeno=0;
+ const t=[...b.querySelectorAll('.karty button')];
+ t.forEach((k,i)=>k.onclick=()=>{
+  if(otocene.length>1||k.textContent!='❔')return;
+  k.textContent=karty[i];otocene.push(i);
+  if(otocene.length<2)return;
+  const [p,q]=otocene;
+  if(karty[p]==karty[q]){otocene=[];if(++nalezeno==6)setTimeout(vyhra,600)}
+  else setTimeout(()=>{t[p].textContent=t[q].textContent='❔';otocene=[]},800);
+ });
+}
+function dest(){
+ b.innerHTML='<h2>Chyť 10 srdíček</h2><p>Na kapky neklikej! <b id="s">0</b>/10</p><div class="pole" style="background:#41518a"></div>';
+ const pole=b.querySelector('.pole');let body=0;
+ const casovac=setInterval(()=>{
+  const spatne=Math.random()<.35;
+  const e=predmet(pole,spatne?'💧':'❤️',Math.random()*85,-12);
+  const pad=e.animate([{top:'-12%'},{top:'105%'}],{duration:3000,fill:'forwards'});
+  pad.onfinish=()=>e.remove();
+  e.onpointerdown=()=>{
+   e.remove();
+   body=Math.max(0,body+(spatne?-1:1));
+   document.getElementById('s').textContent=body;
+   if(body>=10){clearInterval(casovac);vyhra()}
+  };
+ },600);
+}
+function kino(){
+ b.innerHTML=`<h2>🎬 Kino</h2><div class="par"><img src="${ja}" alt=""><img src="${on}" alt=""></div><p>Došel jsi. Jsem ráda, že jdeme spolu ❤</p><video controls playsinline src="video.mp4"></video><br><button>Hrát znovu</button>`;
+ b.querySelector('button').onclick=()=>location.href='index.html';
+}
+chat(0);
+</script>
+</body>
+</html>
