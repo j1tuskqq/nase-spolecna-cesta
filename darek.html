@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"><h2>🎁 Kde je dárek?</h2><p id="s">Ťukej. Čím tepleji, tím blíž.</p><div id="g" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div></div>
+<script src="spolecne.js"></script>
+<script>
+const cil=Math.floor(Math.random()*25);
+for(let i=0;i<25;i++){
+  const t=document.createElement('button');
+  t.className='k';t.style.height='11vh';t.textContent='🌿';
+  t.onclick=()=>{
+    const d=Math.abs(i%5-cil%5)+Math.abs(Math.floor(i/5)-Math.floor(cil/5));
+    t.textContent=d==0?'🎁':d<=1?'🔥':d<=3?'☀️':'❄️';
+    if(d==0){document.getElementById('s').textContent='Našel jsi ho! Uvnitř je pusa 💋';hotovo()}
+  };
+  document.getElementById('g').append(t);
+}
+</script>
