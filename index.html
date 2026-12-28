@@ -1,104 +1,123 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Naše společná cesta</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;overflow-x:hidden;font-family:'Pixelify Sans',monospace;color:#fff4e6;text-align:center;
- background:linear-gradient(#171340,#45286b 30%,#a84d80 55%,#ffac85 72%,#4c9463 72%,#245040);
- display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:16px}
-h1{font-size:clamp(30px,9vw,54px);text-shadow:0 4px 0 #c2416b,0 0 24px #ff8fb3}
-.moon{position:fixed;top:14%;right:10%;width:54px;height:54px;border-radius:50%;background:#fff0bd;box-shadow:0 0 40px #ffe59a}
+body{min-height:100vh;overflow-x:hidden;font-family:'Pixelify Sans',monospace;color:#fff4fa;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:14px;background:linear-gradient(#0d0b2e,#2d1b5e 40%,#8a3d86 68%,#ff9e8a 84%,#2f7a5c 84%,#163d35)}
+h1{font-size:clamp(34px,9vw,70px);color:#fff;text-shadow:0 0 12px #ff8fd0,0 0 36px #ff4f9a,0 6px 0 #8a2464;animation:plave 3s ease-in-out infinite}
+@keyframes plave{50%{transform:translateY(-8px)}}
+.moon{position:fixed;top:12%;right:9%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#ffe59a);box-shadow:0 0 60px 20px #ffe59a66}
+.mesto{position:fixed;left:0;right:0;bottom:16%;height:150px;display:flex;align-items:flex-end;gap:4px;z-index:-1}
+.mesto i{flex:1;background-color:#241650;background-image:radial-gradient(#ffd879 2px,transparent 3px);background-size:16px 20px;border-radius:4px 4px 0 0}
+.scene{position:relative;display:flex;justify-content:center;width:min(100%,540px)}
+.bench,.seat{position:absolute;left:0;right:0;border:4px solid #3a1f4d;border-radius:12px}
+.bench{bottom:96px;height:26%;background:repeating-linear-gradient(#f0b77a 0 5px,#c4824f 5px 20px,#3a1f4d 20px 27px)}
+.seat{bottom:100px;height:26px;background:linear-gradient(#f5c48a 30%,#a96a40 30%);box-shadow:0 26px 30px #0007}
+.lampa{position:absolute;bottom:90px;width:7px;height:105%;background:#1c1140}
+.lampa::after{content:"";position:absolute;top:-22px;left:-10px;width:27px;height:27px;border-radius:50%;background:#fff0b0;box-shadow:0 0 50px 25px #ffe08a77}
+.who{position:relative;width:48%}
+canvas{width:100%;display:block;cursor:pointer;animation:plave 2.8s ease-in-out infinite}
+.who+.who canvas{animation-delay:1.4s}
+.srdce{position:absolute;left:calc(50% - 20px);top:5%;font-size:40px;animation:tep 1.2s infinite}
+@keyframes tep{15%{transform:scale(1.35)}30%{transform:scale(1)}}
+button{position:relative;font:inherit;font-size:17px;font-weight:700;color:#3a1f4d;background:linear-gradient(#ffc4de,#ff6fa8);border:3px solid #3a1f4d;border-radius:18px;padding:7px 12px;margin:6px 2px 0;cursor:pointer;box-shadow:inset 0 3px 0 #fff8,0 5px 0 #3a1f4d;transition:transform .15s}
+button:hover{transform:translateY(-3px)}
+.velke{font-size:24px;padding:12px 30px}
 .fx{position:fixed;pointer-events:none;animation:blik 3s infinite}
-@keyframes blik{50%{opacity:.15}}
-.up{animation:up 7s linear infinite;color:#ff7aa2}
-@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-70vh);opacity:0}}
-.scene{position:relative;display:flex;justify-content:center;width:min(100%,460px)}
-.bench,.seat{position:absolute;left:1%;right:1%;border:4px solid #3a2340;border-radius:10px}
-.bench{bottom:36%;height:27%;background:repeating-linear-gradient(#e6a96c 0 4px,#c4824f 4px 18px,#3a2340 18px 24px)}
-.seat{bottom:58px;height:22px;background:linear-gradient(#f0b77a 30%,#a96a40 30%)}
-.who{position:relative;width:49%}
-canvas{width:100%;cursor:pointer;display:block;image-rendering:pixelated;animation:dych 2.6s ease-in-out infinite}
-.who+.who canvas{animation-delay:1.3s}
-@keyframes dych{50%{transform:translateY(-4px)}}
-button{position:relative;font:inherit;font-size:17px;background:#ff7aa2;color:#2a1230;border:3px solid #2a1230;
- box-shadow:0 4px 0 #2a1230;border-radius:20px;padding:8px 18px;cursor:pointer;margin-top:8px}
-@media (prefers-reduced-motion:reduce){canvas,.fx{animation:none}}
+@keyframes blik{50%{opacity:.1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="moon"></div>
+<div class="mesto" id="mesto"></div>
 <h1>Naše společná cesta</h1>
 <p>Klikni na postavičku a převlékni ji</p>
 <div class="scene">
- <div class="bench"></div><div class="seat"></div>
- <div class="who"><canvas width="144" height="180"></canvas><button>Vlasy</button></div>
- <div class="who"><canvas width="144" height="180"></canvas><button>Vlasy</button></div>
+  <div class="lampa" style="left:-2px"></div><div class="lampa" style="right:-2px"></div>
+  <div class="bench"></div><div class="seat"></div>
+  <div class="srdce">💖</div>
+  <div class="who"><canvas width="192" height="240"></canvas><button>👕</button><button>💇</button><button>👓</button></div>
+  <div class="who"><canvas width="192" height="240"></canvas><button>👕</button><button>💇</button><button>👓</button></div>
 </div>
-<button id="start">Začít hru ❤</button>
-
+<div><button class="velke" id="start">Začít hru ❤</button> <button class="velke" id="dal" hidden>Pokračovat ▶</button></div>
 <script>
-const OBLECENI=[['#ff6f9c','#c94575'],['#5aa9e6','#3473b5'],['#6fce93','#3f9466'],['#ffcb57','#d18f2c'],['#a583e8','#7154b5'],['#4a4068','#2b2444']];
-const VLASY=[['#a5603c','#5e2f22'],['#4a3a5c','#1f1730'],['#f6c766','#c07c30'],['#d4573a','#842b28']];
-const lide=[{holka:true,o:0,v:0},{holka:false,o:1,v:1}];
-const L='stroke="#3a2340" stroke-width="1.2" stroke-linejoin="round"';
+const OBLECENI=[['#ff6f9c','#c94575'],['#5aa9e6','#3473b5'],['#6fce93','#3f9466'],['#ffcb57','#d18f2c'],['#a583e8','#7154b5'],['#4a4068','#2b2444'],['#f25f5c','#a8323a'],['#f4f1f8','#c5bdd6']];
+const VLASY=[['#a5603c','#5e2f22'],['#4a3a5c','#1f1730'],['#f6c766','#c07c30'],['#d4573a','#842b28'],['#2b2b33','#08080c'],['#ff8fc7','#c2447f']];
+const lide=[{holka:true,o:0,v:0,br:false},{holka:false,o:1,v:1,br:false}];
+JSON.parse(localStorage.getItem('vzhled')||'[]').forEach((p,i)=>Object.assign(lide[i],p));
+const L='stroke="#3a1f4d" stroke-width="1.2" stroke-linejoin="round"';
 
-function svg(p){
+function svg(p,mrk){
  const [a,b]=OBLECENI[p.o],[h,s]=VLASY[p.v];
  const grad=(id,c1,c2)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
- const oko=x=>`<ellipse cx="${x}" cy="33" rx="4.8" ry="6.2" fill="#2a1230"/>
-  <ellipse cx="${x}" cy="35.4" rx="3.5" ry="3" fill="#a3622f"/><circle cx="${x}" cy="34" r="2" fill="#2a1230"/>
-  <circle cx="${x-1.7}" cy="30.4" r="2" fill="#fff"/><circle cx="${x+1.9}" cy="36.4" r="1" fill="#fff"/>
-  <path d="M${x-5.5} 29q5.500-6 11 0" fill="none" stroke="#2a1230" stroke-width="1.5" stroke-linecap="round"/>`;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="180" viewBox="0 0 64 80">
+ const oko=x=>mrk?`<path d="M${x-5} 33q5 5 10 0" fill="none" stroke="#2a1230" stroke-width="1.8" stroke-linecap="round"/>`
+  :`<ellipse cx="${x}" cy="33" rx="4.8" ry="6.2" fill="#2a1230"/><ellipse cx="${x}" cy="35.4" rx="3.5" ry="3" fill="#a3622f"/><circle cx="${x}" cy="34" r="2" fill="#2a1230"/><circle cx="${x-1.7}" cy="30.4" r="2" fill="#fff"/><circle cx="${x+1.9}" cy="36.4" r="1" fill="#fff"/><path d="M${x-5.5} 29q5.5-6 11 0" fill="none" stroke="#2a1230" stroke-width="1.5" stroke-linecap="round"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="240" viewBox="0 0 64 80">
  <defs>${grad('h',h,s)}${grad('t',a,b)}${grad('k','#ffe3d0','#ffc4a8')}</defs>
  ${p.holka?`<path d="M10 30Q10 3 32 3T54 30Q53 48 61 59Q52 66 43 56H21Q12 66 3 59Q11 48 10 30Z" fill="url(#h)" ${L}/>`:''}
  <path d="M23 63h8v12h-8zM33 63h8v12h-8z" fill="${p.holka?'url(#k)':'#46558f'}" ${L}/>
  <path d="M19 78q0-6 7-5q6 0 5 5zM33 78q-1-5 5-5q7-1 7 5z" fill="#fff" ${L}/>
- <path d="M19 78h12M33 78h12" stroke="${a}" stroke-width="1.5"/>
  <path d="M23 49Q14 53 14 62Q17 66 21 62L25 55M41 49Q50 53 50 62Q47 66 43 62L39 55" fill="url(#t)" ${L}/>
- <circle cx="17.5" cy="63" r="3" fill="url(#k)" ${L}/><circle cx="46.500" cy="63" r="3" fill="url(#k)" ${L}/>
+ <circle cx="17.5" cy="63" r="3" fill="url(#k)" ${L}/><circle cx="46.5" cy="63" r="3" fill="url(#k)" ${L}/>
  <path d="${p.holka?'M24 47H40L47 68Q32 73 17 68Z':'M22 47H42L44 66Q32 69 20 66Z'}" fill="url(#t)" ${L}/>
- ${p.holka?`<path d="M32 60q-7-4-4-7q3-2 4 1q1-3 4-1q3 3-4 7" fill="#fff"/><path d="M26 47q3 5 6 1q3 4 6-1" fill="#fff" ${L}/><path d="M19 66q13 4 26 0" fill="none" stroke="#fff" stroke-dasharray="1 3"/>`
-  :`<path d="M25 47q7 9 14 0M29 51v7M35 51v7M25 59h14l2 6H23z" fill="none" stroke="#fff" stroke-width="1.2"/>`}
+ ${p.holka?`<path d="M32 60q-7-4-4-7q3-2 4 1q1-3 4-1q3 3-4 7" fill="#fff"/><path d="M26 47q3 5 6 1q3 4 6-1" fill="#fff" ${L}/>`:`<path d="M25 47q7 9 14 0M29 51v7M35 51v7M25 59h14l2 6H23z" fill="none" stroke="#fff" stroke-width="1.2"/>`}
  <ellipse cx="32" cy="29" rx="20" ry="19" fill="url(#k)" ${L}/>
  ${oko(23.5)}${oko(40.5)}
  <ellipse cx="17" cy="40" rx="4" ry="2.2" fill="#ff8fa3" opacity=".75"/><ellipse cx="47" cy="40" rx="4" ry="2.2" fill="#ff8fa3" opacity=".75"/>
  <path d="M28 41q4 6 8 0z" fill="#b63f63" ${L}/>
- <path d="${p.holka?'M11 36Q7 6 32 6T53 36Q47 30 45 20Q36 28 24 23Q19 28 17 24Q16 32 11 36Z'
-  :'M12 30Q6 10 23 8Q28 0 37 6Q49 3 50 13Q58 18 52 30L47 20L43 25L38 18L29 25L27 19L18 27L17 21Z'}" fill="url(#h)" ${L}/>
+ ${p.br?'<g fill="#bfe8ff55" stroke="#2a1230" stroke-width="1.4"><circle cx="23.5" cy="33" r="7.5"/><circle cx="40.5" cy="33" r="7.5"/><path d="M31 32h2"/></g>':''}
+ <path d="${p.holka?'M11 36Q7 6 32 6T53 36Q47 30 45 20Q36 28 24 23Q19 28 17 24Q16 32 11 36Z':'M12 30Q6 10 23 8Q28 0 37 6Q49 3 50 13Q58 18 52 30L47 20L43 25L38 18L29 25L27 19L18 27L17 21Z'}" fill="url(#h)" ${L}/>
  <path d="M18 16q8-8 22-5M22 19q5-4 10-4" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
  ${p.holka?`<path d="M45 12l-10-6q-2 6 0 12zM45 12l10-6q2 6 0 12z" fill="url(#t)" ${L}/><circle cx="45" cy="12" r="3" fill="#fff" ${L}/>`:''}
  </svg>`;
 }
-function nakresli(i){
- const g=document.querySelectorAll('canvas')[i].getContext('2d'),img=new Image();
- img.onload=()=>{g.clearRect(0,0,144,180);g.drawImage(img,0,0);
-  localStorage.setItem('postava'+i,g.canvas.toDataURL())};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(lide[i]));
- localStorage.setItem('vzhled',JSON.stringify(lide));
+
+const platna=document.querySelectorAll('canvas');
+function nakresli(i,mrk){
+ const g=platna[i].getContext('2d'),img=new Image();
+ img.onload=()=>{g.clearRect(0,0,192,240);g.drawImage(img,0,0);
+  if(!mrk)localStorage.setItem('postava'+i,platna[i].toDataURL())};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(lide[i],mrk));
 }
-const ulozene=JSON.parse(localStorage.getItem('vzhled')||'null');
-if(ulozene)ulozene.forEach((p,i)=>Object.assign(lide[i],p));
-document.querySelectorAll('.who').forEach((el,i)=>{
- el.querySelector('canvas').onclick=()=>{lide[i].o=(lide[i].o+1)%OBLECENI.length;nakresli(i)};
- el.querySelector('button').onclick=()=>{lide[i].v=(lide[i].v+1)%VLASY.length;nakresli(i)};
+function zmen(i,co){
+ const p=lide[i];
+ if(co=='br')p.br=!p.br;else p[co]=(p[co]+1)%(co=='o'?OBLECENI:VLASY).length;
+ localStorage.setItem('vzhled',JSON.stringify(lide));
  nakresli(i);
+}
+document.querySelectorAll('.who').forEach((el,i)=>{
+ const [o,v,br]=el.querySelectorAll('button');
+ el.querySelector('canvas').onclick=o.onclick=()=>zmen(i,'o');
+ v.onclick=()=>zmen(i,'v');
+ br.onclick=()=>zmen(i,'br');
+ nakresli(i);
+ setInterval(()=>{nakresli(i,true);setTimeout(()=>nakresli(i),160)},3200+i*1100);
 });
-for(let i=0;i<45;i++){
- const e=document.createElement('span'),srdce=i<8;
- e.className=srdce?'fx up':'fx';e.textContent=srdce?'❤':'✦';
- e.style.cssText=`left:${Math.random()*96}%;top:${srdce?75+Math.random()*20:Math.random()*45}%;font-size:${srdce?14:7}px;animation-delay:-${Math.random()*7}s`;
+
+for(let i=0;i<22;i++)document.getElementById('mesto').insertAdjacentHTML('beforeend',`<i style="height:${30+i*53%110}px"></i>`);
+for(let i=0;i<60;i++){
+ const e=document.createElement('span');e.className='fx';e.textContent='✦';
+ e.style.cssText=`left:${Math.random()*98}%;top:${Math.random()*50}%;font-size:${5+Math.random()*9}px;animation-delay:-${Math.random()*3}s`;
  document.body.append(e);
 }
+setInterval(()=>{
+ const h=document.createElement('span');
+ h.textContent=Math.random()<.6?'✦':'💗';
+ h.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;pointer-events:none;color:#fff3b0;font-size:${10+Math.random()*14}px`;
+ document.body.append(h);
+ h.animate([{transform:'none'},{transform:'translate(-120px,110vh) rotate(360deg)'}],4000+Math.random()*3000).onfinish=()=>h.remove();
+},350);
+
 document.getElementById('start').onclick=()=>{
- localStorage.setItem('postup',0);
- localStorage.setItem('kde',0);
+ localStorage.setItem('postup',0);localStorage.setItem('kde',0);
  location.href='hra.html';
 };
+const dal=document.getElementById('dal');
+if(Number(localStorage.getItem('postup'))>0){dal.hidden=false;dal.onclick=()=>location.href='mapa.html'}
 </script>
 </body>
 </html>
