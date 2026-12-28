@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"><h2>🎵 Zopakuj to po mně</h2><p id="s">Zmáčkni Start</p><div id="g" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><button id="start">Start</button></div>
+<script src="spolecne.js"></script>
+<script>
+const znaky=['❤️','⭐','🌸','🎵'],rada=[];
+let krok=0,hraje=true;
+const s=document.getElementById('s');
+const tl=znaky.map((z,i)=>{
+  const t=document.createElement('button');
+  t.textContent=z;t.style.cssText='height:22vh;font-size:56px';
+  t.onclick=()=>{
+    if(hraje)return;
+    blik(i);
+    if(i!=rada[krok]){s.textContent='Nevadí, poslouchej znovu 😄';hraje=true;setTimeout(prehraj,900);return}
+    if(++krok<rada.length)return;
+    hraje=true;
+    if(rada.length==5){s.textContent='Krása!';hotovo()}else setTimeout(dalsi,800);
+  };
+  document.getElementById('g').append(t);return t;
+});
+const blik=i=>tl[i].animate([{filter:'brightness(1.8)',transform:'scale(1.08)'},{filter:'none',transform:'none'}],400);
+function prehraj(){
+  s.textContent='Dívej se…';hraje=true;krok=0;
+  rada.forEach((i,n)=>setTimeout(()=>blik(i),n*600));
+  setTimeout(()=>{hraje=false;s.textContent='Teď ty!'},rada.length*600);
+}
+function dalsi(){rada.push(Math.floor(Math.random()*4));prehraj()}
+document.getElementById('start').onclick=e=>{e.target.remove();dalsi()};
+</script>
