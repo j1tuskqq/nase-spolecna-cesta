@@ -15,6 +15,7 @@
 .razitko{display:inline-block;border:3px double currentColor;border-radius:8px;padding:2px 14px;transform:rotate(-6deg);color:#2e7d4f;font-weight:700}
 .listek{background:#fff;padding:8px 12px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 3px 8px #0003;white-space:pre-line}
 .listek:nth-of-type(even){transform:rotate(1.5deg);background:#ffe3ec}
+.fotka{display:block;width:90%;margin:0 auto 14px;border:8px solid #fff;border-bottom-width:28px;transform:rotate(-2deg);box-shadow:0 4px 10px #0004}
 #zalozky{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
 #zalozky button{margin:0;padding:2px;width:32px;height:32px;font-size:17px;line-height:1;opacity:.6}
 #zalozky button[aria-current]{opacity:1;transform:translateY(3px);outline:2px solid #ffd76e}
@@ -34,6 +35,7 @@
 const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const cisty=s=>String(s).replace(/</g,'&lt;');
 const VZKAZY=['Mám ráda tvůj smích.','S tebou je mi dobře.','Jsi moje oblíbená osoba.','Myslím na tebe častěji, než řeknu.','Ty a já, to je nejlepší tým.'];
+const DVOJICE={'☕':'Kafe s tebou chutná nejlíp.','🍰':'Poslední sousto je tvoje.','🍓':'Jsi sladší než jahody.','🍿':'Popcorn už voní!','🌷':'Děkuju za kytku.','🐱':'Mňau, mám tě ráda.','🍪':'Sušenka napůl?','💌':'Mám pro tebe pusu.'};
 const hotove=Math.min(postup(),MISE.length);
 
 const STRANY=[['💞',`<div class="velke">💞</div><h2>Naše společná cesta</h2><p>Splněno ${hotove} z ${MISE.length} misí</p><p>${'❤️'.repeat(hotove)}${'🤍'.repeat(MISE.length-hotove)}</p><p>Listuj šipkami nebo prstem.</p>`]];
@@ -50,6 +52,8 @@ MISE.forEach((m,i)=>{
     s+=`<p class="listek">${m[3]}</p>`;
     if(i==0)s+=`<p style="font-size:30px;line-height:40px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
     if(i==1)s+=nacti('pocity').map(o=>`<p class="listek">${cisty(o)}</p>`).join('');
+    if(i==2)s+='<p>Našel jsi tyhle dvojice:</p>'+Object.entries(DVOJICE).map(([z,t])=>`<p class="listek">${z}${z} ${t}</p>`).join('');
+    if(i==3)s+='<img class="fotka" src="foto.jpg" alt="Naše fotka">';
   }
   STRANY.push([ikona,s]);
 });
