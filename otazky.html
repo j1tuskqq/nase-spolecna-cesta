@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+<div class="box" id="b"></div>
+<script src="spolecne.js"></script>
+<script>
+const b=document.getElementById('b');
+// otázka, možnosti, číslo správné odpovědi (od 0)
+const Q=[['Co mám radši?',['Sladké','Slané'],0],['Moje oblíbené roční období?',['Léto','Zima'],0],['Ráno jsem…',['Ptáče','Spáč'],1]];
+let n=0;
+function ukaz(){
+  b.innerHTML=`<h2>${Q[n][0]}</h2>`;
+  Q[n][1].forEach((text,i)=>{
+    const t=document.createElement('button');
+    t.textContent=text;
+    t.onclick=()=>{
+      if(i!=Q[n][2]){t.textContent='Zkus to znovu 😄';return}
+      ++n<Q.length?ukaz():hotovo(3);
+    };
+    b.append(t,' ');
+  });
+}
+ukaz();
+</script>
