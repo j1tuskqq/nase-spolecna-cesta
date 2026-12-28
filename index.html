@@ -91,7 +91,7 @@ for(let i=0;i<45;i++){
  e.style.cssText=`left:${Math.random()*96}%;top:${srdce?75+Math.random()*20:Math.random()*45}%;font-size:${srdce?14:7}px;animation-delay:-${Math.random()*7}s`;
  document.body.append(e);
 }
-document.getElementById('start').onclick=()=>alert('Brzy tu bude chat a cesta do kina ❤');
-</script>
-</body>
-</html>
+document.getElementById('start').onclick=()=>{
+ document.querySelectorAll('canvas').forEach((c,i)=>localStorage.setItem('postava'+i,c.toDataURL()));
+ location.href='hra.html';
+};
