@@ -4,266 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naše společná cesta ♡</title>
-
+<title>Our Little Town ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #22243c;
-  color: #fff1f4;
-  font-family: 'Nunito', sans-serif;
-  overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ overflow:hidden;
+ font-family:Georgia,serif;
+ color:#fff5fa;
+ background:linear-gradient(180deg,#252448,#665477 52%,#d998b6);
+ display:flex;
+ justify-content:center;
+ align-items:center;
 }
-
-.screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 90%, #d77c9d 0%, transparent 50%),
-    linear-gradient(#343858, #705477 55%, #c77b98);
+.sky{
+ position:fixed;inset:0;overflow:hidden;
+ background:radial-gradient(circle at 75% 17%,#fff2d5 0 2%,transparent 2.5%),
+ linear-gradient(180deg,#242343,#665477 65%,#d99ab9);
 }
-
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(#fff 1px, transparent 1px),
-    radial-gradient(#ffe1ec 2px, transparent 2px);
-  background-size: 57px 57px, 103px 103px;
-  background-position: 0 0, 25px 20px;
-  opacity: .7;
+.star{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#fff4d9;
+ animation:twinkle 2s infinite alternate;
 }
-
-.card {
-  width: min(650px, 100%);
-  padding: 45px 25px;
-  text-align: center;
-  background: rgba(37, 37, 62, .83);
-  border: 4px solid #f5b5ca;
-  border-radius: 12px;
-  box-shadow: 0 0 0 5px #51405f, 0 15px 40px #20182d88;
-  position: relative;
-  z-index: 1;
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.moon{
+ position:absolute;right:13%;top:10%;
+ width:75px;height:75px;border-radius:50%;
+ background:#fff0d3;
+ box-shadow:0 0 45px #ffe4c5;
 }
-
-.pixel {
-  font-family: 'Press Start 2P', monospace;
-  line-height: 1.8;
+.town{
+ position:absolute;bottom:0;width:100%;height:34%;
+ display:flex;align-items:end;justify-content:center;gap:12px;
 }
-
-.small {
-  font-size: 10px;
-  color: #f7c4d6;
-  letter-spacing: 1px;
+.house{
+ width:15%;height:140px;
+ background:#d68baa;border:3px solid #f8c5d5;
+ border-radius:9px 9px 0 0;position:relative;
+ box-shadow:0 0 20px #f7a9cf55;
 }
-
-h1 {
-  font-size: clamp(20px, 5vw, 34px);
-  color: #ffd2e2;
-  text-shadow: 4px 4px #a45479;
-  margin: 24px 0;
+.house:nth-child(even){height:190px;background:#a77ba7}
+.house:before{
+ content:"";position:absolute;top:-39px;left:-5px;
+ width:calc(100% + 10px);height:75px;
+ background:#e9a7c3;transform:rotate(45deg);
+ border:3px solid #f8d2df;z-index:-1;
 }
-
-.couple {
-  font-size: 66px;
-  margin: 25px 0;
-  animation: float 3s ease-in-out infinite;
-  image-rendering: pixelated;
+.window{
+ position:absolute;top:35%;left:30%;
+ width:38px;height:45px;background:#ffe4a5;
+ border:4px solid #fff0d6;border-radius:5px;
+ box-shadow:0 0 18px #ffdf9a;
 }
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
+.door{
+ position:absolute;bottom:0;left:36%;width:32px;height:58px;
+ background:#80516f;border-radius:7px 7px 0 0;
 }
-
-.description {
-  color: #f9dce8;
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 20px auto 28px;
+.content{
+ position:relative;z-index:2;text-align:center;
+ width:min(90%,650px);padding:30px 20px 180px;
 }
-
-button {
-  background: #f3a9c5;
-  color: #51334d;
-  border: 3px solid #ffe2ed;
-  padding: 17px 24px;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
-  cursor: pointer;
-  box-shadow: 0 6px #a75e81;
-  transition: .15s;
+.eyebrow{letter-spacing:5px;font-size:11px;color:#ffe1ed}
+h1{
+ font-size:clamp(38px,8vw,72px);font-weight:normal;
+ line-height:1.05;margin:18px 0 10px;
+ text-shadow:0 4px 25px #e8a4c5;
 }
-
-button:hover {
-  transform: translateY(-3px);
-  background: #ffd0e1;
-  box-shadow: 0 9px #a75e81;
+.subtitle{font-size:15px;color:#ffe1ee;letter-spacing:2px}
+.heart{color:#ffd1e5}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:35px}
+button{
+ border:1px solid #ffe4ed;background:#f8d9e7;color:#75516c;
+ border-radius:30px;padding:15px 28px;
+ font-size:12px;letter-spacing:2px;cursor:pointer;
+ transition:.25s;
 }
-
-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px #a75e81;
+button:hover{transform:translateY(-4px);background:#fff0f5}
+.secondary{background:#ffffff18;color:#fff;border-color:#ffffff88}
+.footer{margin-top:30px;font-size:11px;letter-spacing:3px;color:#ffe4ed}
+.float{
+ position:absolute;color:#ffd9e8;
+ animation:float 7s infinite ease-in-out;opacity:.7;
 }
-
-.hidden { display: none !important; }
-
-.map-screen {
-  min-height: 100vh;
-  padding: 35px 20px;
-  background: linear-gradient(#333957, #6b587b, #b97894);
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-8deg)}
+ 50%{transform:translateY(-35px) rotate(8deg)}
 }
-
-.map-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.map-header h2 {
-  color: #ffd2e2;
-  font-size: clamp(17px, 4vw, 26px);
-}
-
-.levels {
-  width: min(750px, 100%);
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-}
-
-.level {
-  background: #37334f;
-  border: 3px solid #f2b5cb;
-  padding: 22px 15px;
-  text-align: center;
-  border-radius: 9px;
-  box-shadow: 0 6px #51405f;
-}
-
-.level .symbol { font-size: 36px; margin-bottom: 12px; }
-
-.level h3 {
-  color: #ffd2e2;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
-  line-height: 1.9;
-}
-
-.level p { font-size: 14px; color: #f5dce7; }
-
-.level.locked { opacity: .65; }
-
-.footer {
-  margin-top: 40px;
-  text-align: center;
-  font-size: 12px;
-  color: #ffe0eb;
+@media(max-width:500px){
+ .house{width:18%}.house:nth-child(n+5){display:none}
+ .content{padding-bottom:150px}
 }
 </style>
 </head>
-
 <body>
-
-<section class="screen" id="intro">
-  <div class="stars"></div>
-
-  <div class="card">
-    <div class="pixel small">A LITTLE ADVENTURE FOR TWO</div>
-
-    <div class="couple">🧑🏻‍🤝‍🧑🏼</div>
-
-    <h1 class="pixel">Naše společná cesta</h1>
-
-    <div class="description">
-      Každý příběh má svůj začátek.<br>
-      Každá vzpomínka má své místo.<br><br>
-      A tohle je ten náš. ♡
-    </div>
-
-    <button onclick="startGame()">ZAČÍT HRÁT ♡</button>
-
-    <p class="small" style="margin-top:30px">
-      MADE WITH LOVE · 2026
-    </p>
-  </div>
-</section>
-
-<section class="map-screen hidden" id="map">
-  <div class="map-header">
-    <div class="pixel small">WELCOME TO OUR WORLD</div>
-    <h2 class="pixel">Mapa našeho příběhu ♡</h2>
-    <p>Každé místo ukrývá jednu část našeho příběhu.</p>
-  </div>
-
-  <div class="levels">
-    <div class="level">
-      <div class="symbol">🌷</div>
-      <h3>LEVEL 01</h3>
-      <p>Kde to všechno začalo</p>
-      <button onclick="openLevel()">VSTOUPIT</button>
-    </div>
-
-    <div class="level locked">
-      <div class="symbol">💌</div>
-      <h3>LEVEL 02</h3>
-      <p>Naše vzpomínky</p>
-      🔒 Zamčeno
-    </div>
-
-    <div class="level locked">
-      <div class="symbol">💗</div>
-      <h3>LEVEL 03</h3>
-      <p>Jak dobře mě znáš?</p>
-      🔒 Zamčeno
-    </div>
-
-    <div class="level locked">
-      <div class="symbol">⭐</div>
-      <h3>LEVEL 04</h3>
-      <p>Naše dobrodružství</p>
-      🔒 Zamčeno
-    </div>
-
-    <div class="level locked">
-      <div class="symbol">🌙</div>
-      <h3>LEVEL 05</h3>
-      <p>Naše budoucnost</p>
-      🔒 Zamčeno
-    </div>
-
-    <div class="level locked">
-      <div class="symbol">🎬</div>
-      <h3>FINÁLE</h3>
-      <p>Náš společný příběh</p>
-      🔒 Zamčeno
-    </div>
-  </div>
-
-  <div class="footer">♡ Náš příběh teprve začíná ♡</div>
-</section>
-
+<div class="sky" id="sky">
+ <div class="moon"></div>
+</div>
+<div class="town">
+ <div class="house"><div class="window"></div><div class="door"></div></div>
+ <div class="house"><div class="window"></div><div class="door"></div></div>
+ <div class="house"><div class="window"></div><div class="door"></div></div>
+ <div class="house"><div class="window"></div><div class="door"></div></div>
+ <div class="house"><div class="window"></div><div class="door"></div></div>
+</div>
+<main class="content">
+ <div class="eyebrow">A LITTLE WORLD MADE FOR TWO</div>
+ <h1>Our Little<br><span class="heart">Town ♡</span></h1>
+ <div class="subtitle">Every little moment has a story.</div>
+ <div class="buttons">
+  <button onclick="startGame()">START ADVENTURE ♡</button>
+  <button class="secondary" id="sound" onclick="toggleSound()">♫ SOUND: OFF</button>
+ </div>
+ <div class="footer">MADE WITH LOVE · 2026</div>
+</main>
 <script>
-function startGame() {
-  document.getElementById('intro').classList.add('hidden');
-  document.getElementById('map').classList.remove('hidden');
-  window.scrollTo(0, 0);
+const sky=document.getElementById("sky");
+for(let i=0;i<65;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*75+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ sky.appendChild(s);
 }
-
-function openLevel() {
-  alert('Naše dobrodružství právě začíná! ♡ Další obsah společně doplníme.');
+for(let i=0;i<12;i++){
+ const h=document.createElement("div");
+ h.className="float";
+ h.textContent=["♡","✧","♥","✦"][i%4];
+ h.style.left=Math.random()*95+"%";
+ h.style.top=Math.random()*75+"%";
+ h.style.animationDelay=Math.random()*5+"s";
+ document.body.appendChild(h);
+}
+function startGame(){
+ alert("Naše dobrodružství právě začíná! ♡ Další kapitolu společně vytvoříme.");
+}
+function toggleSound(){
+ const b=document.getElementById("sound");
+ b.textContent=b.textContent.includes("OFF")?"♫ SOUND: ON":"♫ SOUND: OFF";
 }
 </script>
-
 </body>
 </html>
