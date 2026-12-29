@@ -6,59 +6,79 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styl.css">
 <style>
-#kniha{position:relative;width:min(88vw,420px);margin:50px auto;perspective:1400px;background:#7a3f4f;padding:12px 12px 12px 24px;border-radius:8px 22px 22px 8px;box-shadow:0 14px 30px #0008,inset 8px 0 0 #5c2c3a}
-#list{box-sizing:border-box;height:min(470px,62vh);overflow:auto;padding:18px 22px 28px 26px;border-radius:4px 14px 14px 4px;transform-origin:left;touch-action:pan-y;text-align:center;color:#4a2a3a;font:500 23px/28px Caveat,cursive;background:repeating-linear-gradient(#fff6dd 0 27px,#e8d3a8 27px 28px);background-attachment:local;box-shadow:inset 16px 0 18px -12px #0006}
-#list h2{font:28px/34px 'Pixelify Sans',monospace;color:#8b2f55;margin:6px 0 14px}
+#kniha{position:relative;width:min(90vw,430px);margin:50px auto 64px;perspective:1600px;padding:12px 14px 12px 26px;border-radius:10px 26px 26px 10px;background:linear-gradient(90deg,#3f1b29 0 14px,#8d4a5c 18px,#6e3143);box-shadow:5px 0 0 -1px #f3e3bd,8px 2px 0 -2px #c9a86f,0 20px 40px #000a}
+#kniha::before{content:"";position:absolute;inset:6px 8px 6px 20px;border:2px dashed #ffd76e66;border-radius:6px 20px 20px 6px;pointer-events:none}
+#stuzka{position:absolute;top:0;right:42px;width:22px;height:74px;z-index:3;background:linear-gradient(90deg,#e5447e,#ff7aa8);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);pointer-events:none}
+#list{position:relative;box-sizing:border-box;height:min(500px,60vh);overflow:auto;padding:22px 22px 30px 30px;border-radius:4px 16px 16px 4px;transform-origin:left;touch-action:pan-y;text-align:center;color:#4a2a3a;font:500 23px/28px Caveat,cursive;background:repeating-linear-gradient(transparent 0 27px,#c9a86f55 27px 28px) local,radial-gradient(circle at 60% 40%,#fffaf0,#f1dfb8);box-shadow:inset 22px 0 24px -16px #0007,inset -6px 0 10px -6px #0004}
+#list.obal{background:radial-gradient(circle at 50% 35%,#a25a6d,#5c2536);color:#ffe9c9}
+#list h2{font:28px/34px 'Pixelify Sans',monospace;color:#8b2f55;margin:8px 0 12px}
+#list.obal h2{color:#ffd76e;font-size:34px;line-height:40px}
 #list p{margin:0 0 14px;color:inherit}
+#list button{margin:4px}
 #list a{color:#8b2f55;font-weight:700}
-.velke{font-size:68px;line-height:1.2;margin:40px 0 10px}
-.razitko{display:inline-block;border:3px double currentColor;border-radius:8px;padding:2px 14px;transform:rotate(-6deg);color:#2e7d4f;font-weight:700}
-.listek{background:#fff;padding:8px 12px;margin:0 0 14px;transform:rotate(-1.5deg);box-shadow:0 3px 8px #0003;white-space:pre-line}
-.listek:nth-of-type(even){transform:rotate(1.5deg);background:#ffe3ec}
-.fotka{display:block;width:90%;margin:0 auto 14px;border:8px solid #fff;border-bottom-width:28px;transform:rotate(-2deg);box-shadow:0 4px 10px #0004}
-#zalozky{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
-#zalozky button{margin:0;padding:2px;width:32px;height:32px;font-size:17px;line-height:1;opacity:.6}
-#zalozky button[aria-current]{opacity:1;transform:translateY(3px);outline:2px solid #ffd76e}
-#ovladani{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#ffe9c9}
+.kapitola{font:15px 'Pixelify Sans',monospace;letter-spacing:3px;opacity:.6}
+.ikona{font-size:64px;line-height:80px;animation:houp 3s ease-in-out infinite}
+@keyframes houp{50%{transform:translateY(-8px) rotate(6deg)}}
+.ukazatel{height:14px;margin:0 20px 14px;border:2px solid #ffd76e;border-radius:10px;overflow:hidden}
+.ukazatel i{display:block;height:100%;background:linear-gradient(90deg,#ff7aa8,#ffd76e)}
+.razitko{display:inline-block;border:4px double currentColor;border-radius:50%;padding:8px 18px;transform:rotate(-9deg);color:#2e7d4f;font-weight:700;animation:buch .5s ease-out}
+@keyframes buch{from{transform:scale(2.5) rotate(-30deg);opacity:0}}
+.listek{position:relative;background:#fff;padding:14px 12px 10px;margin:6px 0 20px!important;transform:rotate(-1.5deg);box-shadow:0 4px 10px #0003;white-space:pre-line}
+.listek::before{content:"";position:absolute;top:-9px;left:calc(50% - 34px);width:68px;height:18px;background:#ffb3d9aa;transform:rotate(-3deg)}
+.listek:nth-of-type(even){transform:rotate(1.5deg);background:#ffe9f1}
+.fotka{display:block;width:86%;margin:8px auto 22px;border:10px solid #fff;border-bottom-width:40px;transform:rotate(-3deg);box-shadow:0 8px 18px #0005}
+.mrizka{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.mrizka .listek{font-size:19px;line-height:22px}
+#zalozky{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
+#zalozky button{margin:0;padding:2px;width:31px;height:31px;font-size:16px;line-height:1;opacity:.55}
+#zalozky button[aria-current]{opacity:1;transform:translateY(-3px) scale(1.15);outline:2px solid #ffd76e}
+#ovladani{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#ffe9c9}
 #ovladani button{margin:0}
 #ovladani button:disabled{opacity:.3}
 </style>
 </head>
 <body>
 <main id="kniha">
+  <div id="stuzka"></div>
   <div id="list"></div>
   <nav id="zalozky" aria-label="Záložky"></nav>
   <div id="ovladani"><button id="zpet" aria-label="Předchozí strana">◀</button><span id="cislo"></span><button id="dalsi" aria-label="Další strana">▶</button></div>
 </main>
-<script src="spolecne.js"></script>
+<script src="spolecne.js?v=3"></script>
 <script>
 const nacti=k=>JSON.parse(localStorage.getItem(k)||'[]');
 const cisty=s=>String(s).replace(/</g,'&lt;');
 const DVOJICE={'☕':'Kafe s tebou chutná nejlíp.','🍰':'Poslední sousto je tvoje.','🍓':'Jsi sladší než jahody.','🍿':'Popcorn už voní!','🌷':'Děkuju za kytku.','🐱':'Mňau, mám tě ráda.','🍪':'Sušenka napůl?','💌':'Mám pro tebe pusu.'};
 const ZAPISY=JSON.parse(localStorage.getItem('zapisy')||'{}');
 const hotove=Math.min(postup(),MISE.length);
+const listek=t=>`<p class="listek">${t}</p>`;
 
-const STRANY=[['💞',`<div class="velke">💞</div><h2>Naše společná cesta</h2><p>Splněno ${hotove} z ${MISE.length} misí</p><p>${'❤️'.repeat(hotove)}${'🤍'.repeat(MISE.length-hotove)}</p><p>Listuj šipkami nebo prstem.</p>`]];
+const STRANY=[['📕',`<div class="ikona">💞</div><h2>Naše společná cesta</h2><p>Deník Jituš a Josífka</p><div class="ukazatel"><i style="width:${hotove/MISE.length*100}%"></i></div><p>Splněno ${hotove} z ${MISE.length}</p><button data-jdi="1">Otevřít deník 📖</button>`]];
 
 MISE.forEach((m,i)=>{
-  const ikona=m[1].split(' ')[0];
+  const ikona=m[1].split(' ')[0],nazev=m[1].slice(m[1].indexOf(' ')+1);
+  let s=`<div class="kapitola">KAPITOLA ${i+1}</div>`;
   if(i>hotove){
-    STRANY.push(['🔒','<div class="velke">🔒</div><h2>Zatím tajemství…</h2><p>Nejdřív splň předchozí mise.</p>']);
+    STRANY.push(['🔒',s+'<div class="ikona">🔒</div><h2>Zatím tajemství…</h2><p>Tahle stránka se popíše, až splníš předchozí mise.</p>']);
     return;
   }
-  let s=`<h2>${m[1]}</h2><p>${m[2]}</p>`;
-  s+=i<hotove?'<p><span class="razitko">Splněno ✓</span></p>':`<p>📍 Čeká na tebe</p><p><a href="${m[0]}">Jít na misi</a></p>`;
-  if(i<hotove){
-    s+=`<p class="listek">${m[3]}</p>`;
-    if(i==0)s+=`<p style="font-size:30px;line-height:40px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
-    if(i==1)s+=nacti('pocity').map(o=>`<p class="listek">${cisty(o)}</p>`).join('');
-    if(i==2)s+='<p>Našel jsi tyhle dvojice:</p>'+Object.entries(DVOJICE).map(([z,t])=>`<p class="listek">${z}${z} ${t}</p>`).join('');
-    if(i==3)s+='<img class="fotka" src="foto.jpg" alt="Naše fotka">';
-    if(ZAPISY[m[0]])s+=`<p class="listek">${cisty(ZAPISY[m[0]])}</p>`;
+  s+=`<div class="ikona">${ikona}</div><h2>${nazev}</h2>`;
+  if(i==hotove){
+    STRANY.push([ikona,s+listek(m[3])+`<p>📍 Úkol: ${m[2]}</p><p><a href="${m[0]}">Jít na misi →</a></p>`]);
+    return;
   }
+  s+=`<p><span class="razitko">Splněno ✓</span></p>`+listek(m[3]);
+  if(i==0)s+=`<p style="font-size:30px;line-height:40px">${cisty(localStorage.getItem('kytky')||'💐')}</p>`;
+  if(i==1)s+=nacti('pocity').map(o=>listek(cisty(o))).join('');
+  if(i==2)s+='<p>Našel jsi tyhle dvojice:</p><div class="mrizka">'+Object.entries(DVOJICE).map(([z,t])=>listek(`${z}${z}<br>${t}`)).join('')+'</div>';
+  if(i==3)s+='<img class="fotka" src="foto.jpg" alt="Naše fotka">';
+  if(ZAPISY[m[0]])s+=listek(cisty(ZAPISY[m[0]]));
   STRANY.push([ikona,s]);
 });
 
+STRANY.push(['💝',hotove==MISE.length
+  ?'<div class="ikona">💝</div><h2>Na konec</h2><p>Zvládl jsi celou cestu. Tvůj dopis a kupón na rande čekají tady.</p><button data-dopis>Přečíst dopis 💌</button>'
+  :'<div class="ikona">🔒</div><h2>Na konec</h2><p>Něco tu na tebe čeká, až splníš všechny mise.</p>']);
 STRANY.push(['💌','']);
 
 const el=id=>document.getElementById(id);
@@ -67,6 +87,7 @@ let n=0,otaci=false;
 
 function ukaz(){
   list.innerHTML=STRANY[n][1];
+  list.classList.toggle('obal',n==0);
   list.scrollTop=0;
   el('cislo').textContent=`${n+1} / ${STRANY.length}`;
   el('zpet').disabled=n==0;
@@ -77,9 +98,9 @@ function jdi(cil){
   if(otaci||cil==n||!STRANY[cil])return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){n=cil;ukaz();return;}
   otaci=true;
-  list.animate([{transform:'rotateY(0)'},{transform:'rotateY(-90deg)'}],200).onfinish=()=>{
+  list.animate([{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-90deg)',filter:'brightness(.6)'}],{duration:260,easing:'ease-in'}).onfinish=()=>{
     n=cil;ukaz();
-    list.animate([{transform:'rotateY(-90deg)'},{transform:'rotateY(0)'}],200).onfinish=()=>otaci=false;
+    list.animate([{transform:'rotateY(-90deg)',filter:'brightness(.6)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:260,easing:'ease-out'}).onfinish=()=>otaci=false;
   };
 }
 
@@ -89,6 +110,13 @@ STRANY.forEach((s,i)=>{
   b.setAttribute('aria-label','Strana '+(i+1));
   b.onclick=()=>jdi(i);
   zalozky.append(b);
+});
+list.addEventListener('click',e=>{
+  if(e.target.closest('[data-jdi]'))jdi(1);
+  if(e.target.closest('[data-dopis]')){
+    document.body.insertAdjacentHTML('beforeend','<div id="pohar"></div>');
+    dopis(()=>el('dopis').remove());
+  }
 });
 el('zpet').onclick=()=>jdi(n-1);
 el('dalsi').onclick=()=>jdi(n+1);
