@@ -79,6 +79,12 @@ function dopis(potom){
     <p>Budeš mi chybět. Až budou bouchat ohňostroje, budu myslet na tebe.</p>
     <p>Šťastný nový rok, lásko. Mám tě moc ráda a těším se, až se zase uvidíme. ❤️</p>
     <p>Tvoje Jituš</p>
+    <div style="border:3px dashed #c22d7a;border-radius:14px;padding:16px;background:#ffe9f4">
+      <div style="font-size:50px">🎟️</div>
+      <h2>Kupón na rande</h2>
+      <p>Platí na jedno kino a večeři se mnou.</p>
+      <p>Termín vybíráš ty. 💕</p>
+    </div>
     <button>Mám tě taky rád ❤</button></div>`;
     [...obsah.firstElementChild.children].forEach((el,i)=>{
       el.style.marginBottom='14px';
