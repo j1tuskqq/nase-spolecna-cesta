@@ -15,6 +15,10 @@ const stranka=location.pathname.split('/').pop();
 // nová hra = smazat všechno z minula
 if(stranka=='hra.html'&&!location.search)['srdicka','zapisy','pocity','kytky'].forEach(k=>localStorage.removeItem(k));
 
+// smazání starých datumů z deníku
+const stare=localStorage.getItem('zapisy');
+if(stare)localStorage.setItem('zapisy',stare.replace(/\\n📅[^"]*/g,''));
+
 // výbuch srdíček a hvězdiček
 function ohnostroj(x,y,pocet){
   for(let i=0;i<pocet;i++){
@@ -54,28 +58,35 @@ function hotovo(){
   if(kytice)localStorage.setItem('kytky',kytice.textContent);
   if(typeof odpovedi!='undefined'&&stranka=='kviz.html')localStorage.setItem('pocity',JSON.stringify(odpovedi));
   localStorage.setItem('postup',Math.max(postup(),i+1));
-  document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:#170f3acc"><div class="box"><div style="font-size:80px">🏆</div><h2>Mise splněna!</h2><p>${postup()} z ${MISE.length}</p></div></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div id="pohar" style="position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:#170f3acc"><div class="box"><div style="font-size:80px">🏆</div><h2>Mise splněna!</h2><p>${postup()} z ${MISE.length}</p></div></div>`);
   [0,500,1000].forEach(t=>setTimeout(()=>ohnostroj(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4),30),t));
   const zpravy=MISE[i][4];
-  setTimeout(()=>location.href=zpravy===undefined?'mapa.html':'hra.html?po='+zpravy,2200);
+  const dal=()=>location.href=zpravy===undefined?'mapa.html':'hra.html?po='+zpravy;
+  setTimeout(()=>postup()>=MISE.length?dopis(dal):dal(),2200);
 }
 
-// dopis na konec, až jsou splněné všechny mise
-function dopis(){
-  document.body.insertAdjacentHTML('beforeend',`<div id="dopis" style="position:fixed;inset:0;z-index:57;display:flex;align-items:center;justify-content:center;padding:16px;background:#170f3aee">
-  <div class="box" style="max-height:90vh;overflow:auto">
-  <h2>💌 Josífku,</h2>
-  <p>zvládl jsi úplně všechno. 🥰</p>
-  <p style="margin-top:12px">Tuhle hru dostáváš proto, že se na Nový rok neuvidíme. Chtěla jsem, abys mě měl u sebe aspoň takhle.</p>
-  <p style="margin-top:12px">Budeš mi chybět. Až budou bouchat ohňostroje, budu myslet na tebe.</p>
-  <p style="margin-top:12px">Šťastný nový rok, lásko. Mám tě moc ráda a těším se, až se zase uvidíme. ❤️</p>
-  <p style="margin-top:12px">Tvoje Jituš</p>
-  <button onclick="document.getElementById('dopis').remove()">Schovat dopis</button></div></div>`);
-  ohnostroj(innerWidth/2,innerHeight/3,40);
-}
-if(postup()>=MISE.length&&['hra.html','mapa.html','denik.html'].includes(stranka)){
-  document.body.insertAdjacentHTML('beforeend','<button id="otevrit" style="position:fixed;left:10px;bottom:10px;z-index:50">💌 Dopis pro tebe</button>');
-  document.getElementById('otevrit').onclick=dopis;
+// finální dopis přes celou obrazovku
+function dopis(potom){
+  document.getElementById('pohar').remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="dopis" style="position:fixed;inset:0;z-index:57;overflow:auto;display:flex;padding:20px;background:linear-gradient(#0d0b2e,#4a2a70 60%,#b85687)">
+  <div id="obsah" style="margin:auto;text-align:center;color:#fff"><div style="font-size:130px;cursor:pointer">💌</div><p style="font-size:24px">Něco pro tebe mám. Klepni.</p></div></div>`);
+  const obsah=document.getElementById('obsah');
+  obsah.firstElementChild.onclick=()=>{
+    obsah.innerHTML=`<div style="max-width:520px;background:#fff6dd;color:#4a2a3a;padding:28px;border-radius:12px;font-size:21px;line-height:1.5;box-shadow:0 0 40px #ff8fd0">
+    <h2>Josífku,</h2>
+    <p>zvládl jsi úplně všechno. 🥰</p>
+    <p>Tuhle hru dostáváš proto, že se na Nový rok neuvidíme. Chtěla jsem, abys mě měl u sebe aspoň takhle.</p>
+    <p>Budeš mi chybět. Až budou bouchat ohňostroje, budu myslet na tebe.</p>
+    <p>Šťastný nový rok, lásko. Mám tě moc ráda a těším se, až se zase uvidíme. ❤️</p>
+    <p>Tvoje Jituš</p>
+    <button>Mám tě taky rád ❤</button></div>`;
+    [...obsah.firstElementChild.children].forEach((el,i)=>{
+      el.style.marginBottom='14px';
+      el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:900,delay:i*1500,fill:'backwards'});
+    });
+    obsah.querySelector('button').onclick=potom;
+    [0,700,1400].forEach(t=>setTimeout(()=>ohnostroj(innerWidth*Math.random(),innerHeight*.3,30),t));
+  };
 }
 
 document.body.insertAdjacentHTML('beforeend','<div class="lista"><a href="index.html">🏠 Menu</a><a href="denik.html">📔 Deník</a></div>');
